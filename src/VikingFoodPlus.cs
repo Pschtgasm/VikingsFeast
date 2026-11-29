@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking's Feast", "1.8.0")]
+    [BepInPlugin(Guid, "Viking's Feast", "1.8.1")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -147,9 +147,9 @@ namespace VikingFoodPlus
         {
             enabledMod = Config.Bind(SecGeneral, "Enabled", true, "Viking's Feast an/aus. Neustart noetig.");
             language = Config.Bind(SecGeneral, "Language", "Auto",
-                new ConfigDescription("Language of the mod texts. Auto = German if Valheim is set to German, English for every other game language. English / German = always this language. Each player sets this in their own config (not synced by the server). Restart required.\n" +
-                    "Sprache der Mod-Texte. Auto = Deutsch, wenn Valheim auf Deutsch steht, sonst Englisch. English / German = immer diese Sprache. Jeder Spieler stellt das in seiner eigenen Config ein. Neustart noetig.",
-                    new AcceptableValueList<string>("Auto", "English", "German")));
+                new ConfigDescription("Language of the mod texts. Auto = the game language if the mod has it (English, German, Russian, Spanish), otherwise English. English / German / Russian / Spanish = always this language. Each player sets this in their own config (not synced by the server). Restart required.\n" +
+                    "Sprache der Mod-Texte. Auto = die Spielsprache, wenn der Mod sie hat (Englisch, Deutsch, Russisch, Spanisch), sonst Englisch. English / German / Russian / Spanish = immer diese Sprache. Jeder Spieler stellt das in seiner eigenen Config ein. Neustart noetig.",
+                    new AcceptableValueList<string>("Auto", "English", "German", "Russian", "Spanish")));
             foreach (var food in Foods)
             {
                 // Seit 1.4.2 "Dish - " statt "Food - ": alte Config-Werte (z. B. alte Zutaten) werden so automatisch ignoriert.
@@ -256,7 +256,7 @@ namespace VikingFoodPlus
                 catch (Exception ex) { Logger.LogError("Siegesmaehler: " + ex); }
             }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking's Feast 1.8.0 registration complete.");
+            Logger.LogInfo("Viking's Feast 1.8.1 registration complete.");
         }
 
         private void RegisterStation()
@@ -1085,7 +1085,42 @@ namespace VikingFoodPlus
         private void RegisterTranslations()
         {
             var loc = new CustomLocalization(Info.Metadata);
-            var de = new Dictionary<string, string> {
+            Dictionary<string, string> de, en;
+            BuildTranslations(out de, out en);
+            // Weitere Sprachen (ab 1.8.1): eingebettete Dateien Translations/<Sprache>.txt, Fallback Englisch
+            var extra = new Dictionary<string, Dictionary<string, string>>();
+            foreach (var l in ExtraLanguages)
+            {
+                int ok, stale;
+                extra[l] = Translator.Build(l, en, out ok, out stale);
+                Logger.LogInfo("Sprache/Language " + l + ": " + ok + " Texte übersetzt, " + stale + " veraltet (Englisch), " + (en.Count - ok - stale) + " fehlen (Englisch)");
+            }
+            // Fuer jede Valheim-Sprache ausdruecklich eine Fassung anmelden. Vorher gab es nur "German" und "English":
+            // bei anderen Spielsprachen entschied Jotunn selbst, und Spieler sahen teils Deutsch (Ticket #1, Dedicated Server).
+            string mode = language != null ? language.Value : "Auto";
+            var used = new Dictionary<string, int>();
+            foreach (var lang in GameLanguages())
+            {
+                string pick = mode == "Auto" ? lang : mode;
+                Dictionary<string, string> dict;
+                if (pick == "German") dict = de;
+                else if (!extra.TryGetValue(pick, out dict)) { dict = en; pick = "English"; }
+                loc.AddTranslation(lang, dict);
+                int n; used.TryGetValue(pick, out n); used[pick] = n + 1;
+            }
+            LocalizationManager.Instance.AddLocalization(loc);
+            var parts = new List<string>();
+            foreach (var kv in used) parts.Add(kv.Key + " x" + kv.Value);
+            Logger.LogInfo("Sprache/Language: " + mode + " (" + string.Join(", ", parts.ToArray()) + " Spielsprachen)");
+        }
+
+        /// <summary>Sprachen mit eigener Übersetzungsdatei (Valheim-Sprachname = Dateiname in Translations/).</summary>
+        internal static readonly string[] ExtraLanguages = { "Russian", "Spanish" };
+
+        /// <summary>Stellt alle Mod-Texte auf Deutsch und Englisch zusammen (auch für das Werkzeug tools/dump_texts, das die englischen Texte ausliest).</summary>
+        internal void BuildTranslations(out Dictionary<string, string> de, out Dictionary<string, string> en)
+        {
+            de = new Dictionary<string, string> {
                 {"vfp_flatbreaddough", "Herzhafter Fladenbrot-Teig"},
                 {"vfp_flatbreaddough_desc", "Im Kochofen zu herzhaftem Fladenbrot backen."},
                 {"vfp_station", "Runenkessel"},
@@ -1116,7 +1151,7 @@ namespace VikingFoodPlus
                 {"vfp_icedistillery", "Eisdestillerie"},
                 {"vfp_icedistillery_desc", "Erweiterung für den Runenkessel. Erhöht die Kochstufe auf 4 und schaltet die Gerichte des Nordens frei. In der Nähe des Runenkessels aufstellen."}
             };
-            var en = new Dictionary<string, string> {
+            en = new Dictionary<string, string> {
                 {"vfp_flatbreaddough", "Hearty flatbread dough"},
                 {"vfp_flatbreaddough_desc", "Bake in an oven to make hearty flatbread."},
                 {"vfp_station", "Runic Cauldron"},
@@ -1162,25 +1197,14 @@ namespace VikingFoodPlus
                 de[key] = feast.German; en[key] = feast.English;
                 de[key + "_desc"] = feast.DescDe; en[key + "_desc"] = feast.DescEn;
             }
-            if (drinksEnabled.Value) AddDrinkTranslations(de, en);
-            if (secretsEnabled.Value) AddSecretTranslations(de, en);
-            if (feedEnabled.Value) AddFeedTranslations(de, en);
-            if (victoryEnabled.Value) AddVictoryTranslations(de, en);
+            // null = ohne Config (Werkzeug zum Auslesen der Texte): dann alle Bereiche
+            if (drinksEnabled == null || drinksEnabled.Value) AddDrinkTranslations(de, en);
+            if (secretsEnabled == null || secretsEnabled.Value) AddSecretTranslations(de, en);
+            if (feedEnabled == null || feedEnabled.Value) AddFeedTranslations(de, en);
+            if (victoryEnabled == null || victoryEnabled.Value) AddVictoryTranslations(de, en);
             de["vfp_sort_health"] = "Gesundheit"; en["vfp_sort_health"] = "Health";
             de["vfp_sort_stamina"] = "Ausdauer"; en["vfp_sort_stamina"] = "Stamina";
             de["vfp_sort_eitr"] = "Eitr"; en["vfp_sort_eitr"] = "Eitr";
-            // Fuer jede Valheim-Sprache ausdruecklich eine Fassung anmelden. Vorher gab es nur "German" und "English":
-            // bei anderen Spielsprachen entschied Jotunn selbst, und Spieler sahen teils Deutsch (Ticket #1, Dedicated Server).
-            string mode = language != null ? language.Value : "Auto";
-            int deCount = 0, enCount = 0;
-            foreach (var lang in GameLanguages())
-            {
-                bool german = mode == "German" || (mode != "English" && lang == "German");
-                loc.AddTranslation(lang, german ? de : en);
-                if (german) deCount++; else enCount++;
-            }
-            LocalizationManager.Instance.AddLocalization(loc);
-            Logger.LogInfo("Sprache/Language: " + mode + " (Deutsch fuer " + deCount + ", Englisch fuer " + enCount + " Spielsprachen)");
         }
 
         /// <summary>Alle Spielsprachen: aus Valheims Localization (per Reflection, liegt je nach Version in einer anderen DLL) plus feste Liste.</summary>

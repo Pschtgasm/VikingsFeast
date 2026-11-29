@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+- New: Russian and Spanish translation. All texts of the mod (dishes, drinks, secret recipes, animal feed, victory feasts, stations, hints and messages) are now available in Russian and Spanish.
+- The config option `Language` now also has `Russian` and `Spanish`. `Auto` uses the game language if the mod has it, otherwise English.
+- If you change values in the config (for example the duration or percentages of the animal feed), texts with these numbers are shown in English instead of a translation with wrong numbers.
 ## 1.8.0
 - New: victory feasts. One feast per boss, made from the boss trophy and ingredients of its biome at the Runic Cauldron (new group "Victory feasts (x/8)"), placed with the Serving Tray. 10 servings for the whole group, each a bit stronger than the best food of its biome, plus a 30-minute bonus:
 

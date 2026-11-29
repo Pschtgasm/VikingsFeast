@@ -31,6 +31,9 @@
     <EmbeddedResource Include="Icons\*.png" LogicalName="VikingFoodPlus.Icons.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Models\*.obj;Models\*.mtl" LogicalName="VikingFoodPlus.Models.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Sounds\*.wav" LogicalName="VikingFoodPlus.Sounds.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Translations\*.txt" LogicalName="VikingFoodPlus.Translations.%(Filename)%(Extension)" />
+    <Compile Remove="tools\**" />
+    <None Remove="tools\**" />
     <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(ValheimDir)/valheim_Data/Managed/UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ValheimDir)/valheim_Data/Managed/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(ValheimDir)/valheim_Data/Managed/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>

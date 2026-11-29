@@ -1,0 +1,286 @@
+# Viking's Feast - Russian translation. One line per text: key<TAB>English source<TAB>translation. \n = line break.
+# A translation is only used while the English source still matches exactly; otherwise the English text is shown.
+vfp_anglermistsoup	Anglerfish mist soup	Туманный суп из удильщика
+vfp_anglermistsoup_desc	Glows in the bowl. And later in your belly.	Светится в миске. А потом и в животе.
+vfp_asksvinemberfeast	Asksvin ember feast	Пиршество из асксвина на углях
+vfp_asksvinemberfeast_desc	A feast of ash and fire.	Пир из пепла и огня.
+vfp_asksvinfireroast	Volcanic vulture roast	Жаркое из вулканического грифа
+vfp_asksvinfireroast_desc	Spicy. Very spicy.	Острое. Очень острое.
+vfp_berrymash	Forest berry mash	Пюре из лесных ягод
+vfp_berrymash_desc	Sweet, sticky and gone in no time.	Сладкое, липкое и исчезает мгновенно.
+vfp_bloodthistlestew	Blood seaweed stew	Кровавое рагу с водорослями
+vfp_bloodthistlestew_desc	Dark, thick and slightly alive.	Тёмное, густое и слегка живое.
+vfp_boarherbroast	Boar herb roast	Кабан, запечённый с травами
+vfp_boarherbroast_desc	A whole boar. Well, almost.	Целый кабан. Ну, почти.
+vfp_buff_fire	Ember ward	Защита от жара
+vfp_buff_fire_tip	Slightly less fire damage.	Немного меньше урона от огня.
+vfp_buff_frost	Frost ward	Защита от мороза
+vfp_buff_frost_tip	Slightly less frost damage.	Немного меньше урона от холода.
+vfp_buff_ghost	Ghostly vigor	Призрачная сила
+vfp_buff_ghost_tip	Health regenerates a little faster.	Здоровье восстанавливается немного быстрее.
+vfp_buff_mind	Clear mind	Ясный разум
+vfp_buff_mind_tip	Eitr regenerates a little faster.	Эйтр восстанавливается немного быстрее.
+vfp_buff_north	Northern strength	Сила северного сияния
+vfp_buff_north_tip	Stamina regenerates a little faster.	Выносливость восстанавливается немного быстрее.
+vfp_buff_poison	Bog-hardened	Болотная закалка
+vfp_buff_poison_tip	Slightly less poison damage.	Немного меньше урона от яда.
+vfp_buff_summer	Midsummer joy	Радость середины лета
+vfp_buff_summer_tip	Stamina regenerates a little faster.	Выносливость восстанавливается немного быстрее.
+vfp_buff_yule	Yule warmth	Тепло Йоля
+vfp_buff_yule_tip	Slightly less frost damage.	Немного меньше урона от холода.
+vfp_draugrstew	Draugr meat stew	Похлёбка из мяса драугра
+vfp_draugrstew_desc	No draugr were harmed. Probably.	Ни один драугр не пострадал. Наверное.
+vfp_drinkfx_battlecry	Battle cry	Боевой клич
+vfp_drinkfx_battlecry_tip	+5% damage while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	+5% урона, пока рядом другой игрок. Пир: сильнее при 3+ игроках. Отдых: отдохнувший быстрее.
+vfp_drinkfx_bog	Dry	Сухость
+vfp_drinkfx_bog_tip	No wet effect.	Эффект «Мокрый» не действует.
+vfp_drinkfx_cook	Gourmet	Гурман
+vfp_drinkfx_cook_tip	Eaten food lasts 10% longer.	Съеденная еда действует на 10% дольше.
+vfp_drinkfx_fisher	Angler's luck	Удача рыбака
+vfp_drinkfx_fisher_tip	Fish bite more readily.	Рыба клюёт охотнее.
+vfp_drinkfx_galdr	Galdr	Гальдр
+vfp_drinkfx_galdr_tip	Spells cost 10% less eitr.	Заклинания стоят на 10% меньше эйтра.
+vfp_drinkfx_gardener	Green thumb	Зелёные руки
+vfp_drinkfx_gardener_tip	20% chance of an extra yield when harvesting and picking.	20% шанс на дополнительный урожай при сборе.
+vfp_drinkfx_helmsman	Wind catcher	Ловец ветра
+vfp_drinkfx_helmsman_tip	Side wind drives the ship 20% better (when steering).	Боковой ветер толкает корабль на 20% лучше (у руля).
+vfp_drinkfx_hunter	Steady hand	Твёрдая рука
+vfp_drinkfx_hunter_tip	Bows and crossbows draw 10% faster.	Луки и арбалеты натягиваются на 10% быстрее.
+vfp_drinkfx_rower	Oar rhythm	Ритм вёсел
+vfp_drinkfx_rower_tip	+3% sailing speed per player on board (max +12%). Feast: stronger with 3+ players. Rest: rested faster.	+3% к скорости плавания за каждого игрока на борту (макс. +12%). Пир: сильнее при 3+ игроках. Отдых: отдохнувший быстрее.
+vfp_drinkfx_shieldbrothers	Shield wall	Стена щитов
+vfp_drinkfx_shieldbrothers_tip	-5% damage taken while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	-5% получаемого урона, пока рядом другой игрок. Пир: сильнее при 3+ игроках. Отдых: отдохнувший быстрее.
+vfp_drinkfx_skald	Skald's song	Песнь скальда
+vfp_drinkfx_skald_tip	Skills rise 10% faster. Feast: stronger with 3+ players. Rest: rested faster.	Навыки растут на 10% быстрее. Пир: сильнее при 3+ игроках. Отдых: отдохнувший быстрее.
+vfp_emberherbsoup	Ember herb soup	Огненный травяной суп
+vfp_emberherbsoup_desc	Blow on it first. Then blow again.	Сначала подуй. Потом подуй ещё раз.
+vfp_eternalfrostessence	Essence of eternal frost	Эссенция вечного мороза
+vfp_eternalfrostessence_desc	So cold your teeth chatter.	Так холодно, что зубы стучат.
+vfp_feastbog	Bog feast	Болотный пир
+vfp_feastbog_desc	Smells of the bog. Everyone eats anyway.	Пахнет болотом. Но едят все.
+vfp_feastharvest	Golden harvest table	Золотой стол урожая
+vfp_feastharvest_desc	Enough for a whole village. Or three hungry vikings.	Хватит на целую деревню. Или на трёх голодных викингов.
+vfp_feastnorthernlights	Northern lights banquet	Пир северного сияния
+vfp_feastnorthernlights_desc	Warms belly and soul when everything outside freezes.	Согревает живот и душу, когда снаружи всё замерзает.
+vfp_feed_armorgrain	Armor grain	Броне-зерно
+vfp_feed_armorgrain_desc	Hard as the Plains. Tough as a lox.\n\n<color=#FFCC4D>25% less damage taken.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Твёрдое, как Равнины. Крепкое, как локс.\n\n<color=#FFCC4D>На 25% меньше получаемого урона.</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_embershell	Ember shell	Огненный панцирь
+vfp_feed_embershell_desc	Warm inside. Let the embers come.\n\n<color=#FF7A33>50% less fire damage and slow healing.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Тепло изнутри. Пусть приходит жар.\n\n<color=#FF7A33>На 50% меньше урона от огня и медленное лечение.</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_fenrirbite	Fenrir's bite	Укус Фенрира
+vfp_feed_fenrirbite_desc	Smells like wolf. Bites like one too.\n\n<color=#8CCBFF>+25% damage.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Пахнет волком. И кусает так же.\n\n<color=#8CCBFF>+25% урона.</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_freyalure	Freya's lure	Приманка Фрейи
+vfp_feed_freyalure_desc	Freya looks away. The animals don't.\n\n<color=#FF7AB8>Tamed animals breed faster (chance x2, pregnancy /2).</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Фрейя отворачивается. Животные — нет.\n\n<color=#FF7AB8>Приручённые животные размножаются быстрее (шанс x2, беременность /2).</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_given	Fed:	Накормлен:
+vfp_feed_nornblessing	Norns' blessing	Благословение норн
+vfp_feed_nornblessing_desc	The Norns weave along. Sometimes one star more.\n\n<color=#3FA34D>25% chance that an offspring has one more star.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Норны плетут вместе с вами. Иногда на звезду больше.\n\n<color=#3FA34D>25% шанс, что детёныш получит на одну звезду больше.</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_notarget	Look at an animal to feed it.	Посмотрите на животное, чтобы накормить его.
+vfp_feed_star	The Norns' blessing works: an offspring with one more star!	Благословение норн сработало: детёныш с дополнительной звездой!
+vfp_feed_tamingherb	Taming herb	Трава приручения
+vfp_feed_tamingherb_desc	Smells like the Meadows. The beast softens.\n\n<color=#B8FF4D>Wild animals tame 2 times as fast, stay calm and do not attack.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Пахнет Лугами. Зверь смягчается.\n\n<color=#B8FF4D>Дикие животные приручаются в 2 раза быстрее, остаются спокойными и не нападают.</color>\n\nДля кабана, волка, локса, асксвина и курицы. Посмотрите на животное и нажмите клавишу панели быстрого доступа или бросьте корм на землю. Действует 30 минут, не более 2 кормов на животное.
+vfp_feed_wrong	This animal does not eat animal feed.	Это животное не ест корм.
+vfp_ferment_left	Ready in	Готово через
+vfp_fermentbarrel	Fermentation Barrel	Бродильная бочка
+vfp_fermentbarrel_desc	Runic Cauldron upgrade (station level 2). Ferments mead, even without a roof. Mead kegs can only be brewed here.	Улучшение для рунического котла (уровень станции 2). Сбраживает мёд, даже без крыши. Бочонки мёда варятся только здесь.
+vfp_fire	Cauldron fire	Огонь котла
+vfp_fire_add	Add wood	Подбросить дров
+vfp_fire_fuel	Fuel	Топливо
+vfp_flatbreaddough	Hearty flatbread dough	Тесто для сытной лепёшки
+vfp_flatbreaddough_desc	Bake in an oven to make hearty flatbread.	Испеките в печи, чтобы получить сытную лепёшку.
+vfp_forestfishpan	Forest mushroom fish pan	Рыба с лесными грибами на сковороде
+vfp_forestfishpan_desc	Smells of forest and campfire.	Пахнет лесом и костром.
+vfp_frostfishroast	Frost fish roast	Жаркое из морозной рыбы
+vfp_frostfishroast_desc	Crispy outside, icy inside.	Хрустящая снаружи, ледяная внутри.
+vfp_goldenbarleyporridge	Golden barley porridge	Золотая ячменная каша
+vfp_goldenbarleyporridge_desc	Like sunrise on the Plains. With a spoon.	Как рассвет над Равнинами. Только ложкой.
+vfp_group_feed	Animal feed	Корм для животных
+vfp_group_food	Food	Еда
+vfp_group_mead	Mead	Мёд
+vfp_group_secret	Secret recipes	Тайные рецепты
+vfp_group_victory	Victory feasts	Победные пиры
+vfp_heartyflatbread	Hearty flatbread	Сытная лепёшка
+vfp_heartyflatbread_desc	Crispy, hearty and good for the road.	Хрустящая, сытная и удобная в дорогу.
+vfp_herbfish	Grilled herb fish	Жареная рыба с травами
+vfp_herbfish_desc	Simple, honest, fishy.	Просто, честно, по-рыбному.
+vfp_icedistillery	Ice Distillery	Ледяная дистиллярня
+vfp_icedistillery_desc	Runic Cauldron upgrade. Raises the cooking station level to 4 and unlocks the dishes of the North. Place near the Runic Cauldron.	Улучшение для рунического котла. Повышает уровень станции до 4 и открывает блюда Севера. Ставьте рядом с руническим котлом.
+vfp_keg_battlecry	Battle cry mead	Мёд боевого клича
+vfp_keg_battlecry_desc	A horn for each, a roar for all. Place with the serving tray, 10 servings for everyone.	Каждому рог, всем один рёв. Ставится сервировочным подносом, 10 порций на всех.
+vfp_keg_rower	Rower's keg	Бочонок гребца
+vfp_keg_rower_desc	The more hands at the oars, the faster the boat. Place with the serving tray, 10 servings for everyone.	Чем больше рук на вёслах, тем быстрее лодка. Ставится сервировочным подносом, 10 порций на всех.
+vfp_keg_shieldbrothers	Shield brothers' mead	Мёд щитовых братьев
+vfp_keg_shieldbrothers_desc	Those who drink together stand together. Place with the serving tray, 10 servings for everyone.	Кто пьёт вместе, тот стоит вместе. Ставится сервировочным подносом, 10 порций на всех.
+vfp_keg_skald	Skald's brew	Варево скальда
+vfp_keg_skald_desc	Every story gets better with every cup. Place with the serving tray, 10 servings for everyone.	С каждой чашей история становится лучше. Ставится сервировочным подносом, 10 порций на всех.
+vfp_kegbase_battlecry	Keg base: Battle cry mead	Основа бочонка: Мёд боевого клича
+vfp_kegbase_battlecry_desc	Ferment in the fermentation barrel to make a mead keg.	Сбраживайте в бродильной бочке, чтобы получить бочонок мёда.
+vfp_kegbase_rower	Keg base: Rower's keg	Основа бочонка: Бочонок гребца
+vfp_kegbase_rower_desc	Ferment in the fermentation barrel to make a mead keg.	Сбраживайте в бродильной бочке, чтобы получить бочонок мёда.
+vfp_kegbase_shieldbrothers	Keg base: Shield brothers' mead	Основа бочонка: Мёд щитовых братьев
+vfp_kegbase_shieldbrothers_desc	Ferment in the fermentation barrel to make a mead keg.	Сбраживайте в бродильной бочке, чтобы получить бочонок мёда.
+vfp_kegbase_skald	Keg base: Skald's brew	Основа бочонка: Варево скальда
+vfp_kegbase_skald_desc	Ferment in the fermentation barrel to make a mead keg.	Сбраживайте в бродильной бочке, чтобы получить бочонок мёда.
+vfp_magicmushroomcream	Magic mushroom cream	Волшебный грибной крем
+vfp_magicmushroomcream_desc	Shimmers faintly. Don't stare too long.	Слегка мерцает. Не смотрите слишком долго.
+vfp_mead_bog	Bog bitter	Болотная горечь
+vfp_mead_bog_desc	Bitter as the swamp, but it keeps you dry.	Горькая, как болото, зато сохраняет сухость.
+vfp_mead_cook	Master cook's brew	Варево мастера-повара
+vfp_mead_cook_desc	One sip, and every meal lasts longer.	Один глоток — и каждая трапеза сытнее надолго.
+vfp_mead_fisher	Fisher's brew	Варево рыбака
+vfp_mead_fisher_desc	Smells of bait. The fish like that.	Пахнет наживкой. Рыбе это нравится.
+vfp_mead_galdr	Galdr mead	Мёд гальдра
+vfp_mead_galdr_desc	Runes cost less when the head is light.	Руны обходятся дешевле, когда в голове легко.
+vfp_mead_gardener	Gardener's mead	Мёд садовника
+vfp_mead_gardener_desc	Brewed from the harvest, drunk for the next one.	Сварен из урожая, выпит ради следующего.
+vfp_mead_helmsman	Helmsman's grog	Грог рулевого
+vfp_mead_helmsman_desc	The wind turns, the helmsman does not.	Ветер меняется, рулевой — нет.
+vfp_mead_hunter	Hunter's brew	Варево охотника
+vfp_mead_hunter_desc	Steady hand, swift arrow.	Твёрдая рука, быстрая стрела.
+vfp_meadbase_bog	Mead base: Bog bitter	Основа мёда: Болотная горечь
+vfp_meadbase_bog_desc	Ferment in a fermenter or fermentation barrel to make Bog bitter.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Болотную горечь».
+vfp_meadbase_cook	Mead base: Master cook's brew	Основа мёда: Варево мастера-повара
+vfp_meadbase_cook_desc	Ferment in a fermenter or fermentation barrel to make Master cook's brew.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Варево мастера-повара».
+vfp_meadbase_fisher	Mead base: Fisher's brew	Основа мёда: Варево рыбака
+vfp_meadbase_fisher_desc	Ferment in a fermenter or fermentation barrel to make Fisher's brew.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Варево рыбака».
+vfp_meadbase_galdr	Mead base: Galdr mead	Основа мёда: Мёд гальдра
+vfp_meadbase_galdr_desc	Ferment in a fermenter or fermentation barrel to make Galdr mead.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Мёд гальдра».
+vfp_meadbase_gardener	Mead base: Gardener's mead	Основа мёда: Мёд садовника
+vfp_meadbase_gardener_desc	Ferment in a fermenter or fermentation barrel to make Gardener's mead.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Мёд садовника».
+vfp_meadbase_helmsman	Mead base: Helmsman's grog	Основа мёда: Грог рулевого
+vfp_meadbase_helmsman_desc	Ferment in a fermenter or fermentation barrel to make Helmsman's grog.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Грог рулевого».
+vfp_meadbase_hunter	Mead base: Hunter's brew	Основа мёда: Варево охотника
+vfp_meadbase_hunter_desc	Ferment in a fermenter or fermentation barrel to make Hunter's brew.	Сбраживайте в ферментере или бродильной бочке, чтобы получить «Варево охотника».
+vfp_midsummercake	Midsummer berry cake	Ягодный пирог середины лета
+vfp_midsummercake_desc	Tastes of long days and short nights.	Вкус долгих дней и коротких ночей.
+vfp_mooseburger	Moose burger	Бургер из лося
+vfp_mooseburger_desc	A moose between two breads.	Лось между двумя хлебами.
+vfp_northernoatporridge	Northern lights oat porridge	Овсяная каша северного сияния
+vfp_northernoatporridge_desc	Warms you inside when everything outside freezes.	Согревает изнутри, когда снаружи всё замерзает.
+vfp_pufferbarleypan	Pufferfish barley pan	Ячмень с рыбой фугу на сковороде
+vfp_pufferbarleypan_desc	Prepared correctly. Hopefully.	Приготовлено правильно. Надеемся.
+vfp_royalmistragout	Royal mist ragout	Королевское туманное рагу
+vfp_royalmistragout_desc	Fit for a jarl. Or a hungry viking.	Достойно ярла. Или голодного викинга.
+vfp_runedryingrack	Runic Drying Rack	Руническая сушилка
+vfp_runedryingrack_desc	Runic Cauldron upgrade. Raises the cooking station level to 3. Place near the Runic Cauldron.	Улучшение для рунического котла. Повышает уровень станции до 3. Ставьте рядом с руническим котлом.
+vfp_scroll_bogbloodsausage	Recipe scroll: Bog witch blood sausage	Свиток рецепта: Кровяная колбаса болотной ведьмы
+vfp_scroll_bogbloodsausage_desc	Secret recipe from the Swamp. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Тайный рецепт из Болота. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 2).
+vfp_scroll_dvergrmushroomloaf	Recipe scroll: Dvergr mushroom loaf	Свиток рецепта: Грибной хлеб двергров
+vfp_scroll_dvergrmushroomloaf_desc	Secret recipe from the Mistlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	Тайный рецепт из Туманных земель. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 3).
+vfp_scroll_frostwolfroulade	Recipe scroll: Frost wolf roulade	Свиток рецепта: Рулет из морозного волка
+vfp_scroll_frostwolfroulade_desc	Secret recipe from the Mountains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Тайный рецепт из Гор. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 2).
+vfp_scroll_fulingfriedegg	Recipe scroll: Fuling fried egg	Свиток рецепта: Яичница фулингов
+vfp_scroll_fulingfriedegg_desc	Secret recipe from the Plains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Тайный рецепт с Равнин. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 2).
+vfp_scroll_graveshroom	Recipe scroll: Stuffed grave shroom	Свиток рецепта: Фаршированный могильный гриб
+vfp_scroll_graveshroom_desc	Secret recipe from the Black Forest. Right-click to learn it. Cooked at the Runic Cauldron (level 1).	Тайный рецепт из Чёрного леса. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 1).
+vfp_scroll_known	You already know this recipe.	Вы уже знаете этот рецепт.
+vfp_scroll_learned	Secret recipe learned:	Тайный рецепт изучен:
+vfp_scroll_sulphurskewer	Recipe scroll: Sulphur skewer	Свиток рецепта: Серный шашлык
+vfp_scroll_sulphurskewer_desc	Secret recipe from the Ashlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	Тайный рецепт из Пепельных земель. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 3).
+vfp_scroll_ymirpancaketower	Recipe scroll: Ymir's pancake tower	Свиток рецепта: Блинная башня Имира
+vfp_scroll_ymirpancaketower_desc	Secret recipe from the Deep North. Right-click to learn it. Cooked at the Runic Cauldron (level 4).	Тайный рецепт с Глубокого севера. ПКМ, чтобы выучить. Готовится в руническом котле (уровень 4).
+vfp_secret_bogbloodsausage	Bog witch blood sausage	Кровяная колбаса болотной ведьмы
+vfp_secret_bogbloodsausage_desc	The bog witch won't share the recipe. You have it anyway.	Болотная ведьма не делится рецептом. А он у вас всё равно есть.
+vfp_secret_bogbloodsausage_eff	Draugr's dread	Гроза драугров
+vfp_secret_bogbloodsausage_hint	Scroll from sunken crypts, or from Haldor after defeating Bonemass	Свиток из затонувших склепов или у Хальдора после победы над Массой костей
+vfp_secret_bogbloodsausage_tip	+10% damage against undead.	+10% урона по нежити.
+vfp_secret_dvergrmushroomloaf	Dvergr mushroom loaf	Грибной хлеб двергров
+vfp_secret_dvergrmushroomloaf_desc	The dvergr bake in the dark. The bread glows on its own.	Двергры пекут в темноте. Хлеб светится сам по себе.
+vfp_secret_dvergrmushroomloaf_eff	Long runner	Выносливый бегун
+vfp_secret_dvergrmushroomloaf_hint	Scroll from dvergr ruins and infested mines, or from Haldor after defeating The Queen	Свиток из руин двергров и заражённых шахт или у Хальдора после победы над Королевой
+vfp_secret_dvergrmushroomloaf_tip	Sprinting costs 15% less stamina.	Бег стоит на 15% меньше выносливости.
+vfp_secret_frostwolfroulade	Frost wolf roulade	Рулет из морозного волка
+vfp_secret_frostwolfroulade_desc	Served as cold as the wolf was.	Подаётся таким же холодным, каким был волк.
+vfp_secret_frostwolfroulade_eff	Sure-footed	Твёрдая поступь
+vfp_secret_frostwolfroulade_hint	Scroll from frost caves, or from Haldor after defeating Moder	Свиток из ледяных пещер или у Хальдора после победы над Модером
+vfp_secret_frostwolfroulade_tip	50% less fall damage.	На 50% меньше урона от падения.
+vfp_secret_fulingfriedegg	Fuling fried egg	Яичница фулингов
+vfp_secret_fulingfriedegg_desc	The fulings don't know what they're missing.	Фулинги даже не знают, что теряют.
+vfp_secret_fulingfriedegg_eff	Shield wall	Стена щитов
+vfp_secret_fulingfriedegg_hint	Scroll from fuling villages, or from Haldor after defeating Yagluth	Свиток из деревень фулингов или у Хальдора после победы над Яглутом
+vfp_secret_fulingfriedegg_tip	Blocking costs 15% less stamina.	Блок стоит на 15% меньше выносливости.
+vfp_secret_graveshroom	Stuffed grave shroom	Фаршированный могильный гриб
+vfp_secret_graveshroom_desc	Stuffed to the brim with berries and meat. Enjoy quietly.	Доверху набит ягодами и мясом. Наслаждайтесь тихо.
+vfp_secret_graveshroom_eff	Soft-footed	Тихий шаг
+vfp_secret_graveshroom_hint	Scroll from burial chambers and troll caves, or from Haldor after defeating The Elder	Свиток из курганов и пещер троллей или у Хальдора после победы над Древним
+vfp_secret_graveshroom_tip	Sneaking costs 25% less stamina.	Скрытное передвижение стоит на 25% меньше выносливости.
+vfp_secret_locked	??? – Secret recipe	??? – Тайный рецепт
+vfp_secret_locked_desc	Find the matching recipe scroll to learn this secret recipe.	Найдите подходящий свиток рецепта, чтобы выучить этот тайный рецепт.
+vfp_secret_sulphurskewer	Sulphur skewer	Серный шашлык
+vfp_secret_sulphurskewer_desc	Smells like a volcano. Tastes like more.	Пахнет вулканом. На вкус — хочется ещё.
+vfp_secret_sulphurskewer_eff	Nimble warrior	Ловкий воин
+vfp_secret_sulphurskewer_hint	Scroll from the fortresses of the Ashlands, or from Haldor after defeating Fader	Свиток из крепостей Пепельных земель или у Хальдора после победы над Фадером
+vfp_secret_sulphurskewer_tip	Dodge rolls cost 20% less stamina.	Перекаты стоят на 20% меньше выносливости.
+vfp_secret_ymirpancaketower	Ymir's pancake tower	Блинная башня Имира
+vfp_secret_ymirpancaketower_desc	A tower as tall as Ymir's hunger.	Башня высотой с голод Имира.
+vfp_secret_ymirpancaketower_eff	Firm stance	Устойчивая стойка
+vfp_secret_ymirpancaketower_hint	Scroll from chests in the Deep North, or from Haldor after defeating Kall Fimbulbringer	Свиток из сундуков Глубокого севера или у Хальдора после победы над Каллем Фимбулбрингером
+vfp_secret_ymirpancaketower_tip	You stagger 25% less.	Вас оглушает на 25% реже.
+vfp_sort_eitr	Eitr	Эйтр
+vfp_sort_health	Health	Здоровье
+vfp_sort_stamina	Stamina	Выносливость
+vfp_station	Runic Cauldron	Рунический котёл
+vfp_station_desc	A runic cauldron for preparing special dishes. Has a built-in fire: add wood like at a campfire.	Рунический котёл для особых блюд. Со встроенным огнём: подбрасывайте дрова, как в костёр.
+vfp_swampfishstew	Swamp fish stew	Рагу из болотной рыбы
+vfp_swampfishstew_desc	Smells of the bog. Tastes like it too.	Пахнет болотом. И на вкус так же.
+vfp_ticksud	Tick broth	Клещевой отвар
+vfp_ticksud_desc	Better not ask what's in it.	Лучше не спрашивать, что внутри.
+vfp_turnipghostsoup	Grinning turnip broth	Ухмыляющийся репный бульон
+vfp_turnipghostsoup_desc	The turnip grins back.	Репа ухмыляется в ответ.
+vfp_victory_bonemass	Bog banquet	Болотное пиршество
+vfp_victory_bonemass_boss	Bonemass	Массой костей
+vfp_victory_bonemass_desc	A banquet for the victory over Bonemass. Don't ask what floats in the stew.\n\n<color=#ffd27a>Victory feast for the whole group: Less poison damage, health regenerates 25% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Пиршество в честь победы над Массой костей. Не спрашивайте, что плавает в похлёбке.\n\n<color=#ffd27a>Победный пир для всей группы: меньше урона от яда, здоровье восстанавливается на 25% быстрее. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_bonemass_eff	Bog resilience	Болотная стойкость
+vfp_victory_bonemass_hint	Defeat Bonemass.	Победите Массу костей.
+vfp_victory_bonemass_tip	Less poison damage, health regenerates 25% faster.	Меньше урона от яда, здоровье восстанавливается на 25% быстрее.
+vfp_victory_eikthyr	Stag king's roast	Жаркое короля оленей
+vfp_victory_eikthyr_boss	Eikthyr	Эйктюром
+vfp_victory_eikthyr_desc	A feast to honour the victory over Eikthyr. It still crackles a little.\n\n<color=#ffd27a>Victory feast for the whole group: You move 10% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Пир в честь победы над Эйктюром. Всё ещё немного потрескивает.\n\n<color=#ffd27a>Победный пир для всей группы: вы двигаетесь на 10% быстрее. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_eikthyr_eff	Stag king's stride	Поступь короля оленей
+vfp_victory_eikthyr_hint	Defeat Eikthyr.	Победите Эйктюра.
+vfp_victory_eikthyr_tip	You move 10% faster.	Вы двигаетесь на 10% быстрее.
+vfp_victory_elder	Elder's root feast	Корневой пир Древнего
+vfp_victory_elder_boss	the Elder	Древним
+vfp_victory_elder_desc	Roots, mushrooms and berries from the Elder's forest. Smells of moss and victory.\n\n<color=#ffd27a>Victory feast for the whole group: Attacks and chopping wood cost 15% less stamina. (30 minutes)</color>\nPlace it with the Serving Tray.	Корни, грибы и ягоды из леса Древнего. Пахнет мхом и победой.\n\n<color=#ffd27a>Победный пир для всей группы: атаки и рубка деревьев стоят на 15% меньше выносливости. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_elder_eff	Elder's strength	Сила Древнего
+vfp_victory_elder_hint	Defeat the Elder.	Победите Древнего.
+vfp_victory_elder_tip	Attacks and chopping wood cost 15% less stamina.	Атаки и рубка деревьев стоят на 15% меньше выносливости.
+vfp_victory_fader	Ember victory meal	Огненная победная трапеза
+vfp_victory_fader_boss	Fader	Фадером
+vfp_victory_fader_desc	From the embers of the Ashlands, in honour of the victory over Fader. Careful, hot.\n\n<color=#ffd27a>Victory feast for the whole group: Fire damage halved. (30 minutes)</color>\nPlace it with the Serving Tray.	Из углей Пепельных земель, в честь победы над Фадером. Осторожно, горячо.\n\n<color=#ffd27a>Победный пир для всей группы: урон от огня вдвое меньше. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_fader_eff	Ember victory	Огненная победа
+vfp_victory_fader_hint	Defeat Fader.	Победите Фадера.
+vfp_victory_fader_tip	Fire damage halved.	Урон от огня вдвое меньше.
+vfp_victory_fimbul	Fimbul banquet	Пир Фимбула
+vfp_victory_fimbul_boss	Kall Fimbulbringer	Каллем Фимбулбрингером
+vfp_victory_fimbul_desc	Moose roast, oat porridge and berries from the eternal ice. Fimbulwinter is over. For now.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, stamina regenerates 15% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Жаркое из лося, овсяная каша и ягоды из вечных льдов. Фимбулвинтер позади. Пока что.\n\n<color=#ffd27a>Победный пир для всей группы: меньше урона от холода, выносливость восстанавливается на 15% быстрее. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_fimbul_eff	Fimbul warmth	Тепло Фимбула
+vfp_victory_fimbul_hint	Defeat Kall Fimbulbringer.	Победите Калля Фимбулбрингера.
+vfp_victory_fimbul_tip	Less frost damage, stamina regenerates 15% faster.	Меньше урона от холода, выносливость восстанавливается на 15% быстрее.
+vfp_victory_locked	??? – Victory feast	??? – Победный пир
+vfp_victory_locked_desc	Defeat the boss to unlock this victory feast.	Победите босса, чтобы открыть этот победный пир.
+vfp_victory_moder	Dragon feast	Драконий пир
+vfp_victory_moder_boss	Moder	Модером
+vfp_victory_moder_desc	Wolf roast, onions and frost. A feast for everyone who defeated Moder.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, 50% less fall damage. (30 minutes)</color>\nPlace it with the Serving Tray.	Волчье жаркое, лук и мороз. Пир для всех, кто одолел Модера.\n\n<color=#ffd27a>Победный пир для всей группы: меньше урона от холода, на 50% меньше урона от падения. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_moder_eff	Dragon hide	Драконья шкура
+vfp_victory_moder_hint	Defeat Moder.	Победите Модера.
+vfp_victory_moder_tip	Less frost damage, 50% less fall damage.	Меньше урона от холода, на 50% меньше урона от падения.
+vfp_victory_msg	You celebrate the victory over	Вы празднуете победу над
+vfp_victory_queen	Queen's banquet	Пиршество Королевы
+vfp_victory_queen_boss	the Queen	Королевой
+vfp_victory_queen_desc	A banquet from the Queen's realm. The mushrooms still glow. A little.\n\n<color=#ffd27a>Victory feast for the whole group: +100 carry weight, 15% less damage from seekers, gjall and ticks. (30 minutes)</color>\nPlace it with the Serving Tray.	Пиршество из царства Королевы. Грибы всё ещё светятся. Чуть-чуть.\n\n<color=#ffd27a>Победный пир для всей группы: +100 к переносимому весу, на 15% меньше урона от искателей, гьяллов и клещей. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_queen_eff	Queen's carapace	Панцирь Королевы
+vfp_victory_queen_hint	Defeat the Queen.	Победите Королеву.
+vfp_victory_queen_tip	+100 carry weight, 15% less damage from seekers, gjall and ticks.	+100 к переносимому весу, на 15% меньше урона от искателей, гьяллов и клещей.
+vfp_victory_yagluth	Fire king's table	Стол огненного короля
+vfp_victory_yagluth_boss	Yagluth	Яглутом
+vfp_victory_yagluth_desc	Glowing roast and fresh bread. Yagluth's fire now burns in your belly.\n\n<color=#ffd27a>Victory feast for the whole group: Your hits deal an extra 10% fire damage. (30 minutes)</color>\nPlace it with the Serving Tray.	Пылающее жаркое и свежий хлеб. Огонь Яглута теперь горит в вашем животе.\n\n<color=#ffd27a>Победный пир для всей группы: ваши удары наносят дополнительно 10% урона огнём. (30 минут)</color>\nСтавится сервировочным подносом.
+vfp_victory_yagluth_eff	Fire of the king	Огонь короля
+vfp_victory_yagluth_hint	Defeat Yagluth.	Победите Яглута.
+vfp_victory_yagluth_tip	Your hits deal an extra 10% fire damage.	Ваши удары наносят дополнительно 10% урона огнём.
+vfp_wolfherbroast	Wolf herb roast	Волчье жаркое с травами
+vfp_wolfherbroast_desc	The wolf would have eaten you too.	Волк бы вас тоже съел.
+vfp_wolfthistlestew	Dragon broth	Драконий бульон
+vfp_wolfthistlestew_desc	It tingles. That's normal.	Покалывает. Так и должно быть.
+vfp_yellowmushroomsoup	Yellow mushroom soup	Суп из жёлтых грибов
+vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Жёлтый. Тёплый. Надеемся, грибы те самые.
+vfp_yuleroast	Yule roast	Йольское жаркое
+vfp_yuleroast_desc	A feast roast for the longest night of the year.	Праздничное жаркое для самой длинной ночи года.

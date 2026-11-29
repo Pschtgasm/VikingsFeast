@@ -1,0 +1,286 @@
+# Viking's Feast - Spanish translation. One line per text: key<TAB>English source<TAB>translation. \n = line break.
+# A translation is only used while the English source still matches exactly; otherwise the English text is shown.
+vfp_anglermistsoup	Anglerfish mist soup	Sopa brumosa de rape
+vfp_anglermistsoup_desc	Glows in the bowl. And later in your belly.	Brilla en el cuenco. Y luego en tu barriga.
+vfp_asksvinemberfeast	Asksvin ember feast	Festín de asksvin a las brasas
+vfp_asksvinemberfeast_desc	A feast of ash and fire.	Un festín de ceniza y fuego.
+vfp_asksvinfireroast	Volcanic vulture roast	Asado de buitre volcánico
+vfp_asksvinfireroast_desc	Spicy. Very spicy.	Picante. Muy picante.
+vfp_berrymash	Forest berry mash	Puré de bayas del bosque
+vfp_berrymash_desc	Sweet, sticky and gone in no time.	Dulce, pegajoso y desaparece en un momento.
+vfp_bloodthistlestew	Blood seaweed stew	Guiso de sangre y algas
+vfp_bloodthistlestew_desc	Dark, thick and slightly alive.	Oscuro, espeso y un poco vivo.
+vfp_boarherbroast	Boar herb roast	Jabalí asado a las hierbas
+vfp_boarherbroast_desc	A whole boar. Well, almost.	Un jabalí entero. Bueno, casi.
+vfp_buff_fire	Ember ward	Protección de brasas
+vfp_buff_fire_tip	Slightly less fire damage.	Un poco menos de daño de fuego.
+vfp_buff_frost	Frost ward	Protección de escarcha
+vfp_buff_frost_tip	Slightly less frost damage.	Un poco menos de daño de escarcha.
+vfp_buff_ghost	Ghostly vigor	Vigor fantasmal
+vfp_buff_ghost_tip	Health regenerates a little faster.	La salud se regenera un poco más rápido.
+vfp_buff_mind	Clear mind	Mente clara
+vfp_buff_mind_tip	Eitr regenerates a little faster.	El eitr se regenera un poco más rápido.
+vfp_buff_north	Northern strength	Fuerza de la aurora
+vfp_buff_north_tip	Stamina regenerates a little faster.	El aguante se regenera un poco más rápido.
+vfp_buff_poison	Bog-hardened	Curtido en el pantano
+vfp_buff_poison_tip	Slightly less poison damage.	Un poco menos de daño de veneno.
+vfp_buff_summer	Midsummer joy	Alegría de pleno verano
+vfp_buff_summer_tip	Stamina regenerates a little faster.	El aguante se regenera un poco más rápido.
+vfp_buff_yule	Yule warmth	Calor de Yule
+vfp_buff_yule_tip	Slightly less frost damage.	Un poco menos de daño de escarcha.
+vfp_draugrstew	Draugr meat stew	Guiso de carne de draugr
+vfp_draugrstew_desc	No draugr were harmed. Probably.	Ningún draugr salió herido. Probablemente.
+vfp_drinkfx_battlecry	Battle cry	Grito de guerra
+vfp_drinkfx_battlecry_tip	+5% damage while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	+5% de daño mientras haya otro jugador cerca. Festín: más fuerte con 3+ jugadores. Descanso: descansado más rápido.
+vfp_drinkfx_bog	Dry	Seco
+vfp_drinkfx_bog_tip	No wet effect.	Sin efecto de mojado.
+vfp_drinkfx_cook	Gourmet	Gourmet
+vfp_drinkfx_cook_tip	Eaten food lasts 10% longer.	La comida ingerida dura un 10% más.
+vfp_drinkfx_fisher	Angler's luck	Suerte del pescador
+vfp_drinkfx_fisher_tip	Fish bite more readily.	Los peces pican con más facilidad.
+vfp_drinkfx_galdr	Galdr	Galdr
+vfp_drinkfx_galdr_tip	Spells cost 10% less eitr.	Los hechizos cuestan un 10% menos de eitr.
+vfp_drinkfx_gardener	Green thumb	Buena mano
+vfp_drinkfx_gardener_tip	20% chance of an extra yield when harvesting and picking.	20% de probabilidad de cosecha extra al cosechar y recolectar.
+vfp_drinkfx_helmsman	Wind catcher	Atrapavientos
+vfp_drinkfx_helmsman_tip	Side wind drives the ship 20% better (when steering).	El viento lateral impulsa el barco un 20% mejor (al timón).
+vfp_drinkfx_hunter	Steady hand	Pulso firme
+vfp_drinkfx_hunter_tip	Bows and crossbows draw 10% faster.	Arcos y ballestas se tensan un 10% más rápido.
+vfp_drinkfx_rower	Oar rhythm	Ritmo de remo
+vfp_drinkfx_rower_tip	+3% sailing speed per player on board (max +12%). Feast: stronger with 3+ players. Rest: rested faster.	+3% de velocidad de navegación por jugador a bordo (máx. +12%). Festín: más fuerte con 3+ jugadores. Descanso: descansado más rápido.
+vfp_drinkfx_shieldbrothers	Shield wall	Muro de escudos
+vfp_drinkfx_shieldbrothers_tip	-5% damage taken while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	-5% de daño recibido mientras haya otro jugador cerca. Festín: más fuerte con 3+ jugadores. Descanso: descansado más rápido.
+vfp_drinkfx_skald	Skald's song	Canción del escaldo
+vfp_drinkfx_skald_tip	Skills rise 10% faster. Feast: stronger with 3+ players. Rest: rested faster.	Las habilidades suben un 10% más rápido. Festín: más fuerte con 3+ jugadores. Descanso: descansado más rápido.
+vfp_emberherbsoup	Ember herb soup	Sopa de hierbas ardientes
+vfp_emberherbsoup_desc	Blow on it first. Then blow again.	Sopla primero. Luego vuelve a soplar.
+vfp_eternalfrostessence	Essence of eternal frost	Esencia de la escarcha eterna
+vfp_eternalfrostessence_desc	So cold your teeth chatter.	Tan fría que castañetean los dientes.
+vfp_feastbog	Bog feast	Festín del pantano
+vfp_feastbog_desc	Smells of the bog. Everyone eats anyway.	Huele a pantano. Todos comen igualmente.
+vfp_feastharvest	Golden harvest table	Mesa de la cosecha dorada
+vfp_feastharvest_desc	Enough for a whole village. Or three hungry vikings.	Suficiente para una aldea entera. O para tres vikingos hambrientos.
+vfp_feastnorthernlights	Northern lights banquet	Banquete de la aurora boreal
+vfp_feastnorthernlights_desc	Warms belly and soul when everything outside freezes.	Calienta barriga y alma cuando fuera todo se congela.
+vfp_feed_armorgrain	Armor grain	Grano blindado
+vfp_feed_armorgrain_desc	Hard as the Plains. Tough as a lox.\n\n<color=#FFCC4D>25% less damage taken.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Duro como las Llanuras. Resistente como un lox.\n\n<color=#FFCC4D>25% menos de daño recibido.</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_embershell	Ember shell	Caparazón de brasas
+vfp_feed_embershell_desc	Warm inside. Let the embers come.\n\n<color=#FF7A33>50% less fire damage and slow healing.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Calor por dentro. Que vengan las brasas.\n\n<color=#FF7A33>50% menos de daño de fuego y curación lenta.</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_fenrirbite	Fenrir's bite	Mordisco de Fenrir
+vfp_feed_fenrirbite_desc	Smells like wolf. Bites like one too.\n\n<color=#8CCBFF>+25% damage.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Huele a lobo. Y muerde como uno.\n\n<color=#8CCBFF>+25% de daño.</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_freyalure	Freya's lure	Cebo de Freya
+vfp_feed_freyalure_desc	Freya looks away. The animals don't.\n\n<color=#FF7AB8>Tamed animals breed faster (chance x2, pregnancy /2).</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Freya mira hacia otro lado. Los animales no.\n\n<color=#FF7AB8>Los animales domesticados se reproducen más rápido (probabilidad x2, gestación /2).</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_given	Fed:	Alimentado:
+vfp_feed_nornblessing	Norns' blessing	Bendición de las nornas
+vfp_feed_nornblessing_desc	The Norns weave along. Sometimes one star more.\n\n<color=#3FA34D>25% chance that an offspring has one more star.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Las nornas tejen contigo. A veces, una estrella más.\n\n<color=#3FA34D>25% de probabilidad de que una cría tenga una estrella más.</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_notarget	Look at an animal to feed it.	Mira a un animal para alimentarlo.
+vfp_feed_star	The Norns' blessing works: an offspring with one more star!	La bendición de las nornas funciona: ¡una cría con una estrella más!
+vfp_feed_tamingherb	Taming herb	Hierba domadora
+vfp_feed_tamingherb_desc	Smells like the Meadows. The beast softens.\n\n<color=#B8FF4D>Wild animals tame 2 times as fast, stay calm and do not attack.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	Huele a las Praderas. La bestia se ablanda.\n\n<color=#B8FF4D>Los animales salvajes se domestican 2 veces más rápido, se mantienen tranquilos y no atacan.</color>\n\nPara jabalí, lobo, lox, asksvin y gallina. Mira al animal y pulsa la tecla de la barra rápida, o déjalo en el suelo. Dura 30 minutos, como máximo 2 piensos por animal.
+vfp_feed_wrong	This animal does not eat animal feed.	Este animal no come pienso.
+vfp_ferment_left	Ready in	Listo en
+vfp_fermentbarrel	Fermentation Barrel	Barril de fermentación
+vfp_fermentbarrel_desc	Runic Cauldron upgrade (station level 2). Ferments mead, even without a roof. Mead kegs can only be brewed here.	Mejora del caldero rúnico (nivel de estación 2). Fermenta hidromiel, incluso sin techo. Los barriles de hidromiel solo se elaboran aquí.
+vfp_fire	Cauldron fire	Fuego del caldero
+vfp_fire_add	Add wood	Añadir leña
+vfp_fire_fuel	Fuel	Combustible
+vfp_flatbreaddough	Hearty flatbread dough	Masa de pan plano sustancioso
+vfp_flatbreaddough_desc	Bake in an oven to make hearty flatbread.	Hornéala en un horno para hacer pan plano sustancioso.
+vfp_forestfishpan	Forest mushroom fish pan	Sartén de pescado con setas del bosque
+vfp_forestfishpan_desc	Smells of forest and campfire.	Huele a bosque y a hoguera.
+vfp_frostfishroast	Frost fish roast	Asado de pescado helado
+vfp_frostfishroast_desc	Crispy outside, icy inside.	Crujiente por fuera, helado por dentro.
+vfp_goldenbarleyporridge	Golden barley porridge	Gachas doradas de cebada
+vfp_goldenbarleyporridge_desc	Like sunrise on the Plains. With a spoon.	Como un amanecer en las Llanuras. Con cuchara.
+vfp_group_feed	Animal feed	Pienso para animales
+vfp_group_food	Food	Comida
+vfp_group_mead	Mead	Hidromiel
+vfp_group_secret	Secret recipes	Recetas secretas
+vfp_group_victory	Victory feasts	Festines de victoria
+vfp_heartyflatbread	Hearty flatbread	Pan plano sustancioso
+vfp_heartyflatbread_desc	Crispy, hearty and good for the road.	Crujiente, sustancioso y bueno para el camino.
+vfp_herbfish	Grilled herb fish	Pescado a la parrilla con hierbas
+vfp_herbfish_desc	Simple, honest, fishy.	Sencillo, honesto, a pescado.
+vfp_icedistillery	Ice Distillery	Destilería de hielo
+vfp_icedistillery_desc	Runic Cauldron upgrade. Raises the cooking station level to 4 and unlocks the dishes of the North. Place near the Runic Cauldron.	Mejora del caldero rúnico. Sube el nivel de estación a 4 y desbloquea los platos del Norte. Colócala cerca del caldero rúnico.
+vfp_keg_battlecry	Battle cry mead	Hidromiel del grito de guerra
+vfp_keg_battlecry_desc	A horn for each, a roar for all. Place with the serving tray, 10 servings for everyone.	Un cuerno para cada uno, un rugido para todos. Colócalo con la bandeja de servir, 10 raciones para todos.
+vfp_keg_rower	Rower's keg	Barril del remero
+vfp_keg_rower_desc	The more hands at the oars, the faster the boat. Place with the serving tray, 10 servings for everyone.	Cuantas más manos en los remos, más rápido el barco. Colócalo con la bandeja de servir, 10 raciones para todos.
+vfp_keg_shieldbrothers	Shield brothers' mead	Hidromiel de los hermanos de escudo
+vfp_keg_shieldbrothers_desc	Those who drink together stand together. Place with the serving tray, 10 servings for everyone.	Quienes beben juntos, resisten juntos. Colócalo con la bandeja de servir, 10 raciones para todos.
+vfp_keg_skald	Skald's brew	Brebaje del escaldo
+vfp_keg_skald_desc	Every story gets better with every cup. Place with the serving tray, 10 servings for everyone.	Cada historia mejora con cada copa. Colócalo con la bandeja de servir, 10 raciones para todos.
+vfp_kegbase_battlecry	Keg base: Battle cry mead	Base de barril: Hidromiel del grito de guerra
+vfp_kegbase_battlecry_desc	Ferment in the fermentation barrel to make a mead keg.	Fermenta en el barril de fermentación para obtener un barril de hidromiel.
+vfp_kegbase_rower	Keg base: Rower's keg	Base de barril: Barril del remero
+vfp_kegbase_rower_desc	Ferment in the fermentation barrel to make a mead keg.	Fermenta en el barril de fermentación para obtener un barril de hidromiel.
+vfp_kegbase_shieldbrothers	Keg base: Shield brothers' mead	Base de barril: Hidromiel de los hermanos de escudo
+vfp_kegbase_shieldbrothers_desc	Ferment in the fermentation barrel to make a mead keg.	Fermenta en el barril de fermentación para obtener un barril de hidromiel.
+vfp_kegbase_skald	Keg base: Skald's brew	Base de barril: Brebaje del escaldo
+vfp_kegbase_skald_desc	Ferment in the fermentation barrel to make a mead keg.	Fermenta en el barril de fermentación para obtener un barril de hidromiel.
+vfp_magicmushroomcream	Magic mushroom cream	Crema mágica de setas
+vfp_magicmushroomcream_desc	Shimmers faintly. Don't stare too long.	Brilla débilmente. No la mires demasiado tiempo.
+vfp_mead_bog	Bog bitter	Amargo del pantano
+vfp_mead_bog_desc	Bitter as the swamp, but it keeps you dry.	Amargo como el pantano, pero te mantiene seco.
+vfp_mead_cook	Master cook's brew	Brebaje del maestro cocinero
+vfp_mead_cook_desc	One sip, and every meal lasts longer.	Un sorbo, y cada comida sacia más tiempo.
+vfp_mead_fisher	Fisher's brew	Brebaje del pescador
+vfp_mead_fisher_desc	Smells of bait. The fish like that.	Huele a cebo. A los peces les gusta.
+vfp_mead_galdr	Galdr mead	Hidromiel de galdr
+vfp_mead_galdr_desc	Runes cost less when the head is light.	Las runas cuestan menos cuando la cabeza está ligera.
+vfp_mead_gardener	Gardener's mead	Hidromiel del jardinero
+vfp_mead_gardener_desc	Brewed from the harvest, drunk for the next one.	Elaborado con la cosecha, bebido por la siguiente.
+vfp_mead_helmsman	Helmsman's grog	Grog del timonel
+vfp_mead_helmsman_desc	The wind turns, the helmsman does not.	El viento cambia, el timonel no.
+vfp_mead_hunter	Hunter's brew	Brebaje del cazador
+vfp_mead_hunter_desc	Steady hand, swift arrow.	Pulso firme, flecha veloz.
+vfp_meadbase_bog	Mead base: Bog bitter	Base de hidromiel: Amargo del pantano
+vfp_meadbase_bog_desc	Ferment in a fermenter or fermentation barrel to make Bog bitter.	Fermenta en un fermentador o barril de fermentación para obtener Amargo del pantano.
+vfp_meadbase_cook	Mead base: Master cook's brew	Base de hidromiel: Brebaje del maestro cocinero
+vfp_meadbase_cook_desc	Ferment in a fermenter or fermentation barrel to make Master cook's brew.	Fermenta en un fermentador o barril de fermentación para obtener Brebaje del maestro cocinero.
+vfp_meadbase_fisher	Mead base: Fisher's brew	Base de hidromiel: Brebaje del pescador
+vfp_meadbase_fisher_desc	Ferment in a fermenter or fermentation barrel to make Fisher's brew.	Fermenta en un fermentador o barril de fermentación para obtener Brebaje del pescador.
+vfp_meadbase_galdr	Mead base: Galdr mead	Base de hidromiel: Hidromiel de galdr
+vfp_meadbase_galdr_desc	Ferment in a fermenter or fermentation barrel to make Galdr mead.	Fermenta en un fermentador o barril de fermentación para obtener Hidromiel de galdr.
+vfp_meadbase_gardener	Mead base: Gardener's mead	Base de hidromiel: Hidromiel del jardinero
+vfp_meadbase_gardener_desc	Ferment in a fermenter or fermentation barrel to make Gardener's mead.	Fermenta en un fermentador o barril de fermentación para obtener Hidromiel del jardinero.
+vfp_meadbase_helmsman	Mead base: Helmsman's grog	Base de hidromiel: Grog del timonel
+vfp_meadbase_helmsman_desc	Ferment in a fermenter or fermentation barrel to make Helmsman's grog.	Fermenta en un fermentador o barril de fermentación para obtener Grog del timonel.
+vfp_meadbase_hunter	Mead base: Hunter's brew	Base de hidromiel: Brebaje del cazador
+vfp_meadbase_hunter_desc	Ferment in a fermenter or fermentation barrel to make Hunter's brew.	Fermenta en un fermentador o barril de fermentación para obtener Brebaje del cazador.
+vfp_midsummercake	Midsummer berry cake	Pastel de bayas de pleno verano
+vfp_midsummercake_desc	Tastes of long days and short nights.	Sabe a días largos y noches cortas.
+vfp_mooseburger	Moose burger	Hamburguesa de alce
+vfp_mooseburger_desc	A moose between two breads.	Un alce entre dos panes.
+vfp_northernoatporridge	Northern lights oat porridge	Gachas de avena de la aurora boreal
+vfp_northernoatporridge_desc	Warms you inside when everything outside freezes.	Te calienta por dentro cuando fuera todo se congela.
+vfp_pufferbarleypan	Pufferfish barley pan	Sartén de cebada con pez globo
+vfp_pufferbarleypan_desc	Prepared correctly. Hopefully.	Preparado correctamente. Esperemos.
+vfp_royalmistragout	Royal mist ragout	Ragú real de la bruma
+vfp_royalmistragout_desc	Fit for a jarl. Or a hungry viking.	Digno de un jarl. O de un vikingo hambriento.
+vfp_runedryingrack	Runic Drying Rack	Secadero rúnico
+vfp_runedryingrack_desc	Runic Cauldron upgrade. Raises the cooking station level to 3. Place near the Runic Cauldron.	Mejora del caldero rúnico. Sube el nivel de estación a 3. Colócalo cerca del caldero rúnico.
+vfp_scroll_bogbloodsausage	Recipe scroll: Bog witch blood sausage	Pergamino de receta: Morcilla de la bruja del pantano
+vfp_scroll_bogbloodsausage_desc	Secret recipe from the Swamp. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Receta secreta del Pantano. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 2).
+vfp_scroll_dvergrmushroomloaf	Recipe scroll: Dvergr mushroom loaf	Pergamino de receta: Pan de setas dvergr
+vfp_scroll_dvergrmushroomloaf_desc	Secret recipe from the Mistlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	Receta secreta de las Tierras Brumosas. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 3).
+vfp_scroll_frostwolfroulade	Recipe scroll: Frost wolf roulade	Pergamino de receta: Rollo de lobo helado
+vfp_scroll_frostwolfroulade_desc	Secret recipe from the Mountains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Receta secreta de las Montañas. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 2).
+vfp_scroll_fulingfriedegg	Recipe scroll: Fuling fried egg	Pergamino de receta: Huevo frito fuling
+vfp_scroll_fulingfriedegg_desc	Secret recipe from the Plains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	Receta secreta de las Llanuras. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 2).
+vfp_scroll_graveshroom	Recipe scroll: Stuffed grave shroom	Pergamino de receta: Seta de tumba rellena
+vfp_scroll_graveshroom_desc	Secret recipe from the Black Forest. Right-click to learn it. Cooked at the Runic Cauldron (level 1).	Receta secreta de la Selva Negra. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 1).
+vfp_scroll_known	You already know this recipe.	Ya conoces esta receta.
+vfp_scroll_learned	Secret recipe learned:	Receta secreta aprendida:
+vfp_scroll_sulphurskewer	Recipe scroll: Sulphur skewer	Pergamino de receta: Brocheta de azufre
+vfp_scroll_sulphurskewer_desc	Secret recipe from the Ashlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	Receta secreta de las Tierras de Ceniza. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 3).
+vfp_scroll_ymirpancaketower	Recipe scroll: Ymir's pancake tower	Pergamino de receta: Torre de tortitas de Ymir
+vfp_scroll_ymirpancaketower_desc	Secret recipe from the Deep North. Right-click to learn it. Cooked at the Runic Cauldron (level 4).	Receta secreta del Norte Profundo. Clic derecho para aprenderla. Se cocina en el caldero rúnico (nivel 4).
+vfp_secret_bogbloodsausage	Bog witch blood sausage	Morcilla de la bruja del pantano
+vfp_secret_bogbloodsausage_desc	The bog witch won't share the recipe. You have it anyway.	La bruja del pantano no comparte la receta. Tú la tienes de todos modos.
+vfp_secret_bogbloodsausage_eff	Draugr's dread	Terror de los draugr
+vfp_secret_bogbloodsausage_hint	Scroll from sunken crypts, or from Haldor after defeating Bonemass	Pergamino de criptas hundidas, o de Haldor tras derrotar a Masa Ósea
+vfp_secret_bogbloodsausage_tip	+10% damage against undead.	+10% de daño contra no muertos.
+vfp_secret_dvergrmushroomloaf	Dvergr mushroom loaf	Pan de setas dvergr
+vfp_secret_dvergrmushroomloaf_desc	The dvergr bake in the dark. The bread glows on its own.	Los dvergr hornean en la oscuridad. El pan brilla por sí solo.
+vfp_secret_dvergrmushroomloaf_eff	Long runner	Corredor incansable
+vfp_secret_dvergrmushroomloaf_hint	Scroll from dvergr ruins and infested mines, or from Haldor after defeating The Queen	Pergamino de ruinas dvergr y minas infestadas, o de Haldor tras derrotar a la Reina
+vfp_secret_dvergrmushroomloaf_tip	Sprinting costs 15% less stamina.	Esprintar cuesta un 15% menos de aguante.
+vfp_secret_frostwolfroulade	Frost wolf roulade	Rollo de lobo helado
+vfp_secret_frostwolfroulade_desc	Served as cold as the wolf was.	Servido tan frío como estaba el lobo.
+vfp_secret_frostwolfroulade_eff	Sure-footed	Paso seguro
+vfp_secret_frostwolfroulade_hint	Scroll from frost caves, or from Haldor after defeating Moder	Pergamino de cuevas heladas, o de Haldor tras derrotar a Moder
+vfp_secret_frostwolfroulade_tip	50% less fall damage.	50% menos de daño por caída.
+vfp_secret_fulingfriedegg	Fuling fried egg	Huevo frito fuling
+vfp_secret_fulingfriedegg_desc	The fulings don't know what they're missing.	Los fulings no saben lo que se pierden.
+vfp_secret_fulingfriedegg_eff	Shield wall	Muro de escudos
+vfp_secret_fulingfriedegg_hint	Scroll from fuling villages, or from Haldor after defeating Yagluth	Pergamino de aldeas fuling, o de Haldor tras derrotar a Yagluth
+vfp_secret_fulingfriedegg_tip	Blocking costs 15% less stamina.	Bloquear cuesta un 15% menos de aguante.
+vfp_secret_graveshroom	Stuffed grave shroom	Seta de tumba rellena
+vfp_secret_graveshroom_desc	Stuffed to the brim with berries and meat. Enjoy quietly.	Rellena hasta arriba de bayas y carne. Disfrútala en silencio.
+vfp_secret_graveshroom_eff	Soft-footed	Pies ligeros
+vfp_secret_graveshroom_hint	Scroll from burial chambers and troll caves, or from Haldor after defeating The Elder	Pergamino de cámaras funerarias y cuevas de troll, o de Haldor tras derrotar al Anciano
+vfp_secret_graveshroom_tip	Sneaking costs 25% less stamina.	Moverse con sigilo cuesta un 25% menos de aguante.
+vfp_secret_locked	??? – Secret recipe	??? – Receta secreta
+vfp_secret_locked_desc	Find the matching recipe scroll to learn this secret recipe.	Encuentra el pergamino de receta correspondiente para aprender esta receta secreta.
+vfp_secret_sulphurskewer	Sulphur skewer	Brocheta de azufre
+vfp_secret_sulphurskewer_desc	Smells like a volcano. Tastes like more.	Huele a volcán. Sabe a querer más.
+vfp_secret_sulphurskewer_eff	Nimble warrior	Guerrero ágil
+vfp_secret_sulphurskewer_hint	Scroll from the fortresses of the Ashlands, or from Haldor after defeating Fader	Pergamino de las fortalezas de las Tierras de Ceniza, o de Haldor tras derrotar a Fader
+vfp_secret_sulphurskewer_tip	Dodge rolls cost 20% less stamina.	Las esquivas cuestan un 20% menos de aguante.
+vfp_secret_ymirpancaketower	Ymir's pancake tower	Torre de tortitas de Ymir
+vfp_secret_ymirpancaketower_desc	A tower as tall as Ymir's hunger.	Una torre tan alta como el hambre de Ymir.
+vfp_secret_ymirpancaketower_eff	Firm stance	Postura firme
+vfp_secret_ymirpancaketower_hint	Scroll from chests in the Deep North, or from Haldor after defeating Kall Fimbulbringer	Pergamino de cofres del Norte Profundo, o de Haldor tras derrotar a Kall Fimbulbringer
+vfp_secret_ymirpancaketower_tip	You stagger 25% less.	Te tambaleas un 25% menos.
+vfp_sort_eitr	Eitr	Eitr
+vfp_sort_health	Health	Salud
+vfp_sort_stamina	Stamina	Aguante
+vfp_station	Runic Cauldron	Caldero rúnico
+vfp_station_desc	A runic cauldron for preparing special dishes. Has a built-in fire: add wood like at a campfire.	Un caldero rúnico para preparar platos especiales. Tiene fuego incorporado: añade leña como en una hoguera.
+vfp_swampfishstew	Swamp fish stew	Guiso de pescado del pantano
+vfp_swampfishstew_desc	Smells of the bog. Tastes like it too.	Huele a pantano. Y sabe igual.
+vfp_ticksud	Tick broth	Caldo de garrapata
+vfp_ticksud_desc	Better not ask what's in it.	Mejor no preguntes qué lleva.
+vfp_turnipghostsoup	Grinning turnip broth	Caldo de nabo sonriente
+vfp_turnipghostsoup_desc	The turnip grins back.	El nabo te devuelve la sonrisa.
+vfp_victory_bonemass	Bog banquet	Banquete del pantano
+vfp_victory_bonemass_boss	Bonemass	Masa Ósea
+vfp_victory_bonemass_desc	A banquet for the victory over Bonemass. Don't ask what floats in the stew.\n\n<color=#ffd27a>Victory feast for the whole group: Less poison damage, health regenerates 25% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Un banquete por la victoria sobre Masa Ósea. No preguntes qué flota en el guiso.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: menos daño de veneno, la salud se regenera un 25% más rápido. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_bonemass_eff	Bog resilience	Resistencia del pantano
+vfp_victory_bonemass_hint	Defeat Bonemass.	Derrota a Masa Ósea.
+vfp_victory_bonemass_tip	Less poison damage, health regenerates 25% faster.	Menos daño de veneno, la salud se regenera un 25% más rápido.
+vfp_victory_eikthyr	Stag king's roast	Asado del rey ciervo
+vfp_victory_eikthyr_boss	Eikthyr	Eikthyr
+vfp_victory_eikthyr_desc	A feast to honour the victory over Eikthyr. It still crackles a little.\n\n<color=#ffd27a>Victory feast for the whole group: You move 10% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Un festín en honor a la victoria sobre Eikthyr. Todavía chisporrotea un poco.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: te mueves un 10% más rápido. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_eikthyr_eff	Stag king's stride	Zancada del rey ciervo
+vfp_victory_eikthyr_hint	Defeat Eikthyr.	Derrota a Eikthyr.
+vfp_victory_eikthyr_tip	You move 10% faster.	Te mueves un 10% más rápido.
+vfp_victory_elder	Elder's root feast	Festín de raíces del Anciano
+vfp_victory_elder_boss	the Elder	el Anciano
+vfp_victory_elder_desc	Roots, mushrooms and berries from the Elder's forest. Smells of moss and victory.\n\n<color=#ffd27a>Victory feast for the whole group: Attacks and chopping wood cost 15% less stamina. (30 minutes)</color>\nPlace it with the Serving Tray.	Raíces, setas y bayas del bosque del Anciano. Huele a musgo y a victoria.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: los ataques y talar árboles cuestan un 15% menos de aguante. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_elder_eff	Elder's strength	Fuerza del Anciano
+vfp_victory_elder_hint	Defeat the Elder.	Derrota al Anciano.
+vfp_victory_elder_tip	Attacks and chopping wood cost 15% less stamina.	Los ataques y talar árboles cuestan un 15% menos de aguante.
+vfp_victory_fader	Ember victory meal	Comida de victoria ardiente
+vfp_victory_fader_boss	Fader	Fader
+vfp_victory_fader_desc	From the embers of the Ashlands, in honour of the victory over Fader. Careful, hot.\n\n<color=#ffd27a>Victory feast for the whole group: Fire damage halved. (30 minutes)</color>\nPlace it with the Serving Tray.	De las brasas de las Tierras de Ceniza, en honor a la victoria sobre Fader. Cuidado, quema.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: el daño de fuego se reduce a la mitad. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_fader_eff	Ember victory	Victoria ardiente
+vfp_victory_fader_hint	Defeat Fader.	Derrota a Fader.
+vfp_victory_fader_tip	Fire damage halved.	El daño de fuego se reduce a la mitad.
+vfp_victory_fimbul	Fimbul banquet	Banquete de Fimbul
+vfp_victory_fimbul_boss	Kall Fimbulbringer	Kall Fimbulbringer
+vfp_victory_fimbul_desc	Moose roast, oat porridge and berries from the eternal ice. Fimbulwinter is over. For now.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, stamina regenerates 15% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	Asado de alce, gachas de avena y bayas del hielo eterno. El Fimbulvetr ha terminado. Por ahora.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: menos daño de escarcha, el aguante se regenera un 15% más rápido. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_fimbul_eff	Fimbul warmth	Calor de Fimbul
+vfp_victory_fimbul_hint	Defeat Kall Fimbulbringer.	Derrota a Kall Fimbulbringer.
+vfp_victory_fimbul_tip	Less frost damage, stamina regenerates 15% faster.	Menos daño de escarcha, el aguante se regenera un 15% más rápido.
+vfp_victory_locked	??? – Victory feast	??? – Festín de victoria
+vfp_victory_locked_desc	Defeat the boss to unlock this victory feast.	Derrota al jefe para desbloquear este festín de victoria.
+vfp_victory_moder	Dragon feast	Festín del dragón
+vfp_victory_moder_boss	Moder	Moder
+vfp_victory_moder_desc	Wolf roast, onions and frost. A feast for everyone who defeated Moder.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, 50% less fall damage. (30 minutes)</color>\nPlace it with the Serving Tray.	Asado de lobo, cebollas y escarcha. Un festín para todos los que vencieron a Moder.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: menos daño de escarcha, 50% menos de daño por caída. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_moder_eff	Dragon hide	Piel de dragón
+vfp_victory_moder_hint	Defeat Moder.	Derrota a Moder.
+vfp_victory_moder_tip	Less frost damage, 50% less fall damage.	Menos daño de escarcha, 50% menos de daño por caída.
+vfp_victory_msg	You celebrate the victory over	¡Celebráis la victoria sobre
+vfp_victory_queen	Queen's banquet	Banquete de la Reina
+vfp_victory_queen_boss	the Queen	la Reina
+vfp_victory_queen_desc	A banquet from the Queen's realm. The mushrooms still glow. A little.\n\n<color=#ffd27a>Victory feast for the whole group: +100 carry weight, 15% less damage from seekers, gjall and ticks. (30 minutes)</color>\nPlace it with the Serving Tray.	Un banquete del reino de la Reina. Las setas todavía brillan. Un poco.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: +100 de peso de carga, 15% menos de daño de buscadores, gjall y garrapatas. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_queen_eff	Queen's carapace	Caparazón de la Reina
+vfp_victory_queen_hint	Defeat the Queen.	Derrota a la Reina.
+vfp_victory_queen_tip	+100 carry weight, 15% less damage from seekers, gjall and ticks.	+100 de peso de carga, 15% menos de daño de buscadores, gjall y garrapatas.
+vfp_victory_yagluth	Fire king's table	Mesa del rey de fuego
+vfp_victory_yagluth_boss	Yagluth	Yagluth
+vfp_victory_yagluth_desc	Glowing roast and fresh bread. Yagluth's fire now burns in your belly.\n\n<color=#ffd27a>Victory feast for the whole group: Your hits deal an extra 10% fire damage. (30 minutes)</color>\nPlace it with the Serving Tray.	Asado incandescente y pan recién hecho. El fuego de Yagluth arde ahora en tu barriga.\n\n<color=#ffd27a>Festín de victoria para todo el grupo: tus golpes causan un 10% de daño de fuego adicional. (30 minutos)</color>\nColócalo con la bandeja de servir.
+vfp_victory_yagluth_eff	Fire of the king	Fuego del rey
+vfp_victory_yagluth_hint	Defeat Yagluth.	Derrota a Yagluth.
+vfp_victory_yagluth_tip	Your hits deal an extra 10% fire damage.	Tus golpes causan un 10% de daño de fuego adicional.
+vfp_wolfherbroast	Wolf herb roast	Asado de lobo a las hierbas
+vfp_wolfherbroast_desc	The wolf would have eaten you too.	El lobo también te habría comido.
+vfp_wolfthistlestew	Dragon broth	Caldo de dragón
+vfp_wolfthistlestew_desc	It tingles. That's normal.	Hormiguea. Es normal.
+vfp_yellowmushroomsoup	Yellow mushroom soup	Sopa de setas amarillas
+vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Amarilla. Caliente. Esperemos que sean las setas correctas.
+vfp_yuleroast	Yule roast	Asado de Yule
+vfp_yuleroast_desc	A feast roast for the longest night of the year.	Un asado festivo para la noche más larga del año.

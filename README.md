@@ -51,7 +51,7 @@ This is the support repository for **Viking's Feast**.
 - **Small food effects**: 5 dishes give a mild extra effect for 10 minutes
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
 - **Fully configurable**: values, ingredients, portions, effects, stations and much more
-- **German and English** localization, with a config option to choose the language of the mod texts *(new in 1.6.1)*
+- **English, German, Russian and Spanish** localization, with a config option to choose the language of the mod texts *(Russian and Spanish new in 1.8.1)*
 
 ---
 
@@ -272,7 +272,7 @@ Ferments mead like the vanilla Fermenter, but **without a roof**. You can see wh
 
 **1 - General**
 - Mod on/off (`Enabled`)
-- Language of the mod texts (`Language`): `Auto` (default: German for a German game, English for every other language), `English` or `German`. Each player sets this in their own config
+- Language of the mod texts (`Language`): `Auto` (default: the game language if the mod has it, otherwise English), `English`, `German`, `Russian` or `Spanish`. Each player sets this in their own config
 - Where the dishes are cooked (`CookingStation`): `RuneCauldron` (default), `Cauldron` (vanilla cauldron) or `Both`
 - Recipe groups at the Runic Cauldron (`RecipeGroups`, default on) and sort buttons (`SortButtons`: `RuneCauldron` (default), `Cooking`, `All` or `Off`)
 - Built-in cauldron fire (`CauldronFire`, default on), whether it always stays full (`CauldronFireInfinite`, default on), its height (`CauldronFireHeight`) and smoke (`CauldronFireSmoke`), cooking time (`CookTime`, `0` = vanilla)
@@ -349,7 +349,7 @@ Multiplayer: install the mod on **all clients and the server**.
 
 **Neu in 1.5.0: 11 Getränke.** 7 Einzelmets aus Metkessel und Fermenter (zum Beispiel Fischerbräu, Gärtnermet oder Galdr-Met) und 4 Metfässchen für Gruppen aus Runenkessel und Gärfass, die man mit dem Servierbrett aufstellt (Schildbrüder-Met, Schlachtruf-Met, Skaldenbräu, Ruderer-Fass). Jedes Getränk hat einen kleinen Effekt, den es in Valheim so nicht gibt. Höchstens 2 Getränke wirken gleichzeitig. Am Runenkessel sind die Rezepte in die aufklappbaren Gruppen **Essen** und **Met** sortiert, und die Gerichte lassen sich per Klick nach Gesundheit, Ausdauer oder Eitr ordnen.
 
-Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle, alle Gerichte und Getränke eigene Icons im Valheim-Stil. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Das Spiel ist komplett auf Deutsch und Englisch übersetzt.
+Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle, alle Gerichte und Getränke eigene Icons im Valheim-Stil. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett auf Deutsch, Englisch, Russisch und Spanisch übersetzt (Russisch und Spanisch neu in 1.8.1).
 
 ---
 
@@ -360,7 +360,7 @@ Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei 
 | `src/` | C# source code |
 | `Icons/` | Food and build menu icons (embedded into the DLL) |
 | `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the recipe scroll and the animal feed sacks (`.obj` / `.mtl`) |
-| `Translations/` | German and English localization |
+| `Translations/` | Russian and Spanish translations (`Russian.txt`, `Spanish.txt`: key, English source, translation) |
 | `tools/` | Python scripts that generate the 3D models, and PowerShell scripts for the animal feed and victory feast icons |
 | `docs/notizen/` | Development notes (German) |
 | `docs/images/` | Images for this description |
