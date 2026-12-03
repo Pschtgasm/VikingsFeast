@@ -1,4 +1,4 @@
-# Viking's Feast - Spanish translation. One line per text: key<TAB>English source<TAB>translation. \n = line break.
+# Viking Feast - Spanish translation. One line per text: key<TAB>English source<TAB>translation. \n = line break.
 # A translation is only used while the English source still matches exactly; otherwise the English text is shown.
 vfp_anglermistsoup	Anglerfish mist soup	Sopa brumosa de rape
 vfp_anglermistsoup_desc	Glows in the bowl. And later in your belly.	Brilla en el cuenco. Y luego en tu barriga.

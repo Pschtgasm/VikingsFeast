@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableDelayedExpansion
-set "MODVERSION=1.8.1"
+set "MODVERSION=1.8.2"
 cd /d "%~dp0"
 rem ==========================================================================
-rem  Viking's Feast - Build ohne Eingaben
+rem  Viking Feast - Build ohne Eingaben
 rem  Pfade werden automatisch gesucht und in build-paths.txt gemerkt.
 rem  Nach dem Build wird die DLL direkt ins Testprofil kopiert (TESTPROFILE).
 rem ==========================================================================

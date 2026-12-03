@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking's Feast", "1.8.1")]
+    [BepInPlugin(Guid, "Viking Feast", "1.8.2")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -145,11 +145,11 @@ namespace VikingFoodPlus
 
         private void Awake()
         {
-            enabledMod = Config.Bind(SecGeneral, "Enabled", true, "Viking's Feast an/aus. Neustart noetig.");
+            enabledMod = Config.Bind(SecGeneral, "Enabled", true, "Viking Feast an/aus. Neustart noetig.");
             language = Config.Bind(SecGeneral, "Language", "Auto",
-                new ConfigDescription("Language of the mod texts. Auto = the game language if the mod has it (English, German, Russian, Spanish), otherwise English. English / German / Russian / Spanish = always this language. Each player sets this in their own config (not synced by the server). Restart required.\n" +
-                    "Sprache der Mod-Texte. Auto = die Spielsprache, wenn der Mod sie hat (Englisch, Deutsch, Russisch, Spanisch), sonst Englisch. English / German / Russian / Spanish = immer diese Sprache. Jeder Spieler stellt das in seiner eigenen Config ein. Neustart noetig.",
-                    new AcceptableValueList<string>("Auto", "English", "German", "Russian", "Spanish")));
+                new ConfigDescription("Language of the mod texts. Auto = the game language if the mod has it (English, German, Russian, Spanish, Portuguese, French, Polish, Chinese), otherwise English. Any other value = always this language. Each player sets this in their own config (not synced by the server). Restart required.\n" +
+                    "Sprache der Mod-Texte. Auto = die Spielsprache, wenn der Mod sie hat, sonst Englisch. Jeder andere Wert = immer diese Sprache. Jeder Spieler stellt das in seiner eigenen Config ein. Neustart noetig.",
+                    new AcceptableValueList<string>("Auto", "English", "German", "Russian", "Spanish", "Portuguese_Brazilian", "French", "Polish", "Chinese")));
             foreach (var food in Foods)
             {
                 // Seit 1.4.2 "Dish - " statt "Food - ": alte Config-Werte (z. B. alte Zutaten) werden so automatisch ignoriert.
@@ -256,7 +256,7 @@ namespace VikingFoodPlus
                 catch (Exception ex) { Logger.LogError("Siegesmaehler: " + ex); }
             }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking's Feast 1.8.1 registration complete.");
+            Logger.LogInfo("Viking Feast 1.8.2 registration complete.");
         }
 
         private void RegisterStation()
@@ -1102,6 +1102,8 @@ namespace VikingFoodPlus
             foreach (var lang in GameLanguages())
             {
                 string pick = mode == "Auto" ? lang : mode;
+                string near;
+                if (!extra.ContainsKey(pick) && NearLanguage.TryGetValue(pick, out near)) pick = near;
                 Dictionary<string, string> dict;
                 if (pick == "German") dict = de;
                 else if (!extra.TryGetValue(pick, out dict)) { dict = en; pick = "English"; }
@@ -1115,7 +1117,11 @@ namespace VikingFoodPlus
         }
 
         /// <summary>Sprachen mit eigener Übersetzungsdatei (Valheim-Sprachname = Dateiname in Translations/).</summary>
-        internal static readonly string[] ExtraLanguages = { "Russian", "Spanish" };
+        internal static readonly string[] ExtraLanguages = { "Russian", "Spanish", "Portuguese_Brazilian", "French", "Polish", "Chinese" };
+
+        /// <summary>Spielsprachen ohne eigene Datei, die eine nahe Sprache nutzen (statt Englisch).</summary>
+        private static readonly Dictionary<string, string> NearLanguage = new Dictionary<string, string> {
+            { "Portuguese_European", "Portuguese_Brazilian" }, { "Chinese_Trad", "Chinese" } };
 
         /// <summary>Stellt alle Mod-Texte auf Deutsch und Englisch zusammen (auch für das Werkzeug tools/dump_texts, das die englischen Texte ausliest).</summary>
         internal void BuildTranslations(out Dictionary<string, string> de, out Dictionary<string, string> en)

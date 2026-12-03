@@ -1,0 +1,286 @@
+# Viking Feast - Chinese translation. One line per text: key<TAB>English source<TAB>translation. \n = line break.
+# A translation is only used while the English source still matches exactly; otherwise the English text is shown.
+vfp_anglermistsoup	Anglerfish mist soup	鮟鱇鱼迷雾汤
+vfp_anglermistsoup_desc	Glows in the bowl. And later in your belly.	在碗里发光。然后在你肚子里发光。
+vfp_asksvinemberfeast	Asksvin ember feast	炭烤阿斯克斯文盛宴
+vfp_asksvinemberfeast_desc	A feast of ash and fire.	一场灰烬与火焰的盛宴。
+vfp_asksvinfireroast	Volcanic vulture roast	火山秃鹫烤肉
+vfp_asksvinfireroast_desc	Spicy. Very spicy.	辣。非常辣。
+vfp_berrymash	Forest berry mash	林间浆果泥
+vfp_berrymash_desc	Sweet, sticky and gone in no time.	甜甜的，黏黏的，转眼就没了。
+vfp_bloodthistlestew	Blood seaweed stew	血液海藻炖菜
+vfp_bloodthistlestew_desc	Dark, thick and slightly alive.	又黑又稠，还有点活着。
+vfp_boarherbroast	Boar herb roast	香草烤野猪
+vfp_boarherbroast_desc	A whole boar. Well, almost.	一整头野猪。嗯，差不多吧。
+vfp_buff_fire	Ember ward	余烬护佑
+vfp_buff_fire_tip	Slightly less fire damage.	火焰伤害略微降低。
+vfp_buff_frost	Frost ward	霜冻护佑
+vfp_buff_frost_tip	Slightly less frost damage.	冰霜伤害略微降低。
+vfp_buff_ghost	Ghostly vigor	幽魂活力
+vfp_buff_ghost_tip	Health regenerates a little faster.	生命值恢复略微加快。
+vfp_buff_mind	Clear mind	心神清明
+vfp_buff_mind_tip	Eitr regenerates a little faster.	艾特恢复略微加快。
+vfp_buff_north	Northern strength	北极光之力
+vfp_buff_north_tip	Stamina regenerates a little faster.	耐力恢复略微加快。
+vfp_buff_poison	Bog-hardened	沼泽淬炼
+vfp_buff_poison_tip	Slightly less poison damage.	毒素伤害略微降低。
+vfp_buff_summer	Midsummer joy	仲夏之乐
+vfp_buff_summer_tip	Stamina regenerates a little faster.	耐力恢复略微加快。
+vfp_buff_yule	Yule warmth	尤尔节的温暖
+vfp_buff_yule_tip	Slightly less frost damage.	冰霜伤害略微降低。
+vfp_draugrstew	Draugr meat stew	尸鬼肉炖锅
+vfp_draugrstew_desc	No draugr were harmed. Probably.	没有尸鬼受到伤害。大概吧。
+vfp_drinkfx_battlecry	Battle cry	战吼
+vfp_drinkfx_battlecry_tip	+5% damage while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	附近有其他玩家时伤害+5%。宴饮：3名及以上玩家时效果更强。休息：更快进入休息状态。
+vfp_drinkfx_bog	Dry	干爽
+vfp_drinkfx_bog_tip	No wet effect.	不会受到潮湿效果。
+vfp_drinkfx_cook	Gourmet	美食家
+vfp_drinkfx_cook_tip	Eaten food lasts 10% longer.	已食用的食物持续时间延长10%。
+vfp_drinkfx_fisher	Angler's luck	渔夫的好运
+vfp_drinkfx_fisher_tip	Fish bite more readily.	鱼更容易上钩。
+vfp_drinkfx_galdr	Galdr	咒歌
+vfp_drinkfx_galdr_tip	Spells cost 10% less eitr.	法术消耗的艾特减少10%。
+vfp_drinkfx_gardener	Green thumb	绿手指
+vfp_drinkfx_gardener_tip	20% chance of an extra yield when harvesting and picking.	收获和采集时有20%几率获得额外收成。
+vfp_drinkfx_helmsman	Wind catcher	捕风者
+vfp_drinkfx_helmsman_tip	Side wind drives the ship 20% better (when steering).	侧风推动船只的效果提高20%（掌舵时）。
+vfp_drinkfx_hunter	Steady hand	稳健之手
+vfp_drinkfx_hunter_tip	Bows and crossbows draw 10% faster.	弓和弩的拉弓速度加快10%。
+vfp_drinkfx_rower	Oar rhythm	划桨节奏
+vfp_drinkfx_rower_tip	+3% sailing speed per player on board (max +12%). Feast: stronger with 3+ players. Rest: rested faster.	船上每有一名玩家，航行速度+3%（最多+12%）。宴饮：3名及以上玩家时效果更强。休息：更快进入休息状态。
+vfp_drinkfx_shieldbrothers	Shield wall	盾墙
+vfp_drinkfx_shieldbrothers_tip	-5% damage taken while a fellow player is nearby. Feast: stronger with 3+ players. Rest: rested faster.	附近有其他玩家时受到的伤害-5%。宴饮：3名及以上玩家时效果更强。休息：更快进入休息状态。
+vfp_drinkfx_skald	Skald's song	吟游诗人之歌
+vfp_drinkfx_skald_tip	Skills rise 10% faster. Feast: stronger with 3+ players. Rest: rested faster.	技能提升速度加快10%。宴饮：3名及以上玩家时效果更强。休息：更快进入休息状态。
+vfp_emberherbsoup	Ember herb soup	余烬香草汤
+vfp_emberherbsoup_desc	Blow on it first. Then blow again.	先吹一吹。再吹一吹。
+vfp_eternalfrostessence	Essence of eternal frost	永恒冰霜精华
+vfp_eternalfrostessence_desc	So cold your teeth chatter.	冷得牙齿直打颤。
+vfp_feastbog	Bog feast	沼泽盛宴
+vfp_feastbog_desc	Smells of the bog. Everyone eats anyway.	闻起来像沼泽。大家还是照吃不误。
+vfp_feastharvest	Golden harvest table	金色丰收宴席
+vfp_feastharvest_desc	Enough for a whole village. Or three hungry vikings.	够整个村子吃。或者够三个饿坏的维京人吃。
+vfp_feastnorthernlights	Northern lights banquet	北极光宴会
+vfp_feastnorthernlights_desc	Warms belly and soul when everything outside freezes.	外面万物冰封时，温暖肚子和心灵。
+vfp_feed_armorgrain	Armor grain	铠甲谷粒
+vfp_feed_armorgrain_desc	Hard as the Plains. Tough as a lox.\n\n<color=#FFCC4D>25% less damage taken.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	坚硬如平原。强韧如洛克斯。\n\n<color=#FFCC4D>受到的伤害降低25%。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_embershell	Ember shell	余烬甲壳
+vfp_feed_embershell_desc	Warm inside. Let the embers come.\n\n<color=#FF7A33>50% less fire damage and slow healing.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	由内而外的温暖。让余烬来吧。\n\n<color=#FF7A33>火焰伤害降低50%，并缓慢治疗。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_fenrirbite	Fenrir's bite	芬里尔之咬
+vfp_feed_fenrirbite_desc	Smells like wolf. Bites like one too.\n\n<color=#8CCBFF>+25% damage.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	闻起来像狼。咬起来也像。\n\n<color=#8CCBFF>伤害+25%。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_freyalure	Freya's lure	芙蕾雅诱饵
+vfp_feed_freyalure_desc	Freya looks away. The animals don't.\n\n<color=#FF7AB8>Tamed animals breed faster (chance x2, pregnancy /2).</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	芙蕾雅移开了目光。动物们可没有。\n\n<color=#FF7AB8>已驯服的动物繁殖更快（几率×2，孕期÷2）。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_given	Fed:	已喂食：
+vfp_feed_nornblessing	Norns' blessing	诺伦三女神的祝福
+vfp_feed_nornblessing_desc	The Norns weave along. Sometimes one star more.\n\n<color=#3FA34D>25% chance that an offspring has one more star.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	诺伦女神一同编织命运。有时会多一颗星。\n\n<color=#3FA34D>幼崽有25%几率多一颗星。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_notarget	Look at an animal to feed it.	看着一只动物来喂食它。
+vfp_feed_star	The Norns' blessing works: an offspring with one more star!	诺伦女神的祝福生效了：幼崽多了一颗星！
+vfp_feed_tamingherb	Taming herb	驯服草
+vfp_feed_tamingherb_desc	Smells like the Meadows. The beast softens.\n\n<color=#B8FF4D>Wild animals tame 2 times as fast, stay calm and do not attack.</color>\n\nFor boar, wolf, lox, asksvin and hen. Look at the animal and press the hotbar key, or drop it on the ground. Lasts 30 minutes, at most 2 feeds per animal.	散发着草原的气息。野兽变得温顺。\n\n<color=#B8FF4D>野生动物驯服速度提高到2倍，保持平静且不会攻击。</color>\n\n适用于野猪、狼、洛克斯、阿斯克斯文和母鸡。看着动物并按下快捷栏按键，或放在地上。持续30分钟，每只动物最多2份饲料。
+vfp_feed_wrong	This animal does not eat animal feed.	这只动物不吃饲料。
+vfp_ferment_left	Ready in	完成还需
+vfp_fermentbarrel	Fermentation Barrel	发酵桶
+vfp_fermentbarrel_desc	Runic Cauldron upgrade (station level 2). Ferments mead, even without a roof. Mead kegs can only be brewed here.	符文大锅的升级（工作台等级2）。可发酵蜂蜜酒，无需屋顶。蜂蜜酒桶只能在这里酿造。
+vfp_fire	Cauldron fire	大锅之火
+vfp_fire_add	Add wood	添加木柴
+vfp_fire_fuel	Fuel	燃料
+vfp_flatbreaddough	Hearty flatbread dough	丰盛薄饼面团
+vfp_flatbreaddough_desc	Bake in an oven to make hearty flatbread.	放入烤炉烘烤，制成丰盛薄饼。
+vfp_forestfishpan	Forest mushroom fish pan	林菇煎鱼
+vfp_forestfishpan_desc	Smells of forest and campfire.	散发着森林和篝火的香气。
+vfp_frostfishroast	Frost fish roast	冰霜烤鱼
+vfp_frostfishroast_desc	Crispy outside, icy inside.	外酥里冰。
+vfp_goldenbarleyporridge	Golden barley porridge	金色大麦粥
+vfp_goldenbarleyporridge_desc	Like sunrise on the Plains. With a spoon.	犹如平原上的日出。用勺子吃。
+vfp_group_feed	Animal feed	动物饲料
+vfp_group_food	Food	食物
+vfp_group_mead	Mead	蜂蜜酒
+vfp_group_secret	Secret recipes	秘密食谱
+vfp_group_victory	Victory feasts	胜利盛宴
+vfp_heartyflatbread	Hearty flatbread	丰盛薄饼
+vfp_heartyflatbread_desc	Crispy, hearty and good for the road.	酥脆、丰盛，适合路上吃。
+vfp_herbfish	Grilled herb fish	香草烤鱼
+vfp_herbfish_desc	Simple, honest, fishy.	简单、实在、鱼味十足。
+vfp_icedistillery	Ice Distillery	寒冰蒸馏器
+vfp_icedistillery_desc	Runic Cauldron upgrade. Raises the cooking station level to 4 and unlocks the dishes of the North. Place near the Runic Cauldron.	符文大锅的升级。将工作台等级提升到4，并解锁北方的菜肴。放置在符文大锅附近。
+vfp_keg_battlecry	Battle cry mead	战吼蜂蜜酒
+vfp_keg_battlecry_desc	A horn for each, a roar for all. Place with the serving tray, 10 servings for everyone.	每人一角酒，众人一声吼。用上菜托盘放置，所有人共10份。
+vfp_keg_rower	Rower's keg	桨手之桶
+vfp_keg_rower_desc	The more hands at the oars, the faster the boat. Place with the serving tray, 10 servings for everyone.	划桨的手越多，船就越快。用上菜托盘放置，所有人共10份。
+vfp_keg_shieldbrothers	Shield brothers' mead	盾牌兄弟蜂蜜酒
+vfp_keg_shieldbrothers_desc	Those who drink together stand together. Place with the serving tray, 10 servings for everyone.	一起喝酒的人，也会并肩而立。用上菜托盘放置，所有人共10份。
+vfp_keg_skald	Skald's brew	吟游诗人佳酿
+vfp_keg_skald_desc	Every story gets better with every cup. Place with the serving tray, 10 servings for everyone.	每多喝一杯，故事就更精彩。用上菜托盘放置，所有人共10份。
+vfp_kegbase_battlecry	Keg base: Battle cry mead	酒桶基酒：战吼蜂蜜酒
+vfp_kegbase_battlecry_desc	Ferment in the fermentation barrel to make a mead keg.	在发酵桶中发酵，制成一桶蜂蜜酒。
+vfp_kegbase_rower	Keg base: Rower's keg	酒桶基酒：桨手之桶
+vfp_kegbase_rower_desc	Ferment in the fermentation barrel to make a mead keg.	在发酵桶中发酵，制成一桶蜂蜜酒。
+vfp_kegbase_shieldbrothers	Keg base: Shield brothers' mead	酒桶基酒：盾牌兄弟蜂蜜酒
+vfp_kegbase_shieldbrothers_desc	Ferment in the fermentation barrel to make a mead keg.	在发酵桶中发酵，制成一桶蜂蜜酒。
+vfp_kegbase_skald	Keg base: Skald's brew	酒桶基酒：吟游诗人佳酿
+vfp_kegbase_skald_desc	Ferment in the fermentation barrel to make a mead keg.	在发酵桶中发酵，制成一桶蜂蜜酒。
+vfp_magicmushroomcream	Magic mushroom cream	魔法蘑菇浓汤
+vfp_magicmushroomcream_desc	Shimmers faintly. Don't stare too long.	微微闪烁。别盯着看太久。
+vfp_mead_bog	Bog bitter	沼泽苦酒
+vfp_mead_bog_desc	Bitter as the swamp, but it keeps you dry.	苦得像沼泽，但能让你保持干爽。
+vfp_mead_cook	Master cook's brew	大厨佳酿
+vfp_mead_cook_desc	One sip, and every meal lasts longer.	喝一口，每顿饭都更耐饱。
+vfp_mead_fisher	Fisher's brew	渔夫佳酿
+vfp_mead_fisher_desc	Smells of bait. The fish like that.	闻起来像鱼饵。鱼儿喜欢这个。
+vfp_mead_galdr	Galdr mead	咒歌蜂蜜酒
+vfp_mead_galdr_desc	Runes cost less when the head is light.	头脑轻盈时，符文的代价更低。
+vfp_mead_gardener	Gardener's mead	园丁蜂蜜酒
+vfp_mead_gardener_desc	Brewed from the harvest, drunk for the next one.	用收成酿造，为下一次丰收而饮。
+vfp_mead_helmsman	Helmsman's grog	舵手格罗格酒
+vfp_mead_helmsman_desc	The wind turns, the helmsman does not.	风向会变，舵手不会。
+vfp_mead_hunter	Hunter's brew	猎人佳酿
+vfp_mead_hunter_desc	Steady hand, swift arrow.	手稳，箭快。
+vfp_meadbase_bog	Mead base: Bog bitter	蜂蜜酒基酒：沼泽苦酒
+vfp_meadbase_bog_desc	Ferment in a fermenter or fermentation barrel to make Bog bitter.	在发酵器或发酵桶中发酵，制成沼泽苦酒。
+vfp_meadbase_cook	Mead base: Master cook's brew	蜂蜜酒基酒：大厨佳酿
+vfp_meadbase_cook_desc	Ferment in a fermenter or fermentation barrel to make Master cook's brew.	在发酵器或发酵桶中发酵，制成大厨佳酿。
+vfp_meadbase_fisher	Mead base: Fisher's brew	蜂蜜酒基酒：渔夫佳酿
+vfp_meadbase_fisher_desc	Ferment in a fermenter or fermentation barrel to make Fisher's brew.	在发酵器或发酵桶中发酵，制成渔夫佳酿。
+vfp_meadbase_galdr	Mead base: Galdr mead	蜂蜜酒基酒：咒歌蜂蜜酒
+vfp_meadbase_galdr_desc	Ferment in a fermenter or fermentation barrel to make Galdr mead.	在发酵器或发酵桶中发酵，制成咒歌蜂蜜酒。
+vfp_meadbase_gardener	Mead base: Gardener's mead	蜂蜜酒基酒：园丁蜂蜜酒
+vfp_meadbase_gardener_desc	Ferment in a fermenter or fermentation barrel to make Gardener's mead.	在发酵器或发酵桶中发酵，制成园丁蜂蜜酒。
+vfp_meadbase_helmsman	Mead base: Helmsman's grog	蜂蜜酒基酒：舵手格罗格酒
+vfp_meadbase_helmsman_desc	Ferment in a fermenter or fermentation barrel to make Helmsman's grog.	在发酵器或发酵桶中发酵，制成舵手格罗格酒。
+vfp_meadbase_hunter	Mead base: Hunter's brew	蜂蜜酒基酒：猎人佳酿
+vfp_meadbase_hunter_desc	Ferment in a fermenter or fermentation barrel to make Hunter's brew.	在发酵器或发酵桶中发酵，制成猎人佳酿。
+vfp_midsummercake	Midsummer berry cake	仲夏浆果蛋糕
+vfp_midsummercake_desc	Tastes of long days and short nights.	有漫长白昼和短暂夜晚的味道。
+vfp_mooseburger	Moose burger	驼鹿汉堡
+vfp_mooseburger_desc	A moose between two breads.	两片面包夹着一头驼鹿。
+vfp_northernoatporridge	Northern lights oat porridge	北极光燕麦粥
+vfp_northernoatporridge_desc	Warms you inside when everything outside freezes.	外面万物冰封时，由内而外温暖你。
+vfp_pufferbarleypan	Pufferfish barley pan	河豚大麦煎锅
+vfp_pufferbarleypan_desc	Prepared correctly. Hopefully.	处理得当。希望如此。
+vfp_royalmistragout	Royal mist ragout	皇家迷雾杂烩
+vfp_royalmistragout_desc	Fit for a jarl. Or a hungry viking.	配得上一位雅尔。或者一个饿坏的维京人。
+vfp_runedryingrack	Runic Drying Rack	符文晾架
+vfp_runedryingrack_desc	Runic Cauldron upgrade. Raises the cooking station level to 3. Place near the Runic Cauldron.	符文大锅的升级。将工作台等级提升到3。放置在符文大锅附近。
+vfp_scroll_bogbloodsausage	Recipe scroll: Bog witch blood sausage	食谱卷轴：沼泽女巫血肠
+vfp_scroll_bogbloodsausage_desc	Secret recipe from the Swamp. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	来自沼泽的秘密食谱。右键点击学习。在符文大锅中烹饪（等级2）。
+vfp_scroll_dvergrmushroomloaf	Recipe scroll: Dvergr mushroom loaf	食谱卷轴：矮人蘑菇面包
+vfp_scroll_dvergrmushroomloaf_desc	Secret recipe from the Mistlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	来自迷雾之地的秘密食谱。右键点击学习。在符文大锅中烹饪（等级3）。
+vfp_scroll_frostwolfroulade	Recipe scroll: Frost wolf roulade	食谱卷轴：霜狼肉卷
+vfp_scroll_frostwolfroulade_desc	Secret recipe from the Mountains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	来自山地的秘密食谱。右键点击学习。在符文大锅中烹饪（等级2）。
+vfp_scroll_fulingfriedegg	Recipe scroll: Fuling fried egg	食谱卷轴：哥布林煎蛋
+vfp_scroll_fulingfriedegg_desc	Secret recipe from the Plains. Right-click to learn it. Cooked at the Runic Cauldron (level 2).	来自平原的秘密食谱。右键点击学习。在符文大锅中烹饪（等级2）。
+vfp_scroll_graveshroom	Recipe scroll: Stuffed grave shroom	食谱卷轴：酿墓地菇
+vfp_scroll_graveshroom_desc	Secret recipe from the Black Forest. Right-click to learn it. Cooked at the Runic Cauldron (level 1).	来自黑森林的秘密食谱。右键点击学习。在符文大锅中烹饪（等级1）。
+vfp_scroll_known	You already know this recipe.	你已经知道这个食谱了。
+vfp_scroll_learned	Secret recipe learned:	已学会秘密食谱：
+vfp_scroll_sulphurskewer	Recipe scroll: Sulphur skewer	食谱卷轴：硫磺烤串
+vfp_scroll_sulphurskewer_desc	Secret recipe from the Ashlands. Right-click to learn it. Cooked at the Runic Cauldron (level 3).	来自灰烬之地的秘密食谱。右键点击学习。在符文大锅中烹饪（等级3）。
+vfp_scroll_ymirpancaketower	Recipe scroll: Ymir's pancake tower	食谱卷轴：尤弥尔煎饼塔
+vfp_scroll_ymirpancaketower_desc	Secret recipe from the Deep North. Right-click to learn it. Cooked at the Runic Cauldron (level 4).	来自极北之地的秘密食谱。右键点击学习。在符文大锅中烹饪（等级4）。
+vfp_secret_bogbloodsausage	Bog witch blood sausage	沼泽女巫血肠
+vfp_secret_bogbloodsausage_desc	The bog witch won't share the recipe. You have it anyway.	沼泽女巫不肯分享食谱。可你还是拿到了。
+vfp_secret_bogbloodsausage_eff	Draugr's dread	尸鬼克星
+vfp_secret_bogbloodsausage_hint	Scroll from sunken crypts, or from Haldor after defeating Bonemass	卷轴来自沉没的墓穴，或在击败骨堆后从哈尔多处购买
+vfp_secret_bogbloodsausage_tip	+10% damage against undead.	对亡灵的伤害+10%。
+vfp_secret_dvergrmushroomloaf	Dvergr mushroom loaf	矮人蘑菇面包
+vfp_secret_dvergrmushroomloaf_desc	The dvergr bake in the dark. The bread glows on its own.	矮人在黑暗中烘焙。面包自己会发光。
+vfp_secret_dvergrmushroomloaf_eff	Long runner	长跑健将
+vfp_secret_dvergrmushroomloaf_hint	Scroll from dvergr ruins and infested mines, or from Haldor after defeating The Queen	卷轴来自矮人遗迹和被感染的矿井，或在击败女王后从哈尔多处购买
+vfp_secret_dvergrmushroomloaf_tip	Sprinting costs 15% less stamina.	冲刺消耗的耐力减少15%。
+vfp_secret_frostwolfroulade	Frost wolf roulade	霜狼肉卷
+vfp_secret_frostwolfroulade_desc	Served as cold as the wolf was.	上桌时和那头狼一样冰冷。
+vfp_secret_frostwolfroulade_eff	Sure-footed	步履稳健
+vfp_secret_frostwolfroulade_hint	Scroll from frost caves, or from Haldor after defeating Moder	卷轴来自冰霜洞穴，或在击败莫德后从哈尔多处购买
+vfp_secret_frostwolfroulade_tip	50% less fall damage.	坠落伤害降低50%。
+vfp_secret_fulingfriedegg	Fuling fried egg	哥布林煎蛋
+vfp_secret_fulingfriedegg_desc	The fulings don't know what they're missing.	哥布林们根本不知道自己错过了什么。
+vfp_secret_fulingfriedegg_eff	Shield wall	盾墙
+vfp_secret_fulingfriedegg_hint	Scroll from fuling villages, or from Haldor after defeating Yagluth	卷轴来自哥布林村庄，或在击败亚格鲁斯后从哈尔多处购买
+vfp_secret_fulingfriedegg_tip	Blocking costs 15% less stamina.	格挡消耗的耐力减少15%。
+vfp_secret_graveshroom	Stuffed grave shroom	酿墓地菇
+vfp_secret_graveshroom_desc	Stuffed to the brim with berries and meat. Enjoy quietly.	塞满了浆果和肉。请安静享用。
+vfp_secret_graveshroom_eff	Soft-footed	轻手轻脚
+vfp_secret_graveshroom_hint	Scroll from burial chambers and troll caves, or from Haldor after defeating The Elder	卷轴来自墓室和巨魔洞穴，或在击败古树长老后从哈尔多处购买
+vfp_secret_graveshroom_tip	Sneaking costs 25% less stamina.	潜行消耗的耐力减少25%。
+vfp_secret_locked	??? – Secret recipe	??? – 秘密食谱
+vfp_secret_locked_desc	Find the matching recipe scroll to learn this secret recipe.	找到对应的食谱卷轴来学习这个秘密食谱。
+vfp_secret_sulphurskewer	Sulphur skewer	硫磺烤串
+vfp_secret_sulphurskewer_desc	Smells like a volcano. Tastes like more.	闻起来像火山。吃起来让人还想再来。
+vfp_secret_sulphurskewer_eff	Nimble warrior	灵巧战士
+vfp_secret_sulphurskewer_hint	Scroll from the fortresses of the Ashlands, or from Haldor after defeating Fader	卷轴来自灰烬之地的要塞，或在击败法德后从哈尔多处购买
+vfp_secret_sulphurskewer_tip	Dodge rolls cost 20% less stamina.	翻滚闪避消耗的耐力减少20%。
+vfp_secret_ymirpancaketower	Ymir's pancake tower	尤弥尔煎饼塔
+vfp_secret_ymirpancaketower_desc	A tower as tall as Ymir's hunger.	一座和尤弥尔的饥饿一样高的塔。
+vfp_secret_ymirpancaketower_eff	Firm stance	稳如磐石
+vfp_secret_ymirpancaketower_hint	Scroll from chests in the Deep North, or from Haldor after defeating Kall Fimbulbringer	卷轴来自极北之地的宝箱，或在击败卡尔·芬布尔布林格后从哈尔多处购买
+vfp_secret_ymirpancaketower_tip	You stagger 25% less.	踉跄的几率降低25%。
+vfp_sort_eitr	Eitr	艾特
+vfp_sort_health	Health	生命
+vfp_sort_stamina	Stamina	耐力
+vfp_station	Runic Cauldron	符文大锅
+vfp_station_desc	A runic cauldron for preparing special dishes. Has a built-in fire: add wood like at a campfire.	用于烹饪特殊菜肴的符文大锅。内置火焰：像篝火一样添加木柴。
+vfp_swampfishstew	Swamp fish stew	沼泽鱼炖菜
+vfp_swampfishstew_desc	Smells of the bog. Tastes like it too.	闻起来像沼泽。吃起来也一样。
+vfp_ticksud	Tick broth	蜱虫汤
+vfp_ticksud_desc	Better not ask what's in it.	最好别问里面放了什么。
+vfp_turnipghostsoup	Grinning turnip broth	咧嘴笑的芜菁汤
+vfp_turnipghostsoup_desc	The turnip grins back.	芜菁也对你咧嘴一笑。
+vfp_victory_bonemass	Bog banquet	沼泽宴会
+vfp_victory_bonemass_boss	Bonemass	骨堆
+vfp_victory_bonemass_desc	A banquet for the victory over Bonemass. Don't ask what floats in the stew.\n\n<color=#ffd27a>Victory feast for the whole group: Less poison damage, health regenerates 25% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	庆祝战胜骨堆的宴会。别问炖菜里漂着什么。\n\n<color=#ffd27a>全队的胜利盛宴：毒素伤害降低，生命值恢复加快25%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_bonemass_eff	Bog resilience	沼泽坚韧
+vfp_victory_bonemass_hint	Defeat Bonemass.	击败骨堆。
+vfp_victory_bonemass_tip	Less poison damage, health regenerates 25% faster.	毒素伤害降低，生命值恢复加快25%。
+vfp_victory_eikthyr	Stag king's roast	鹿王烤肉
+vfp_victory_eikthyr_boss	Eikthyr	艾克瑟尔
+vfp_victory_eikthyr_desc	A feast to honour the victory over Eikthyr. It still crackles a little.\n\n<color=#ffd27a>Victory feast for the whole group: You move 10% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	为纪念战胜艾克瑟尔而举办的盛宴。它还在微微噼啪作响。\n\n<color=#ffd27a>全队的胜利盛宴：移动速度加快10%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_eikthyr_eff	Stag king's stride	鹿王之步
+vfp_victory_eikthyr_hint	Defeat Eikthyr.	击败艾克瑟尔。
+vfp_victory_eikthyr_tip	You move 10% faster.	移动速度加快10%。
+vfp_victory_elder	Elder's root feast	古树长老的根茎盛宴
+vfp_victory_elder_boss	the Elder	古树长老
+vfp_victory_elder_desc	Roots, mushrooms and berries from the Elder's forest. Smells of moss and victory.\n\n<color=#ffd27a>Victory feast for the whole group: Attacks and chopping wood cost 15% less stamina. (30 minutes)</color>\nPlace it with the Serving Tray.	来自古树长老森林的根茎、蘑菇和浆果。散发着苔藓与胜利的气息。\n\n<color=#ffd27a>全队的胜利盛宴：攻击和伐木消耗的耐力减少15%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_elder_eff	Elder's strength	古树长老之力
+vfp_victory_elder_hint	Defeat the Elder.	击败古树长老。
+vfp_victory_elder_tip	Attacks and chopping wood cost 15% less stamina.	攻击和伐木消耗的耐力减少15%。
+vfp_victory_fader	Ember victory meal	余烬胜利餐
+vfp_victory_fader_boss	Fader	法德
+vfp_victory_fader_desc	From the embers of the Ashlands, in honour of the victory over Fader. Careful, hot.\n\n<color=#ffd27a>Victory feast for the whole group: Fire damage halved. (30 minutes)</color>\nPlace it with the Serving Tray.	来自灰烬之地的余烬，为纪念战胜法德而作。小心，很烫。\n\n<color=#ffd27a>全队的胜利盛宴：火焰伤害减半。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_fader_eff	Ember victory	余烬胜利
+vfp_victory_fader_hint	Defeat Fader.	击败法德。
+vfp_victory_fader_tip	Fire damage halved.	火焰伤害减半。
+vfp_victory_fimbul	Fimbul banquet	芬布尔宴会
+vfp_victory_fimbul_boss	Kall Fimbulbringer	卡尔·芬布尔布林格
+vfp_victory_fimbul_desc	Moose roast, oat porridge and berries from the eternal ice. Fimbulwinter is over. For now.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, stamina regenerates 15% faster. (30 minutes)</color>\nPlace it with the Serving Tray.	烤驼鹿、燕麦粥和来自永恒冰层的浆果。芬布尔之冬结束了。暂时如此。\n\n<color=#ffd27a>全队的胜利盛宴：冰霜伤害降低，耐力恢复加快15%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_fimbul_eff	Fimbul warmth	芬布尔之暖
+vfp_victory_fimbul_hint	Defeat Kall Fimbulbringer.	击败卡尔·芬布尔布林格。
+vfp_victory_fimbul_tip	Less frost damage, stamina regenerates 15% faster.	冰霜伤害降低，耐力恢复加快15%。
+vfp_victory_locked	??? – Victory feast	??? – 胜利盛宴
+vfp_victory_locked_desc	Defeat the boss to unlock this victory feast.	击败首领以解锁这道胜利盛宴。
+vfp_victory_moder	Dragon feast	巨龙盛宴
+vfp_victory_moder_boss	Moder	莫德
+vfp_victory_moder_desc	Wolf roast, onions and frost. A feast for everyone who defeated Moder.\n\n<color=#ffd27a>Victory feast for the whole group: Less frost damage, 50% less fall damage. (30 minutes)</color>\nPlace it with the Serving Tray.	烤狼肉、洋葱和冰霜。献给所有战胜莫德的人的盛宴。\n\n<color=#ffd27a>全队的胜利盛宴：冰霜伤害降低，坠落伤害降低50%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_moder_eff	Dragon hide	龙皮
+vfp_victory_moder_hint	Defeat Moder.	击败莫德。
+vfp_victory_moder_tip	Less frost damage, 50% less fall damage.	冰霜伤害降低，坠落伤害降低50%。
+vfp_victory_msg	You celebrate the victory over	你们正在庆祝战胜
+vfp_victory_queen	Queen's banquet	女王的宴会
+vfp_victory_queen_boss	the Queen	女王
+vfp_victory_queen_desc	A banquet from the Queen's realm. The mushrooms still glow. A little.\n\n<color=#ffd27a>Victory feast for the whole group: +100 carry weight, 15% less damage from seekers, gjall and ticks. (30 minutes)</color>\nPlace it with the Serving Tray.	来自女王领地的宴会。蘑菇还在发光。一点点。\n\n<color=#ffd27a>全队的胜利盛宴：负重+100，受到搜寻者、加尔和蜱虫的伤害降低15%。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_queen_eff	Queen's carapace	女王甲壳
+vfp_victory_queen_hint	Defeat the Queen.	击败女王。
+vfp_victory_queen_tip	+100 carry weight, 15% less damage from seekers, gjall and ticks.	负重+100，受到搜寻者、加尔和蜱虫的伤害降低15%。
+vfp_victory_yagluth	Fire king's table	火焰之王的宴席
+vfp_victory_yagluth_boss	Yagluth	亚格鲁斯
+vfp_victory_yagluth_desc	Glowing roast and fresh bread. Yagluth's fire now burns in your belly.\n\n<color=#ffd27a>Victory feast for the whole group: Your hits deal an extra 10% fire damage. (30 minutes)</color>\nPlace it with the Serving Tray.	炽热的烤肉和新鲜的面包。亚格鲁斯之火如今在你腹中燃烧。\n\n<color=#ffd27a>全队的胜利盛宴：你的攻击额外造成10%火焰伤害。（30分钟）</color>\n用上菜托盘放置。
+vfp_victory_yagluth_eff	Fire of the king	王者之火
+vfp_victory_yagluth_hint	Defeat Yagluth.	击败亚格鲁斯。
+vfp_victory_yagluth_tip	Your hits deal an extra 10% fire damage.	你的攻击额外造成10%火焰伤害。
+vfp_wolfherbroast	Wolf herb roast	香草烤狼肉
+vfp_wolfherbroast_desc	The wolf would have eaten you too.	那头狼也会吃了你的。
+vfp_wolfthistlestew	Dragon broth	龙之汤
+vfp_wolfthistlestew_desc	It tingles. That's normal.	有点刺麻。这是正常的。
+vfp_yellowmushroomsoup	Yellow mushroom soup	黄蘑菇汤
+vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	黄色的。温热的。希望是对的蘑菇。
+vfp_yuleroast	Yule roast	尤尔节烤肉
+vfp_yuleroast_desc	A feast roast for the longest night of the year.	为一年中最漫长的夜晚准备的节日烤肉。

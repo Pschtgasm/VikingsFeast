@@ -577,7 +577,7 @@ namespace VikingFoodPlus
                     string animal = ch != null ? ch.GetHoverName() : "";
                     pl.Message(MessageHud.MessageType.Center, "$vfp_feed_given " + animal, 0, __1.GetIcon(), false);
                 }
-                catch (Exception ex) { Debug.LogWarning("[Viking's Feast] Tierfutter: " + ex.Message); }
+                catch (Exception ex) { Debug.LogWarning("[Viking Feast] Tierfutter: " + ex.Message); }
                 return false;
             }
 
@@ -711,7 +711,7 @@ namespace VikingFoodPlus
                             pl.Message(MessageHud.MessageType.TopLeft, "$vfp_feed_star", 0, null, false);
                     }
                 }
-                catch (Exception ex) { Debug.LogWarning("[Viking's Feast] Nornensegen: " + ex.Message); }
+                catch (Exception ex) { Debug.LogWarning("[Viking Feast] Nornensegen: " + ex.Message); }
             }
         }
     }

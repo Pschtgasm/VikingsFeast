@@ -34,7 +34,7 @@ namespace VikingFoodPlus
                 if (craftDurationField == null || craftDurationField.FieldType != typeof(float))
                 {
                     craftDurationField = null;
-                    Debug.LogWarning("[Viking's Feast] Kochzeit: InventoryGui.m_craftDuration nicht gefunden, Kochzeit bleibt Vanilla");
+                    Debug.LogWarning("[Viking Feast] Kochzeit: InventoryGui.m_craftDuration nicht gefunden, Kochzeit bleibt Vanilla");
                 }
             }
             if (craftDurationField == null) return;

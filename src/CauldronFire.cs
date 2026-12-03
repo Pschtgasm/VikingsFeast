@@ -58,7 +58,7 @@ namespace VikingFoodPlus
                 var hoverField = typeof(Switch).GetField("m_onHover", flags);
                 if (hoverField != null) hoverField.SetValue(sw, Delegate.CreateDelegate(hoverField.FieldType, this, GetType().GetMethod(nameof(OnSwitchHover))));
             }
-            catch (Exception ex) { Debug.LogWarning("[Viking's Feast] Kesselfeuer: Switch konnte nicht verbunden werden: " + ex.Message); }
+            catch (Exception ex) { Debug.LogWarning("[Viking Feast] Kesselfeuer: Switch konnte nicht verbunden werden: " + ex.Message); }
         }
 
         private void Start()

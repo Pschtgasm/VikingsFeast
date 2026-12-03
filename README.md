@@ -1,8 +1,8 @@
-# Viking's Feast
+# Viking Feast
 
 **24 hand-crafted Viking dishes, 8 victory feasts, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
-From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking's Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
+From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
 ![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_stages.png)
 
@@ -12,25 +12,25 @@ From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in t
 
 ### Deutsch
 
-Willkommen im Support-Repo von **Viking's Feast**.
+Willkommen im Support-Repo von **Viking Feast**.
 
 1. Klicke unten auf **Bug melden** oder **Idee vorschlagen**.
 2. Gib dem Ticket einen kurzen Titel, zum Beispiel `[Bug] Runenkessel kocht nicht trotz Feuer`.
-3. Gib bei einem Bug die Versionen von Valheim und Viking's Feast an, dazu die Schritte, mit denen der Fehler auftritt. Sehr hilfreich ist die Datei `BepInEx/LogOutput.log`.
+3. Gib bei einem Bug die Versionen von Valheim und Viking Feast an, dazu die Schritte, mit denen der Fehler auftritt. Sehr hilfreich ist die Datei `BepInEx/LogOutput.log`.
 
 ### English
 
-This is the support repository for **Viking's Feast**.
+This is the support repository for **Viking Feast**.
 
 1. Select **Report a bug** or **Suggest an idea** below.
 2. Give the issue a short title, for example `[Bug] Runic Cauldron does not cook although the fire is burning`.
-3. For a bug, include the Valheim and Viking's Feast versions and the steps to reproduce it. Your `BepInEx/LogOutput.log` helps a lot.
+3. For a bug, include the Valheim and Viking Feast versions and the steps to reproduce it. Your `BepInEx/LogOutput.log` helps a lot.
 
 | Mod | Tickets / Issues | Bug melden / Report a bug | Idee vorschlagen / Suggest an idea | Changelog |
 | --- | --- | --- | --- | --- |
-| Viking's Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
+| Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
-[Viking's Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+[Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
 
 ---
 
@@ -51,7 +51,7 @@ This is the support repository for **Viking's Feast**.
 - **Small food effects**: 5 dishes give a mild extra effect for 10 minutes
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
 - **Fully configurable**: values, ingredients, portions, effects, stations and much more
-- **English, German, Russian and Spanish** localization, with a config option to choose the language of the mod texts *(Russian and Spanish new in 1.8.1)*
+- **8 languages:** English, German, Russian, Spanish, Portuguese, French, Polish and Chinese, with a config option to choose the language of the mod texts *(Portuguese, French, Polish and Chinese new in 1.8.2)*
 
 ---
 
@@ -272,7 +272,7 @@ Ferments mead like the vanilla Fermenter, but **without a roof**. You can see wh
 
 **1 - General**
 - Mod on/off (`Enabled`)
-- Language of the mod texts (`Language`): `Auto` (default: the game language if the mod has it, otherwise English), `English`, `German`, `Russian` or `Spanish`. Each player sets this in their own config
+- Language of the mod texts (`Language`): `Auto` (default: the game language if the mod has it, otherwise English), `English`, `German`, `Russian`, `Spanish`, `Portuguese_Brazilian`, `French`, `Polish` or `Chinese`. Each player sets this in their own config
 - Where the dishes are cooked (`CookingStation`): `RuneCauldron` (default), `Cauldron` (vanilla cauldron) or `Both`
 - Recipe groups at the Runic Cauldron (`RecipeGroups`, default on) and sort buttons (`SortButtons`: `RuneCauldron` (default), `Cooking`, `All` or `Off`)
 - Built-in cauldron fire (`CauldronFire`, default on), whether it always stays full (`CauldronFireInfinite`, default on), its height (`CauldronFireHeight`) and smoke (`CauldronFireSmoke`), cooking time (`CookTime`, `0` = vanilla)
@@ -333,7 +333,7 @@ Multiplayer: install the mod on **all clients and the server**.
 
 ## 🇩🇪 Deutsch
 
-**Viking's Feast** bringt 24 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
+**Viking Feast** bringt 24 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
 
 - **Gärfass** → Kochstufe 2, gärt außerdem Met (auch ohne Dach, mit Restzeit-Anzeige)
 - **Runen-Trockengestell** → Kochstufe 3
@@ -349,7 +349,7 @@ Multiplayer: install the mod on **all clients and the server**.
 
 **Neu in 1.5.0: 11 Getränke.** 7 Einzelmets aus Metkessel und Fermenter (zum Beispiel Fischerbräu, Gärtnermet oder Galdr-Met) und 4 Metfässchen für Gruppen aus Runenkessel und Gärfass, die man mit dem Servierbrett aufstellt (Schildbrüder-Met, Schlachtruf-Met, Skaldenbräu, Ruderer-Fass). Jedes Getränk hat einen kleinen Effekt, den es in Valheim so nicht gibt. Höchstens 2 Getränke wirken gleichzeitig. Am Runenkessel sind die Rezepte in die aufklappbaren Gruppen **Essen** und **Met** sortiert, und die Gerichte lassen sich per Klick nach Gesundheit, Ausdauer oder Eitr ordnen.
 
-Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle, alle Gerichte und Getränke eigene Icons im Valheim-Stil. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett auf Deutsch, Englisch, Russisch und Spanisch übersetzt (Russisch und Spanisch neu in 1.8.1).
+Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle, alle Gerichte und Getränke eigene Icons im Valheim-Stil. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett in 8 Sprachen übersetzt: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Französisch, Polnisch und Chinesisch.
 
 ---
 
@@ -360,7 +360,7 @@ Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei 
 | `src/` | C# source code |
 | `Icons/` | Food and build menu icons (embedded into the DLL) |
 | `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the recipe scroll and the animal feed sacks (`.obj` / `.mtl`) |
-| `Translations/` | Russian and Spanish translations (`Russian.txt`, `Spanish.txt`: key, English source, translation) |
+| `Translations/` | Translations besides English and German (one `.txt` per language: key, English source, translation) |
 | `tools/` | Python scripts that generate the 3D models, and PowerShell scripts for the animal feed and victory feast icons |
 | `docs/notizen/` | Development notes (German) |
 | `docs/images/` | Images for this description |

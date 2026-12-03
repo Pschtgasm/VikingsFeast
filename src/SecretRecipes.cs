@@ -403,7 +403,7 @@ namespace VikingFoodPlus
                     }
                     if (!any) Log(n + ": keine passende Rolle fuer diese Truhe");
                 }
-                catch (Exception ex) { Debug.LogWarning("[Viking's Feast] Rollen-Truhe: " + ex.Message); }
+                catch (Exception ex) { Debug.LogWarning("[Viking Feast] Rollen-Truhe: " + ex.Message); }
             }
 
             private static void Log(string msg)

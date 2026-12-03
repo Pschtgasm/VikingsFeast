@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2
+- New: Brazilian Portuguese, French, Polish and Simplified Chinese translation. All texts of the mod are now available in 8 languages: English, German, Russian, Spanish, Portuguese, French, Polish and Chinese.
+- The config option `Language` now also has `Portuguese_Brazilian`, `French`, `Polish` and `Chinese`. With `Auto`, European Portuguese uses the Brazilian translation and Traditional Chinese uses the Simplified Chinese one.
+- Changed: the mod is now called **Viking Feast** and has a new logo. Package, config file and save data stay the same, so nothing changes for existing worlds.
+
 ## 1.8.1
 - New: Russian and Spanish translation. All texts of the mod (dishes, drinks, secret recipes, animal feed, victory feasts, stations, hints and messages) are now available in Russian and Spanish.
 - The config option `Language` now also has `Russian` and `Spanish`. `Auto` uses the game language if the mod has it, otherwise English.
