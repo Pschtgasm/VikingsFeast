@@ -4,7 +4,7 @@
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
-![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_stages.png)
+![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_v2.png)
 
 ---
 
@@ -34,6 +34,14 @@ This is the support repository for **Viking Feast**.
 
 ---
 
+## 🆕 New in 2.0: a whole new look
+
+- **New station models in Valheim style:** the Runic Cauldron hangs on a chain from a log frame, next to a glowing rune stone. The Fermentation Barrel now lies on a trestle with a wooden tap, the Drying Rack is full of herbs, meat and fish, and the Ice Distillery has a copper still and a cooling coil. All of them change with the cauldron stage.
+- **Hand-painted icons** for every dish, secret recipe, feast, victory feast and animal feed.
+- **New 3D models built after the icons:** carved bowls, clay pots, iron pans and boards with the real ingredients, steam and glowing details. Feast platters and victory feasts lying on the ground show their dishes, victory feasts with the boss trophy. Feed sacks are filled with their ingredients.
+
+---
+
 ## ✨ Features
 
 - **24 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
@@ -42,12 +50,12 @@ This is the support repository for **Viking Feast**.
 - **7 secret recipes** *(new in 1.6.0)*: one per biome, learned from recipe scrolls found in chests or bought from traders, each with its own special effect
 - **11 drinks** *(new in 1.5.0)*: 7 single meads and 4 mead kegs for groups, each with a small effect Valheim does not have
 - **3 feast platters** for groups, placed with the Serving Tray
-- **Runic Cauldron**: a new cooking station with its own 3D model and a **built-in fire** that always burns, no wood needed (can be switched to campfire behaviour)
-- **Four visual stages**: the cauldron changes its look with every upgrade (Standard → Swamp → Mistlands → Deep North), each with its own glowing sign: boar head, dead tree, Seeker, snowflake
-- **Three station upgrades**, each with its own custom model that also changes with the cauldron stage
+- **Runic Cauldron**: a new cooking station in Valheim style (log frame, chain-hung pot, stone ring, lanterns and a glowing rune stone) with a **built-in fire** that always burns, no wood needed (can be switched to campfire behaviour)
+- **Four visual stages**: the cauldron changes its look with every upgrade (Standard → Swamp → Mistlands → Deep North), each with its own decorations and glowing rune: boar head, dead tree, Seeker, snowflake
+- **Three station upgrades**, each with its own custom model that also changes with the cauldron stage: a lying Fermentation Barrel on a trestle, a tall Drying Rack full of herbs and an Ice Distillery with copper still and cooling coil
 - **Fermentation Barrel** brews mead too: no roof needed, shows its state and the remaining time
 - **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
-- **Valheim-style icons** for every dish, drink and station
+- **Hand-painted Valheim-style icons** for every dish, feast, animal feed, drink and station, and **3D models built after them**: every dish sits in its own carved bowl, clay pot, iron pan or on a carved board with the real ingredients; feast platters and victory feasts lying on the ground show their dishes (victory feasts with the boss trophy)
 - **Small food effects**: 5 dishes give a mild extra effect for 10 minutes
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
 - **Fully configurable**: values, ingredients, portions, effects, stations and much more
@@ -59,7 +67,7 @@ This is the support repository for **Viking Feast**.
 
 Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire underneath that always stays full, so you never need to add wood. With `CauldronFireInfinite = false` it burns down like a campfire and you add wood with **E**. While you cook, steam rises from the cauldron in the colour of its stage. You can switch the built-in fire off in the config to use a separate campfire like in vanilla, or cook the dishes at the vanilla Cauldron instead (`CookingStation`). Place the upgrades near the cauldron (up to 10 m away, configurable) to raise its station level and unlock stronger dishes.
 
-![Cauldron Upgrades](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/cauldron_upgrades.png)
+![Cauldron Upgrades](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/cauldron_upgrades_v2.png)
 
 | Upgrade | Station level | Materials |
 |---|---|---|
@@ -71,7 +79,7 @@ Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire
 
 ## 🍲 Recipes
 
-![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase.png)
+![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v2.png)
 
 📊 **Sortable recipe sheet** with all dishes, drinks and feeds plus a list of every ingredient: [Recipe sheet](https://claude.ai/artifact/HViqJptevjZptkcLeBPn3C)
 
@@ -130,6 +138,9 @@ Every dish makes **two portions** by default.
 | Northern Lights Oat Porridge | 35 | 112 | – | 4 | Oats 8, Lingonberries 5, Oat milk 4, Poteitr 3 |
 
 ### 🎉 Seasonal *(only during Valheim's Midsummer, Halloween and Yule events)*
+
+![Seasonal Feasts](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/seasonal_feasts_v2.png)
+
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
 |---|:-:|:-:|:-:|:-:|---|
 | Midsummer Berry Cake | 14 | 45 | – | 1 | Raspberries 6, Blueberries 6, Honey 4, Dandelion 3 |
@@ -171,9 +182,9 @@ The effects are intentionally weaker than vanilla resistance meads and can be sw
 
 ## 🏆 Victory feasts *(new in 1.8.0)*
 
-![Victory Feasts](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/victory_feasts_showcase.png)
+![Victory Feasts](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/victory_feasts_v2.png)
 
-One feast for every boss, cooked at the Runic Cauldron (group **Victory feasts (x/8)**) from the **boss trophy** and three ingredients of its biome, and placed with the **Serving Tray**. 10 servings for the whole group, each a bit **stronger than the best food of its biome**, plus a 30-minute bonus. The platter is the vanilla feast of the boss's biome in the boss's colour, with the boss trophy on top.
+One feast for every boss, cooked at the Runic Cauldron (group **Victory feasts (x/8)**) from the **boss trophy** and three ingredients of its biome, and placed with the **Serving Tray**. 10 servings for the whole group, each a bit **stronger than the best food of its biome**, plus a 30-minute bonus. Placed with the Serving Tray it is the vanilla feast of the boss's biome in the boss's colour, with the boss trophy on top. Lying on the ground it shows its own dishes and the trophy, just like the icon.
 
 | Boss | Victory feast | Lvl | Ingredients | ❤️ | ⚡ | 🔮 | Bonus (30 min) |
 |---|---|:-:|---|:-:|:-:|:-:|---|
@@ -192,7 +203,7 @@ One feast for every boss, cooked at the Runic Cauldron (group **Victory feasts (
 
 ## 🐗 Animal feed *(new in 1.7.0)*
 
-![Animal Feed](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/animal_feed_showcase.png)
+![Animal Feed](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/animal_feed_v2.png)
 
 Six feeds for **boar, wolf, lox, asksvin and hen**, cooked at the Runic Cauldron (group **Animal feed**). Each feed comes in its own sack with a symbol and lasts **30 minutes**. Fed animals **glow** in the colour of their feed, and their hover text shows each active feed with its remaining time.
 
@@ -211,6 +222,8 @@ Six feeds for **boar, wolf, lox, asksvin and hen**, cooked at the Runic Cauldron
 ---
 
 ## 📜 Secret recipes *(new in 1.6.0)*
+
+![Secret Recipes](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/secret_recipes_v2.png)
 
 One special dish per biome from the Black Forest to the Deep North. You can only cook them after learning the recipe from a **recipe scroll** (right-click the scroll). Scrolls are hidden in chests, and Haldor sells each scroll once you have defeated the boss of its biome. Each dish has its own effect for 10 minutes.
 
@@ -339,6 +352,8 @@ Multiplayer: install the mod on **all clients and the server**.
 - **Runen-Trockengestell** → Kochstufe 3
 - **Eisdestillerie** → Kochstufe 4, schaltet die Gerichte des Nordens frei
 
+**Neu in 2.0: neue Optik.** Runenkessel, Gärfass, Trockengestell und Eisdestillerie haben neue Modelle im Valheim-Stil. Alle Gerichte, Geheimrezepte, Festmahle, Siegesmähler und Tierfutter haben neue gemalte Icons und dazu passende 3D-Modelle mit den echten Zutaten.
+
 **Neu in 1.8.0: Siegesmähler.** Für jeden Boss ein Festmahl am Runenkessel (Gruppe **Siegesmähler**), gekocht aus seiner **Trophäe** und drei Zutaten seines Bioms und mit dem Servierbrett aufgestellt: Hirschkönigs-Braten, Wurzelschmaus des Ältesten, Moorgelage, Drachenfest, Feuerkönigs-Tafel, Bankett der Königin, Glutsieg-Mahl und Fimbul-Festtafel. 10 Portionen für die ganze Gruppe, jeweils etwas stärker als das beste Essen des Bioms, dazu ein Bonus für 30 Minuten. Ein Siegesmahl wird freigeschaltet, sobald sein Boss in der Welt besiegt ist, vorher steht es als **???** mit Hinweis am Kessel. Auf der Platte thront die Trophäe des Bosses, und beim ersten Essen heißt es: „Ihr feiert den Sieg über Moder!“
 
 **Neu in 1.7.0: Tierfutter.** 6 Futter am Runenkessel (Gruppe **Tierfutter**) für Eber, Wolf, Lox, Asksvin und Huhn, eins pro Biom: **Zähmkraut** (doppelt so schnell zahm, Tiere bleiben ruhig), **Freyas Lockfutter** (schnellere Paarung), **Nornensegen** (25 % Chance auf ein Junges mit einem Stern mehr), **Fenrirs Biss** (+25 % Schaden), **Panzerkorn** (25 % weniger Schaden) und **Glutpanzer** (halber Feuerschaden, langsame Heilung). Füttern per Hotbar-Taste (Tier ansehen) oder durch Ablegen auf dem Boden. Jedes Futter wirkt 30 Minuten, höchstens 2 pro Tier. Gefütterte Tiere leuchten in der Farbe ihres Futters, der Hover-Text zeigt die Restzeit. Jedes Futter hat einen eigenen Sack mit Symbol, der auch auf den Objektständer passt.
@@ -349,7 +364,7 @@ Multiplayer: install the mod on **all clients and the server**.
 
 **Neu in 1.5.0: 11 Getränke.** 7 Einzelmets aus Metkessel und Fermenter (zum Beispiel Fischerbräu, Gärtnermet oder Galdr-Met) und 4 Metfässchen für Gruppen aus Runenkessel und Gärfass, die man mit dem Servierbrett aufstellt (Schildbrüder-Met, Schlachtruf-Met, Skaldenbräu, Ruderer-Fass). Jedes Getränk hat einen kleinen Effekt, den es in Valheim so nicht gibt. Höchstens 2 Getränke wirken gleichzeitig. Am Runenkessel sind die Rezepte in die aufklappbaren Gruppen **Essen** und **Met** sortiert, und die Gerichte lassen sich per Klick nach Gesundheit, Ausdauer oder Eitr ordnen.
 
-Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle, alle Gerichte und Getränke eigene Icons im Valheim-Stil. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett in 8 Sprachen übersetzt: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Französisch, Polnisch und Chinesisch.
+Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle; alle Gerichte, Festmahle, Tierfutter und Getränke haben gemalte Icons im Valheim-Stil, und die Gerichte haben eigene 3D-Modelle nach diesen Icons. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett in 8 Sprachen übersetzt: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Französisch, Polnisch und Chinesisch.
 
 ---
 
@@ -359,7 +374,7 @@ Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei 
 |---|---|
 | `src/` | C# source code |
 | `Icons/` | Food and build menu icons (embedded into the DLL) |
-| `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the recipe scroll and the animal feed sacks (`.obj` / `.mtl`) |
+| `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the dropped feast platters and victory feasts, the recipe scroll and the animal feed sacks (`.obj` / `.mtl`) |
 | `Translations/` | Translations besides English and German (one `.txt` per language: key, English source, translation) |
 | `tools/` | Python scripts that generate the 3D models, and PowerShell scripts for the animal feed and victory feast icons |
 | `docs/notizen/` | Development notes (German) |

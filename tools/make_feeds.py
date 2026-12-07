@@ -296,6 +296,86 @@ def EmberShell():
     cord(m); rune(m); return m
 
 ALL = [TamingHerb, FreyaLure, NornBlessing, FenrirBite, ArmorGrain, EmberShell]
+
+# ---------------------------------------------------------------- 2.0: Inhalt nach den gemalten Icons
+# Der Sack, die Kordel und das leuchtende Zeichen bleiben; der Futterhaufen leuchtet nur noch schwach
+# und ist dicht mit den echten Zutaten belegt (Helfer aus foods_v2).
+import foods_v2 as V2, foods_v2b as V2B
+_old_new = new
+def new(fid):
+    m = _old_new(fid)
+    for k, v in list(V2.MATS.items()) + list(V2B.MATS.items()):
+        if k not in BASE_MATS: m.mat(k, *v)
+    kd, ke = FEEDS[fid]; m.mat('feed', tuple(c * .45 + .08 for c in kd), tuple(c * .12 for c in ke))
+    return m
+
+def ring(n, rr, a0=0.0, jit=.0, seed=0):
+    Rr = random.Random(seed)
+    for i in range(n):
+        a = 2 * math.pi * i / n + a0 + Rr.uniform(-jit, jit); r = rr * Rr.uniform(.6, 1.0) if jit else rr
+        yield r * math.cos(a), top_y(r), r * math.sin(a), a
+
+def TamingHerb():
+    m = new('TamingHerb'); sack(m); feed_mound(m)
+    for x, y, z, a in ring(9, .085, .2, .3, 501): V2.leaf(m, (x, y + .006, z), -math.degrees(a) + 90, 1.6, 25)
+    for x, y, z, a in ring(5, .06, .6, .3, 502): V2.dandelion(m, (x, y + .016, z), 1.7, math.degrees(a))
+    V2.dandelion(m, (0, top_y(0) + .016, 0), 1.8)
+    for x, y, z, a in ring(6, .075, 1.1, .3, 503): V2.raspberry(m, (x, y + .016, z), 1.6)
+    for i in range(5):   # Honigtropfen
+        x, y, z, a = next(ring(1, .04 + i * .01, i * 1.3, 0, 0))
+        m.add('Honey', 'honey_glaze', sphere(.009, 6, 4), pos=(x, y + .016, z), scl=(1.3, .4, 1))
+    cord(m); rune(m); return m
+
+def FreyaLure():
+    m = new('FreyaLure'); sack(m); feed_mound(m)
+    for x, y, z, a in ring(12, .085, .1, .4, 511): m.add('Berries', 'blueberry', sphere(.017, 8, 5), pos=(x, y + .014, z))
+    for x, y, z, a in ring(6, .065, .5, .3, 512):
+        m.add('Carrots', 'carrot2', jitter(box((.034, .028, .034)), .1, int(a * 100)), pos=(x, y + .016, z), rot=(R.uniform(-20, 20), R.uniform(0, 90), 0), flat=True)
+    for x, y, z, a in ring(4, .045, 1.0, .2, 513): V2.chanterelle(m, (x, y - .004, z), 1.6, math.degrees(a), R.uniform(-15, 15))
+    cord(m); rune(m); return m
+
+def NornBlessing():
+    m = new('NornBlessing'); sack(m); feed_mound(m)
+    for x, y, z, a in ring(7, .075, .2, .3, 521): V2.turnip_chunk(m, (x, y + .012, z), 1.5, math.degrees(a))
+    for x, y, z, a in ring(4, .055, .9, .2, 522): V2.thistle(m, (x, y, z), 1.6)
+    m.add('Guck', 'slime2', jitter(sphere(.036, 10, 6), .15, 523), pos=(.01, top_y(0) + .016, -.01), flat=True)
+    cord(m); rune(m); return m
+
+def FenrirBite():
+    m = new('FenrirBite'); sack(m); feed_mound(m)
+    for x, y, z, a in ring(8, .08, .1, .3, 531):
+        m.add('Meat', 'meat', jitter(box((.046, .036, .042)), .12, int(a * 100)), pos=(x, y + .016, z), rot=(R.uniform(-20, 20), R.uniform(0, 90), R.uniform(-15, 15)), flat=True)
+        m.add('Meat', 'fat_fleck', box((.04, .005, .008)), pos=(x, y + .035, z), rot=(0, R.uniform(0, 90), 0))
+    for x, y, z, a in ring(4, .05, .7, .2, 532):
+        m.add('Onions', 'turnip_skin', jitter(sphere(.024, 8, 5), .1, int(a * 77)), pos=(x, y + .014, z), scl=(1, .8, 1), flat=True)
+    pts = [(-.01 + .055 * math.cos(t), top_y(0) + .025 + .045 * math.sin(t), .025 * math.sin(t)) for t in np.linspace(0, 1.6, 8)]
+    m.add('Claw', 'claw', tube(pts, list(np.linspace(.015, .003, 8)), seg=6))
+    cord(m); rune(m); return m
+
+def ArmorGrain():
+    m = new('ArmorGrain'); sack(m); feed_mound(m)
+    for i in range(70):   # Gerstenkoerner auf dem Haufen
+        x, y, z, aa = next(ring(1, math.sqrt(R.random()) * .1, R.uniform(0, 6.3), 0, 0))
+        m.add('Grain', 'grain2', sphere(.01, 5, 3), pos=(x, y + .004, z), scl=(1.5, .8, 1), rot=(0, R.uniform(0, 180), 0))
+    for i in range(6):   # Gerstenaehren schraeg nach hinten
+        a = math.radians(200 + i * 22); base = (.03 * math.cos(a), top_y(.03), .03 * math.sin(a))
+        tip = (base[0] + .09 * math.cos(a), base[1] + .08, base[2] + .09 * math.sin(a))
+        m.add('Ears', 'barley', tube([base, tip], .004, 4))
+        m.add('Ears', 'grain2', jitter(sphere(.015, 7, 4), .1, i), pos=tip, scl=(1, 2.4, 1), rot=(0, 0, -20))
+    for x, y, z, a in ring(4, .06, .3, .2, 542): V2.cloudberry(m, (x, y + .006, z), 1.9)
+    for x, y, z, a in ring(3, .07, 2.4, .2, 543): m.add('Flax', 'blueberry', sphere(.012, 6, 3), pos=(x, y + .03, z), scl=(1.4, .4, 1.4))
+    cord(m); rune(m); return m
+
+def EmberShell():
+    m = new('EmberShell'); sack(m); feed_mound(m)
+    for x, y, z, a in ring(4, .06, .3, .3, 551): V2.vineberries(m, (x, y, z), 1.6, int(a * 10))
+    for x, y, z, a in ring(3, .07, 1.3, .2, 552): V2.smokepuff(m, (x, y - .004, z), 1.6)
+    for i in range(16):
+        x, y, z, a = next(ring(1, R.uniform(0, .08), R.uniform(0, 6.3), 0, 0))
+        m.add('Powder', 'proustite', sphere(.006, 4, 3), pos=(x, y + .012, z))
+    cord(m); rune(m); return m
+
+ALL = [TamingHerb, FreyaLure, NornBlessing, FenrirBite, ArmorGrain, EmberShell]
 if __name__ == '__main__':
     T = 260; tiles = []
     for f in ALL:

@@ -21,6 +21,9 @@ EXTRA = {
     'frog': ((0.22, 0.30, 0.18), (0, 0, 0)), 'feather': ((0.45, 0.62, 0.90), (0.05, 0.08, 0.15)), 'potion': ((0.40, 0.70, 0.95), (0.20, 0.35, 0.50)), 'cork': ((0.55, 0.38, 0.20), (0, 0, 0)),
     'kale': ((0.25, 0.42, 0.22), (0, 0, 0)), 'tick': ((0.38, 0.06, 0.06), (0, 0, 0)), 'flatbread': ((0.82, 0.60, 0.30), (0, 0, 0)), 'bun': ((0.72, 0.45, 0.18), (0, 0, 0)),
     'patty': ((0.28, 0.14, 0.08), (0, 0, 0)), 'seed': ((0.92, 0.86, 0.66), (0, 0, 0)), 'jar': ((0.85, 0.62, 0.25), (0.10, 0.06, 0)), 'oat': ((0.86, 0.80, 0.66), (0, 0, 0)),
+    'roast_crust': ((0.30, 0.13, 0.07), (0, 0, 0)), 'roast_dark': ((0.18, 0.07, 0.04), (0, 0, 0)), 'roast_cut': ((0.46, 0.15, 0.16), (0, 0, 0)),
+    'onion_roast': ((0.72, 0.42, 0.16), (0, 0, 0)), 'onion_cut': ((0.92, 0.80, 0.56), (0, 0, 0)), 'herb_stem': ((0.30, 0.42, 0.16), (0, 0, 0)),
+    'tusk_root': ((0.66, 0.58, 0.44), (0, 0, 0)), 'fur': ((0.46, 0.44, 0.42), (0, 0, 0)), 'fur_dark': ((0.30, 0.29, 0.28), (0, 0, 0)),
 }
 D.MATS.update(EXTRA)
 R = random.Random(11)
@@ -106,15 +109,60 @@ def BloodThistleStew():
     m = new('BloodThistleStew'); y = bowl(m); surface(m, 'soup_red', y); chunks(m, y - .008, .11, 10, 'meat_glaze')
     scatter(m, 'Strips', 'mash_red', lambda: box((.05, .006, .015)), 14, y, .11, .006); return m
 def WolfHerbRoast():
-    m = new('WolfHerbRoast'); y = bowl(m, .17, .08); surface(m, 'soup_brown', y)
-    m.add('Head', 'wolf', sphere(.075, 14, 9), pos=(-.02, y + .05, 0), scl=(1.1, .85, .9))
-    m.add('Head', 'wolf', cone(.045, .1, 10), pos=(.03, y + .04, 0), rot=(0, 0, -90))
-    m.add('Head', 'wolf_dark', sphere(.012, 6, 4), pos=(.13, y + .04, 0))
-    for z in (-.04, .04):
-        m.add('Head', 'wolf', cone(.025, .06, 4), pos=(-.05, y + .1, z), rot=(z * 400, 0, 10))
-        m.add('Head', 'lure', sphere(.007, 6, 4), pos=(.05, y + .07, z * .6))
-        m.add('Head', 'teeth', cone(.004, .015, 4), pos=(.09, y + .02, z * .4), rot=(180, 0, 0))
-    for a in (1.0, 5.2): m.add('Onions', 'onion', sphere(.03, 10, 6), pos=(.1 * math.cos(a), y + .02, .1 * math.sin(a)))
+    """Nach dem Konzeptbild (Dez. 2026): Bratenblock auf geschnitztem Brett, zwei Zwiebelhaelften, Kraeuter, Wolfszahn."""
+    m = new('WolfHerbRoast'); RL = random.Random(606)
+    # Brett: unregelmaessige Planke mit Zickzack-Schnitzerei vorne
+    m.add('Board', 'wood', jitter(box((.42, .03, .26)), .05, 3), pos=(0, .015, 0), flat=True)
+    m.add('Board', 'wood_dark', box((.38, .004, .004)), pos=(0, .035, -.123))
+    for i in range(7):
+        x = -.15 + i * .05
+        m.add('Carving', 'wood_dark', box((.034, .005, .004)), pos=(x, .018 + (.006 if i % 2 else -.006), .126), rot=(0, 0, 40 if i % 2 else -40))
+    top = .03
+    # Bratenblock: liegende Rolle (Achse X), facettierte Kruste, Anschnitt rechts
+    L, r = .24, .078
+    prof = [(0, 0), (r * .82, 0), None, (r * .88, .012), (r * .97, .06), (r, .12), (r * .95, .19), (r * .86, L - .004), None, (r * .84, L), (0, L)]
+    k = (1, 1, 1)
+    m.add('Roast', 'roast_crust', jitter(lathe(prof, 12), .045, 7), pos=(-.09, top + r * .82, -.02), rot=(0, 0, -90), scl=(1.0, 1.0, 1.0), flat=True)
+    cx = -.09 + L + .002
+    m.add('Cut', 'roast_cut', cyl(r * .80, .004, 14), pos=(cx, top + r * .82, -.02), rot=(0, 0, -90))
+    m.add('Cut', 'fat', torus(r * .52, .004, 14, 3), pos=(cx + .003, top + r * .86, -.025), rot=(0, 0, 90), scl=(1, 1, .8))
+    m.add('Cut', 'roast_crust', torus(r * .80, .007, 14, 4), pos=(cx, top + r * .82, -.02), rot=(0, 0, 90))
+    for x in (-.03, .04):   # dunkle Bratfalten
+        m.add('Roast', 'roast_dark', torus(r * .98, .006, 14, 3), pos=(x, top + r * .82, -.02), rot=(0, 0, 90), scl=(1, 1, 1))
+    for i in range(7):      # Salzflocken und Pfeffer oben
+        x, z = RL.uniform(-.06, .1), RL.uniform(-.05, .01)
+        m.add('Salt', 'fat', box((.009, .006, .009)), pos=(x, top + r * 1.78, z), rot=(RL.uniform(0, 40), RL.uniform(0, 90), 0))
+        m.add('Pepper', 'eye', sphere(.004, 5, 3), pos=(x + .015, top + r * 1.76, z + .012))
+    # zwei geroestete Zwiebelhaelften vorne links, Schnittflaeche nach vorne
+    for (x, z, yaw) in ((-.13, .05, 20), (-.05, .075, -10)):
+        m.add('Onion', 'onion_roast', sphere(.045, 12, 8), pos=(x, top + .042, z - .008), rot=(0, yaw, 0), scl=(1, 1.05, .85))
+        m.add('Onion', 'onion_roast', cone(.01, .022, 6), pos=(x, top + .082, z - .012), rot=(0, yaw, 0))
+        m.add('OnionCut', 'onion_cut', cyl(.041, .004, 14), pos=(x, top + .042, z + .03), rot=(90, yaw, 0), scl=(1, 1, 1.05))
+        for rr in (.012, .022, .032):
+            m.add('OnionRings', 'onion_roast', torus(rr, .0025, 14, 3), pos=(x, top + .042, z + .033), rot=(90, yaw, 0), scl=(1, 1.05, 1))
+    # Kraeuterzweige: einer aufgerichtet hinten links, einer liegend vorne
+    def sprig(a, b, n, k=.8):
+        a, b = np.array(a, float), np.array(b, float)
+        m.add('Stems', 'herb_stem', tube([tuple(a), tuple((a + b) / 2 + np.array([0, .01, 0])), tuple(b)], [.0035, .003, .002], seg=4, smooth=2))
+        for i in range(n):
+            t = (i + 1) / (n + 1); p = a + (b - a) * t
+            for s in (-1, 1):
+                ang = math.degrees(math.atan2(b[2] - a[2], b[0] - a[0]))
+                m.add('Herbs', 'leaf', sphere(.016 * k * (1.2 - t * .5), 6, 4), pos=tuple(p + np.array([0, .004, 0])), rot=(s * 35, -ang + s * 55, 0), scl=(1.6, .25, .7))
+    sprig((-.17, top, -.06), (-.10, top + .14, -.08), 5, .9)
+    sprig((-.14, top + .004, -.02), (-.09, top + .1, -.05), 3, .7)
+    sprig((-.01, top + .004, .10), (.13, top + .004, .06), 5, .8)
+    # grosser Wolfszahn: knubbelige Wurzel hinten rechts erhoeht, Spitze liegt vorne links
+    m.add('Fang', 'tusk', tube([(.17, top + .055, .0), (.15, top + .04, .035), (.12, top + .022, .07), (.085, top + .008, .10)], [.024, .021, .013, .002], seg=8, smooth=2))
+    m.add('Fang', 'tusk_root', jitter(sphere(.026, 8, 6), .18, 5), pos=(.175, top + .058, -.006), flat=True)
+    # grauer Fellstreifen am rechten vorderen Brettrand
+    RF = random.Random(707)
+    for i in range(4):      # weicher Fellstreifen aus flachen Buescheln
+        t = i / 3; x, z = .115 + .085 * t, .105 - .075 * t
+        m.add('Fur', 'fur' if i % 2 else 'fur_dark', jitter(sphere(1, 9, 5), .2, 30 + i), pos=(x, top + .008, z), rot=(0, -40 + RF.uniform(-10, 10), 0), scl=(.045, .012, .022), flat=True)
+    for i in range(9):      # ein paar Haarspitzen
+        t = i / 8; x, z = .11 + .1 * t, .11 - .085 * t
+        m.add('Fur', 'fur', cone(.006, .03, 4), pos=(x, top + .01, z), rot=(0, -40 + RF.uniform(-15, 15), -88), scl=(1, 1, .5))
     return m
 def WolfThistleStew():
     m = new('WolfThistleStew'); y = bowl(m); surface(m, 'soup_magenta', y); crystals(m, y - .005, .1, 5, s=1.3)
@@ -211,6 +259,11 @@ def NorthernOatPorridge():
     scatter(m, 'Grain', 'seed', lambda: sphere(.007, 5, 3), 40, y, .13, .003)
     berries(m, y, .1, 12, mats=('lingon', 'blue')); ice_rim(m, .16, .11, 8)
     m.add('Spoon', 'wood_dark', cyl(.008, .2, 6), pos=(.06, y, .02), rot=(0, 20, -50)); return m
+
+# Gerichte 2.0 (nach den gemalten Icons) ersetzen die alten Funktionen gleichen Namens
+import foods_v2 as V2
+D.MATS.update(V2.MATS)
+for _n, _f in V2.DISHES.items(): globals()[_n] = (lambda f: (lambda: f(new)))(_f)
 
 ALL = [BoarHerbRoast, BerryMash, YellowMushroomSoup, DraugrStew, BloodThistleStew, WolfHerbRoast, WolfThistleStew, GoldenBarleyPorridge,
        MagicMushroomCream, AsksvinFireRoast, EmberHerbSoup, HerbFish, ForestFishPan, SwampFishStew, FrostFishRoast, PufferBarleyPan,

@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "1.8.2")]
+    [BepInPlugin(Guid, "Viking Feast", "2.0.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -23,7 +23,7 @@ namespace VikingFoodPlus
         private ConfigEntry<bool> integratedFire;
         private ConfigEntry<bool> fireInfinite;
         private ConfigEntry<float> fireHeightOffset;
-        private const float ExtensionScale = 0.75f, ExtensionDistance = 10f;
+        private const float ExtensionScale = 1.0f, ExtensionDistance = 10f;
         // Config-Abschnitte; die Ziffern sorgen fuer die Reihenfolge in der Datei (BepInEx sortiert alphabetisch)
         internal const string SecGeneral = "1 - General", SecFood = "2 - Food", SecDrinks = "3 - Drinks", SecSecret = "4 - Secret Recipes", SecSeasonal = "5 - Seasonal";
         private ConfigEntry<bool> foodBuffs;
@@ -256,7 +256,7 @@ namespace VikingFoodPlus
                 catch (Exception ex) { Logger.LogError("Siegesmaehler: " + ex); }
             }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 1.8.2 registration complete.");
+            Logger.LogInfo("Viking Feast 2.0.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -589,6 +589,7 @@ namespace VikingFoodPlus
             // daher muss m_dropPrefab hier gesetzt sein, sonst NullReferenceException und das Essen wirkt nicht.
             eat.GetComponent<ItemDrop>().m_itemData.m_dropPrefab = eat;
             TintModel(eat, feast.Tint);
+            ApplyFeastItemModel(eat, feast.Id);
             ItemManager.Instance.AddItem(new CustomItem(eat, true));
 
             // Inventar-Item (wird hergestellt und mit dem Servierbrett aufgestellt)
@@ -596,6 +597,7 @@ namespace VikingFoodPlus
             SetupFeastItem(mat.GetComponent<ItemDrop>(), feast, key, icon);
             mat.GetComponent<ItemDrop>().m_itemData.m_dropPrefab = mat;
             TintModel(mat, feast.Tint);
+            ApplyFeastItemModel(mat, feast.Id);
             ItemManager.Instance.AddItem(new CustomItem(mat, true));
 
             // Platte im Bau-Menue des Servierbretts: Vanilla-Platte suchen und klonen
@@ -844,6 +846,17 @@ namespace VikingFoodPlus
             { "VFP_Secret_FulingFriedEgg", new[] { 0f, 0.01f, 0f } },   // sehr flach: minimal anheben
         };
 
+        // Festmahle am Boden (ab 2.0): eigenes Modell nach dem Icon statt des eingefaerbten Vanilla-Festmahls.
+        // Aufgestellt bleibt das Valheim-Servierbrett.
+        private const float FeastWidth = 0.8f;
+        private void ApplyFeastItemModel(GameObject item, string id)
+        {
+            string model = "VFP_" + id;
+            if (!ModelLoader.Has(model)) { Logger.LogWarning("Festmahl " + id + ": kein eigenes Modell, Vanilla-Optik bleibt"); return; }
+            try { ApplyDishModel(item, model); }
+            catch (Exception ex) { Logger.LogWarning("Festmahl " + id + ": eigenes Modell nicht moeglich: " + ex.Message); }
+        }
+
         internal void ApplyDishModel(GameObject item, string model)
         {
             var attach = item.transform.Find("attach");
@@ -886,7 +899,8 @@ namespace VikingFoodPlus
             }
             float size = g ? Mathf.Max(gb.size.x, gb.size.z) : 1f;
             float unit0 = Mathf.Abs(parent.lossyScale.x) > 1e-5f ? Mathf.Abs(parent.lossyScale.x) : 1f;
-            float k = size > 0.001f ? (DishWidth / unit0) / size : 1f;   // alle Gerichte gleich breit
+            float width = model.StartsWith("VFP_Feast") || model.StartsWith("VFP_Victory") ? FeastWidth : DishWidth;
+            float k = size > 0.001f ? (width / unit0) / size : 1f;   // alle Gerichte gleich breit, Festmahle breiter
             float[] tw; float yOff = 0f;
             // feste Werte sind in Metern; "attach" kann skaliert sein -> in dessen lokale Einheiten umrechnen
             float unit = Mathf.Abs(parent.lossyScale.x) > 1e-5f ? Mathf.Abs(parent.lossyScale.x) : 1f;

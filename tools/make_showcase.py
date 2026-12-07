@@ -1,0 +1,160 @@
+"""Bildtafeln fuer die Thunderstore-/GitHub-README (ab 2.0): dunkler Rahmen, goldener Titel, neue Icons und Stationsmodelle.
+Aufruf: python make_showcase.py  -> docs/images/*_v2.png
+Quellen: Icons/*.png, tools/preview_cauldron.png und tools/preview_extensions.png (aus make_models.py)."""
+import os
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
+ICONS = os.path.join(ROOT, 'Icons'); OUT = os.path.join(ROOT, 'docs', 'images')
+os.makedirs(OUT, exist_ok=True)
+FONTS = 'C:/Windows/Fonts/'
+def font(name, size):
+    try: return ImageFont.truetype(FONTS + name, size)
+    except OSError: return ImageFont.load_default()
+TITLE = font('georgiab.ttf', 46); NAME = font('georgiab.ttf', 19); SMALL = font('segoeui.ttf', 16); HEAD = font('georgiab.ttf', 22)
+GOLD = (236, 214, 160); BORDER = (150, 112, 60); GREY = (196, 196, 200)
+BIOME = {'Meadows': (240, 196, 90), 'Black Forest': (150, 200, 110), 'Swamp': (150, 220, 90), 'Mountains': (190, 215, 245),
+         'Plains': (245, 200, 110), 'Mistlands': (215, 150, 245), 'Ashlands': (255, 140, 80), 'Deep North': (140, 200, 255)}
+
+def canvas(w, h, title):
+    y = np.linspace(0, 1, h)[:, None]
+    top, bot = np.array([16, 20, 30]), np.array([8, 10, 14])
+    arr = (top * (1 - y) + bot * y)[:, None, :].repeat(w, 1).astype(np.uint8)
+    im = Image.fromarray(arr.reshape(h, w, 3)); d = ImageDraw.Draw(im)
+    d.rectangle((6, 6, w - 7, h - 7), outline=BORDER, width=3); d.rectangle((14, 14, w - 15, h - 15), outline=(70, 56, 36), width=1)
+    tw = d.textlength(title, font=TITLE); d.text(((w - tw) / 2, 30), title, font=TITLE, fill=GOLD)
+    return im, d
+
+def icon(name, size):
+    im = Image.open(os.path.join(ICONS, name + '.png')).convert('RGBA')
+    return im.resize((size, size), Image.LANCZOS)
+
+def center_text(d, cx, y, text, fnt, fill, maxw=None):
+    """Text zentriert; zu lange Zeilen werden an Leerzeichen umbrochen. Liefert die Hoehe."""
+    lines = [text]
+    if maxw and d.textlength(text, font=fnt) > maxw:
+        words = text.split(); lines = ['']
+        for w_ in words:
+            t = (lines[-1] + ' ' + w_).strip()
+            if d.textlength(t, font=fnt) <= maxw or not lines[-1]: lines[-1] = t
+            else: lines.append(w_)
+    h = fnt.size + 4
+    for i, ln in enumerate(lines):
+        d.text((cx - d.textlength(ln, font=fnt) / 2, y + i * h), ln, font=fnt, fill=fill)
+    return h * len(lines)
+
+def row_of_cards(fname, title, items, isz=220, cw=280, sub_fill=None):
+    """items: (icon, name, sub, farbe)"""
+    w = max(1600, cw * len(items) + 80); h = 140 + isz + 110
+    im, d = canvas(w, h, title)
+    x0 = (w - cw * len(items)) / 2
+    for i, (ic, name, sub, col) in enumerate(items):
+        cx = x0 + cw * i + cw / 2
+        im.paste(icon(ic, isz), (int(cx - isz / 2), 115), icon(ic, isz))
+        y = 115 + isz + 10
+        y += center_text(d, cx, y, name, NAME, col, cw - 20)
+        center_text(d, cx, y + 2, sub, SMALL, GREY, cw - 20)
+    im.save(os.path.join(OUT, fname)); print(fname, im.size)
+
+# ---------------------------------------------------------------- 24 Gerichte nach Biom
+DISHES = [
+    ('Meadows', [('BoarHerbRoast', 'Boar herb roast'), ('BerryMash', 'Forest berry mash'), ('HerbFish', 'Grilled herb fish')]),
+    ('Black Forest', [('YellowMushroomSoup', 'Yellow mushroom soup'), ('ForestFishPan', 'Forest mushroom fish pan')]),
+    ('Swamp', [('DraugrStew', 'Draugr meat stew'), ('BloodThistleStew', 'Blood seaweed stew'), ('SwampFishStew', 'Swamp fish stew')]),
+    ('Mountains', [('WolfHerbRoast', 'Wolf herb roast'), ('WolfThistleStew', 'Dragon broth'), ('FrostFishRoast', 'Frost fish roast')]),
+    ('Plains', [('GoldenBarleyPorridge', 'Golden barley porridge'), ('PufferBarleyPan', 'Pufferfish barley pan'), ('HeartyFlatbread', 'Hearty flatbread')]),
+    ('Mistlands', [('MagicMushroomCream', 'Magic mushroom cream'), ('AnglerMistSoup', 'Anglerfish mist soup'), ('RoyalMistRagout', 'Royal mist ragout'), ('TickSud', 'Tick broth')]),
+    ('Ashlands', [('AsksvinFireRoast', 'Volcanic vulture roast'), ('EmberHerbSoup', 'Ember herb soup'), ('AsksvinEmberFeast', 'Asksvin ember feast')]),
+    ('Deep North', [('EternalFrostEssence', 'Essence of eternal frost'), ('MooseBurger', 'Moose burger'), ('NorthernOatPorridge', 'Northern lights oat porridge')]),
+]
+def food_grid():
+    cw, isz, rh = 192, 132, 196
+    w = cw * 8 + 64; h = 120 + 44 + rh * 4 + 20
+    im, d = canvas(w, h, 'A Feast for Every Biome')
+    for c, (biome, dishes) in enumerate(DISHES):
+        cx = 32 + cw * c + cw / 2
+        center_text(d, cx, 108, biome, HEAD, BIOME[biome])
+        d.line((cx - 60, 138, cx + 60, 138), fill=tuple(int(v * .6) for v in BIOME[biome]), width=2)
+        for r, (ic, name) in enumerate(dishes):
+            y = 150 + r * rh
+            im.paste(icon(ic, isz), (int(cx - isz / 2), y), icon(ic, isz))
+            center_text(d, cx, y + isz + 2, name, SMALL, GREY, cw - 16)
+    im.save(os.path.join(OUT, 'food_showcase_v2.png')); print('food_showcase_v2.png', im.size)
+
+# ---------------------------------------------------------------- Stationen (aus den Modell-Vorschauen geschnitten)
+def fit(tile, maxw, maxh):
+    k = min(maxw / tile.width, maxh / tile.height)
+    return tile.resize((int(tile.width * k), int(tile.height * k)), Image.LANCZOS)
+
+def framed(im, d, tile, x, y, cw, ch, col):
+    """Kachel mit abgerundetem Rahmen; der Vorschau-Hintergrund fuellt den Rahmen ganz aus."""
+    bg = tile.getpixel((4, 4))
+    d.rounded_rectangle((x, y, x + cw, y + ch), 14, fill=bg)
+    t = fit(tile, cw - 16, ch - 16)
+    im.paste(t, (int(x + (cw - t.width) / 2), int(y + (ch - t.height) / 2)))
+    d.rounded_rectangle((x, y, x + cw, y + ch), 14, outline=col, width=2)
+
+def stations():
+    src = Image.open(os.path.join(HERE, 'preview_cauldron.png')).convert('RGB')
+    tw = src.width // 4
+    cols = [((255, 190, 80), 'Standard', 'Stage 1'), ((150, 220, 90), 'Swamp', 'Stage 2'), ((215, 150, 245), 'Mistlands', 'Stage 3'), ((140, 200, 255), 'Deep North', 'Stage 4')]
+    cw, ch = 370, 330
+    im, d = canvas(1600, 120 + ch + 110, 'The Runic Cauldron')
+    for i, (col, name, sub) in enumerate(cols):
+        tile = src.crop((i * tw + 40, 120, i * tw + tw - 40, 420))
+        x = 30 + i * 388; y = 110
+        framed(im, d, tile, x, y, cw, ch, col)
+        center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
+    im.save(os.path.join(OUT, 'runic_cauldron_v2.png')); print('runic_cauldron_v2.png', im.size)
+
+    ext = Image.open(os.path.join(HERE, 'preview_extensions.png')).convert('RGB')
+    # Zeilen: Gaerfass, Trockengestell, Eisdestillerie (je 380 hoch, erste mit Titelzeile); Spalten: Stufe 2, 3, 4
+    picks = [(0, 1, 'Fermentation Barrel', 'Station level 2 · ferments mead', (150, 220, 90)),
+             (1, 2, 'Runic Drying Rack', 'Station level 3', (215, 150, 245)),
+             (2, 3, 'Ice Distillery', 'Station level 4', (140, 200, 255))]
+    cw, ch = 480, 360
+    im, d = canvas(1600, 120 + ch + 110, 'Cauldron Upgrades')
+    for i, (row, col_i, name, sub, col) in enumerate(picks):
+        cx0 = (col_i - 1) * 380
+        top = row * 380 + (100 if row == 0 else 60)
+        tile = ext.crop((cx0 + 40, top, cx0 + 340, row * 380 + 330))
+        x = 40 + i * 515; y = 110
+        framed(im, d, tile, x, y, cw, ch, col)
+        center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
+    im.save(os.path.join(OUT, 'cauldron_upgrades_v2.png')); print('cauldron_upgrades_v2.png', im.size)
+
+if __name__ == '__main__':
+    stations()
+    food_grid()
+    row_of_cards('victory_feasts_v2.png', 'Victory Feasts', [
+        ('Victory_Eikthyr', "Stag king's roast", 'Eikthyr', BIOME['Meadows']),
+        ('Victory_Elder', "Elder's root feast", 'The Elder', BIOME['Black Forest']),
+        ('Victory_Bonemass', 'Bog banquet', 'Bonemass', BIOME['Swamp']),
+        ('Victory_Moder', 'Dragon feast', 'Moder', BIOME['Mountains']),
+        ('Victory_Yagluth', "Fire king's table", 'Yagluth', BIOME['Plains']),
+        ('Victory_Queen', "Queen's banquet", 'The Queen', BIOME['Mistlands']),
+        ('Victory_Fader', 'Ember victory meal', 'Fader', BIOME['Ashlands']),
+        ('Victory_Fimbul', 'Fimbul banquet', 'Kall Fimbulbringer', BIOME['Deep North'])], isz=176, cw=190)
+    row_of_cards('secret_recipes_v2.png', 'Secret Recipes', [
+        ('Secret_GraveShroom', 'Stuffed grave shroom', 'Black Forest', BIOME['Black Forest']),
+        ('Secret_BogBloodSausage', 'Bog witch blood sausage', 'Swamp', BIOME['Swamp']),
+        ('Secret_FrostWolfRoulade', 'Frost wolf roulade', 'Mountains', BIOME['Mountains']),
+        ('Secret_FulingFriedEgg', 'Fuling fried egg', 'Plains', BIOME['Plains']),
+        ('Secret_DvergrMushroomLoaf', 'Dvergr mushroom loaf', 'Mistlands', BIOME['Mistlands']),
+        ('Secret_SulphurSkewer', 'Sulphur skewer', 'Ashlands', BIOME['Ashlands']),
+        ('Secret_YmirPancakeTower', "Ymir's pancake tower", 'Deep North', BIOME['Deep North'])], isz=190, cw=216)
+    row_of_cards('animal_feed_v2.png', 'Animal Feed', [
+        ('Feed_TamingHerb', 'Taming herb', 'Tame twice as fast', (184, 255, 77)),
+        ('Feed_FreyaLure', "Freya's lure", 'Breed faster', (255, 122, 184)),
+        ('Feed_NornBlessing', "Norns' blessing", 'Chance for an extra star', (90, 190, 100)),
+        ('Feed_FenrirBite', "Fenrir's bite", '+25% damage', (140, 203, 255)),
+        ('Feed_ArmorGrain', 'Armor grain', '25% less damage', (255, 204, 77)),
+        ('Feed_EmberShell', 'Ember shell', 'Half fire damage', (255, 122, 51))], isz=200, cw=250)
+    row_of_cards('seasonal_feasts_v2.png', 'Seasonal Dishes & Feast Platters', [
+        ('MidsummerCake', 'Midsummer berry cake', 'Midsummer', (240, 196, 90)),
+        ('TurnipGhostSoup', 'Grinning turnip broth', 'Halloween', (255, 160, 70)),
+        ('YuleRoast', 'Yule roast', 'Yule', (230, 110, 100)),
+        ('FeastBog', 'Bog feast', 'Feast platter', BIOME['Swamp']),
+        ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
+        ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=200, cw=250)

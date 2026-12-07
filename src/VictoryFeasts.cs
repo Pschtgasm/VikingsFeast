@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -199,8 +199,15 @@ namespace VikingFoodPlus
             // Tafelschmuck: Trophaeen-Modell auf der Platte (nicht eingefaerbt)
             if (victoryTrophy.Value)
             {
-                try { AddTrophyDecoration(piece, v); }
+                try { AddTrophyDecoration(piece, v, false); }
                 catch (Exception ex) { Logger.LogWarning("Siegesmahl " + v.Boss + ": Tafelschmuck nicht moeglich: " + ex.Message); }
+                // auch auf dem Gegenstand am Boden (eigenes Modell nach dem Icon, ab 2.0)
+                foreach (var go in new[] { mat, eat })
+                {
+                    if (go.transform.Find("VFP_CustomGeometry") == null && go.transform.Find("attach/VFP_CustomGeometry") == null) continue;
+                    try { AddTrophyDecoration(go, v, true); }
+                    catch (Exception ex) { Logger.LogWarning("Siegesmahl " + v.Boss + ": Trophaee am Gegenstand nicht moeglich: " + ex.Message); }
+                }
             }
             RecipeGroups.VictoryItems.Add(new[] { matId, "$" + v.Key, "$" + v.Key + "_hint", v.Trophy, "$vfp_victory_locked", "$vfp_victory_locked_desc", v.BossKey });
         }
@@ -239,13 +246,13 @@ namespace VikingFoodPlus
         }
 
         /// <summary>Kopiert die sichtbaren Teile der Boss-Trophaee auf die Platte: hinten mittig, so gross, dass das Festmahl erkennbar bleibt.</summary>
-        private void AddTrophyDecoration(GameObject piece, VictorySpec v)
+        private void AddTrophyDecoration(GameObject piece, VictorySpec v, bool item)
         {
             var trophy = PrefabManager.Instance.GetPrefab(v.Trophy);
             if (trophy == null) throw new Exception("Trophaee " + v.Trophy + " nicht gefunden");
             var source = trophy.transform.Find("attach") ?? trophy.transform;
             // Groesse der Platte (lokale Bounds aller sichtbaren Teile)
-            Bounds pb = LocalBounds(piece.transform, piece);
+            Bounds pb = LocalBounds(piece.transform, piece, item);
             var deco = new GameObject("VFP_TrophyDecoration");
             deco.transform.SetParent(piece.transform, false);
             var copy = UnityEngine.Object.Instantiate(source.gameObject, deco.transform, false);
@@ -268,12 +275,14 @@ namespace VikingFoodPlus
             deco.transform.localPosition = new Vector3(pb.center.x + pb.extents.x * vicSide[v.Boss].Value - tb.center.x * k, topY - tb.min.y * k, pb.center.z + pb.extents.z * vicBack[v.Boss].Value - tb.center.z * k);
         }
 
-        private static Bounds LocalBounds(Transform space, GameObject root)
+        // onlyVisible: nur eingeschaltete Renderer (beim Gegenstand am Boden ist das Vanilla-Modell ausgeblendet)
+        private static Bounds LocalBounds(Transform space, GameObject root, bool onlyVisible = false)
         {
             Bounds b = new Bounds(); bool have = false;
             foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true))
             {
                 if (mf.sharedMesh == null || mf.gameObject.name.StartsWith("VFP_TrophyDecoration")) continue;
+                if (onlyVisible) { var mr = mf.GetComponent<MeshRenderer>(); if (mr == null || !mr.enabled) continue; }
                 var mb = mf.sharedMesh.bounds;
                 foreach (var c in new[] { mb.min, mb.max, new Vector3(mb.min.x, mb.max.y, mb.min.z), new Vector3(mb.max.x, mb.min.y, mb.max.z),
                                           new Vector3(mb.min.x, mb.min.y, mb.max.z), new Vector3(mb.max.x, mb.max.y, mb.min.z), new Vector3(mb.min.x, mb.max.y, mb.max.z), new Vector3(mb.max.x, mb.min.y, mb.min.z) })
@@ -284,7 +293,7 @@ namespace VikingFoodPlus
             }
             foreach (var smr in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                if (smr.sharedMesh == null) continue;
+                if (smr.sharedMesh == null || (onlyVisible && !smr.enabled)) continue;
                 var mb = smr.sharedMesh.bounds;
                 // alle 8 Ecken (vorher nur 2: nach einer Drehung lag die Mitte daneben, Moders Kopf rutschte zur Seite)
                 foreach (var c in new[] { mb.min, mb.max, new Vector3(mb.min.x, mb.max.y, mb.min.z), new Vector3(mb.max.x, mb.min.y, mb.max.z),

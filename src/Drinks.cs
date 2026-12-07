@@ -665,10 +665,10 @@ namespace VikingFoodPlus
             fermenter.m_topObject = GroupChildren(geo, "F_Top");
             fermenter.m_fermentingObject = GroupChildren(geo, "F_Fermenting");
             fermenter.m_readyObject = GroupChildren(geo, "F_Ready");
-            // Ausgabe am Zapfhahn (Modell: x=-0.28 -> Unity +0.28, Hahn vorne bei z=0.7)
+            // Ausgabe am Holzzapfen (liegendes Fass 2.0: Zapfen mittig vorne, Auslauf y=0.24, z=0.81)
             var output = new GameObject("VFP_TapOutput");
             output.transform.SetParent(go.transform, false);
-            output.transform.localPosition = new Vector3(0.28f, 0.5f, 0.85f);
+            output.transform.localPosition = new Vector3(0f, 0.25f, 0.83f);
             fermenter.m_outputPoint = output.transform;
             if (drinkFermentTime.Value > 0f) fermenter.m_fermentationDuration = drinkFermentTime.Value;
             if (go.GetComponent<VFPBarrelMarker>() == null) go.AddComponent<VFPBarrelMarker>();
@@ -679,7 +679,7 @@ namespace VikingFoodPlus
             var parent = new GameObject(name);
             parent.transform.SetParent(geo, false);
             var move = new List<Transform>();
-            foreach (Transform c in geo) if (c != parent.transform && c.name == name) move.Add(c);
+            foreach (Transform c in geo) if (c != parent.transform && (c.name == name || c.name.StartsWith(name + "_"))) move.Add(c);
             foreach (var c in move) c.SetParent(parent.transform, false);
             return parent;
         }

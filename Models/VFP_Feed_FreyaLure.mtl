@@ -83,10 +83,458 @@ Kd 0.880 0.960 1.000
 Ke 0.450 0.550 0.650
 
 newmtl feed
-Kd 0.880 0.400 0.620
-Ke 0.400 0.120 0.250
+Kd 0.476 0.260 0.359
+Ke 0.048 0.014 0.030
 
 newmtl rune
 Kd 1.000 0.480 0.720
 Ke 0.700 0.220 0.420
+
+newmtl bowl_wood
+Kd 0.520 0.320 0.170
+Ke 0.000 0.000 0.000
+
+newmtl bowl_carve
+Kd 0.280 0.160 0.080
+Ke 0.000 0.000 0.000
+
+newmtl clay_pot
+Kd 0.340 0.200 0.130
+Ke 0.000 0.000 0.000
+
+newmtl clay_carve
+Kd 0.550 0.360 0.220
+Ke 0.000 0.000 0.000
+
+newmtl thistle_base
+Kd 0.360 0.420 0.200
+Ke 0.000 0.000 0.000
+
+newmtl fish_skin
+Kd 0.700 0.520 0.300
+Ke 0.000 0.000 0.000
+
+newmtl fish_flesh
+Kd 0.900 0.740 0.520
+Ke 0.000 0.000 0.000
+
+newmtl fish_grill
+Kd 0.200 0.120 0.070
+Ke 0.000 0.000 0.000
+
+newmtl fish_gold
+Kd 0.700 0.460 0.200
+Ke 0.000 0.000 0.000
+
+newmtl honey_glaze
+Kd 0.860 0.560 0.140
+Ke 0.120 0.060 0.000
+
+newmtl boar_roast
+Kd 0.520 0.260 0.110
+Ke 0.000 0.000 0.000
+
+newmtl boar_dark
+Kd 0.300 0.140 0.070
+Ke 0.000 0.000 0.000
+
+newmtl chanterelle
+Kd 0.920 0.660 0.200
+Ke 0.000 0.000 0.000
+
+newmtl raspberry
+Kd 0.700 0.100 0.180
+Ke 0.000 0.000 0.000
+
+newmtl mash
+Kd 0.500 0.060 0.120
+Ke 0.000 0.000 0.000
+
+newmtl soup_gold2
+Kd 0.880 0.680 0.300
+Ke 0.000 0.000 0.000
+
+newmtl herb_fleck
+Kd 0.300 0.420 0.140
+Ke 0.000 0.000 0.000
+
+newmtl carrot2
+Kd 0.880 0.450 0.120
+Ke 0.000 0.000 0.000
+
+newmtl blood_soup
+Kd 0.260 0.030 0.050
+Ke 0.000 0.000 0.000
+
+newmtl stew_dark
+Kd 0.260 0.150 0.080
+Ke 0.000 0.000 0.000
+
+newmtl swamp_soup
+Kd 0.400 0.380 0.130
+Ke 0.000 0.000 0.000
+
+newmtl broth_pink
+Kd 0.640 0.160 0.400
+Ke 0.080 0.010 0.040
+
+newmtl frost_rim
+Kd 0.720 0.800 0.860
+Ke 0.040 0.060 0.080
+
+newmtl ice_crystal
+Kd 0.620 0.800 0.920
+Ke 0.100 0.180 0.240
+
+newmtl turnip_skin
+Kd 0.460 0.220 0.380
+Ke 0.000 0.000 0.000
+
+newmtl turnip_white
+Kd 0.880 0.840 0.740
+Ke 0.000 0.000 0.000
+
+newmtl steam_green
+Kd 0.480 0.580 0.440
+Ke 0.030 0.060 0.030
+
+newmtl fish_blue2
+Kd 0.440 0.520 0.600
+Ke 0.000 0.000 0.000
+
+newmtl onion_roast2
+Kd 0.720 0.420 0.160
+Ke 0.000 0.000 0.000
+
+newmtl onion_in
+Kd 0.920 0.800 0.560
+Ke 0.000 0.000 0.000
+
+newmtl porridge_gold
+Kd 0.860 0.700 0.400
+Ke 0.000 0.000 0.000
+
+newmtl grain2
+Kd 0.920 0.800 0.520
+Ke 0.000 0.000 0.000
+
+newmtl cloudberry2
+Kd 0.960 0.560 0.140
+Ke 0.060 0.020 0.000
+
+newmtl flatbread2
+Kd 0.820 0.580 0.280
+Ke 0.000 0.000 0.000
+
+newmtl bread_spot
+Kd 0.420 0.240 0.100
+Ke 0.000 0.000 0.000
+
+newmtl puffer2
+Kd 0.740 0.460 0.200
+Ke 0.000 0.000 0.000
+
+newmtl puffer_spike
+Kd 0.880 0.760 0.560
+Ke 0.000 0.000 0.000
+
+newmtl lox_meat
+Kd 0.560 0.200 0.160
+Ke 0.000 0.000 0.000
+
+newmtl lox_edge
+Kd 0.300 0.100 0.070
+Ke 0.000 0.000 0.000
+
+newmtl cream_purple
+Kd 0.620 0.420 0.780
+Ke 0.100 0.050 0.150
+
+newmtl cream_violet
+Kd 0.660 0.540 0.720
+Ke 0.040 0.020 0.060
+
+newmtl puffball
+Kd 0.880 0.840 0.740
+Ke 0.000 0.000 0.000
+
+newmtl jelly
+Kd 0.960 0.640 0.120
+Ke 0.120 0.070 0.000
+
+newmtl angler2
+Kd 0.200 0.160 0.140
+Ke 0.000 0.000 0.000
+
+newmtl ragout_gold
+Kd 0.820 0.540 0.140
+Ke 0.040 0.020 0.000
+
+newmtl hare_meat
+Kd 0.560 0.320 0.200
+Ke 0.000 0.000 0.000
+
+newmtl tick2
+Kd 0.640 0.220 0.160
+Ke 0.000 0.000 0.000
+
+newmtl tick_dark
+Kd 0.180 0.040 0.040
+Ke 0.000 0.000 0.000
+
+newmtl spice_dark
+Kd 0.260 0.150 0.080
+Ke 0.000 0.000 0.000
+
+newmtl resin2
+Kd 0.900 0.520 0.100
+Ke 0.200 0.100 0.000
+
+newmtl clay_dark
+Kd 0.220 0.140 0.100
+Ke 0.000 0.000 0.000
+
+newmtl roast_char
+Kd 0.260 0.110 0.060
+Ke 0.000 0.000 0.000
+
+newmtl vineberry2
+Kd 0.400 0.160 0.400
+Ke 0.000 0.000 0.000
+
+newmtl ember_crack
+Kd 1.000 0.450 0.100
+Ke 0.700 0.250 0.040
+
+newmtl smokepuff
+Kd 0.640 0.620 0.580
+Ke 0.000 0.000 0.000
+
+newmtl ember_soup
+Kd 0.800 0.340 0.100
+Ke 0.280 0.080 0.020
+
+newmtl asksvin_slice
+Kd 0.520 0.120 0.100
+Ke 0.000 0.000 0.000
+
+newmtl proustite
+Kd 0.900 0.200 0.150
+Ke 0.400 0.060 0.040
+
+newmtl feather2
+Kd 0.400 0.580 0.920
+Ke 0.060 0.100 0.180
+
+newmtl frost_broth
+Kd 0.360 0.700 0.800
+Ke 0.100 0.220 0.280
+
+newmtl kale2
+Kd 0.200 0.400 0.220
+Ke 0.000 0.000 0.000
+
+newmtl lingon2
+Kd 0.820 0.100 0.140
+Ke 0.000 0.000 0.000
+
+newmtl bun2
+Kd 0.800 0.520 0.220
+Ke 0.000 0.000 0.000
+
+newmtl patty2
+Kd 0.300 0.150 0.080
+Ke 0.000 0.000 0.000
+
+newmtl jam_red
+Kd 0.600 0.070 0.120
+Ke 0.000 0.000 0.000
+
+newmtl oat_cream
+Kd 0.840 0.800 0.700
+Ke 0.000 0.000 0.000
+
+newmtl aurora_green
+Kd 0.500 0.850 0.620
+Ke 0.100 0.200 0.120
+
+newmtl aurora_violet
+Kd 0.720 0.560 0.900
+Ke 0.120 0.080 0.180
+
+newmtl oat_flake
+Kd 0.900 0.840 0.660
+Ke 0.000 0.000 0.000
+
+newmtl blueberry
+Kd 0.200 0.240 0.500
+Ke 0.000 0.000 0.000
+
+newmtl dandelion2
+Kd 0.980 0.780 0.120
+Ke 0.100 0.070 0.000
+
+newmtl leaf2
+Kd 0.300 0.460 0.160
+Ke 0.000 0.000 0.000
+
+newmtl stem
+Kd 0.860 0.820 0.700
+Ke 0.000 0.000 0.000
+
+newmtl eye
+Kd 0.050 0.050 0.050
+Ke 0.000 0.000 0.000
+
+newmtl magecap
+Kd 0.550 0.300 0.750
+Ke 0.250 0.100 0.350
+
+newmtl sponge2
+Kd 0.860 0.600 0.260
+Ke 0.000 0.000 0.000
+
+newmtl sponge_top
+Kd 0.740 0.460 0.160
+Ke 0.000 0.000 0.000
+
+newmtl jam_blue
+Kd 0.200 0.180 0.420
+Ke 0.000 0.000 0.000
+
+newmtl ghost_broth
+Kd 0.300 0.180 0.220
+Ke 0.000 0.000 0.000
+
+newmtl ghost_glow
+Kd 1.000 0.620 0.180
+Ke 0.800 0.400 0.060
+
+newmtl slime2
+Kd 0.400 0.620 0.180
+Ke 0.080 0.140 0.020
+
+newmtl mush_slice
+Kd 0.840 0.700 0.420
+Ke 0.000 0.000 0.000
+
+newmtl turnip_leaf
+Kd 0.320 0.500 0.200
+Ke 0.000 0.000 0.000
+
+newmtl steam_pale
+Kd 0.700 0.700 0.720
+Ke 0.050 0.050 0.060
+
+newmtl yule_glaze
+Kd 0.360 0.140 0.070
+Ke 0.030 0.010 0.000
+
+newmtl yule_honey
+Kd 0.580 0.280 0.080
+Ke 0.060 0.020 0.000
+
+newmtl venison_in
+Kd 0.640 0.280 0.260
+Ke 0.000 0.000 0.000
+
+newmtl fir
+Kd 0.140 0.300 0.160
+Ke 0.000 0.000 0.000
+
+newmtl shroom_cap
+Kd 0.560 0.460 0.360
+Ke 0.000 0.000 0.000
+
+newmtl shroom_gill
+Kd 0.860 0.800 0.660
+Ke 0.000 0.000 0.000
+
+newmtl shroom_stem
+Kd 0.880 0.840 0.740
+Ke 0.000 0.000 0.000
+
+newmtl mince
+Kd 0.420 0.180 0.120
+Ke 0.000 0.000 0.000
+
+newmtl moss
+Kd 0.360 0.420 0.160
+Ke 0.000 0.000 0.000
+
+newmtl plate_dark
+Kd 0.300 0.180 0.100
+Ke 0.000 0.000 0.000
+
+newmtl blood_sausage
+Kd 0.220 0.060 0.060
+Ke 0.000 0.000 0.000
+
+newmtl blood_in
+Kd 0.300 0.060 0.080
+Ke 0.000 0.000 0.000
+
+newmtl fat_fleck
+Kd 0.860 0.800 0.700
+Ke 0.000 0.000 0.000
+
+newmtl roulade_out
+Kd 0.440 0.220 0.140
+Ke 0.000 0.000 0.000
+
+newmtl roulade_in
+Kd 0.680 0.360 0.340
+Ke 0.000 0.000 0.000
+
+newmtl frost_fleck
+Kd 0.840 0.900 0.960
+Ke 0.040 0.060 0.080
+
+newmtl claw_tip
+Kd 0.300 0.260 0.220
+Ke 0.000 0.000 0.000
+
+newmtl egg_white
+Kd 0.940 0.920 0.860
+Ke 0.000 0.000 0.000
+
+newmtl egg_yolk
+Kd 1.000 0.560 0.080
+Ke 0.100 0.040 0.000
+
+newmtl loaf_dark
+Kd 0.360 0.200 0.100
+Ke 0.000 0.000 0.000
+
+newmtl loaf_flour
+Kd 0.620 0.480 0.340
+Ke 0.000 0.000 0.000
+
+newmtl loaf_glow
+Kd 0.620 0.400 1.000
+Ke 0.400 0.220 0.800
+
+newmtl sulphur
+Kd 0.960 0.840 0.180
+Ke 0.200 0.160 0.000
+
+newmtl fern
+Kd 0.460 0.580 0.180
+Ke 0.000 0.000 0.000
+
+newmtl smoke_yellow
+Kd 0.520 0.500 0.340
+Ke 0.020 0.020 0.000
+
+newmtl pancake2
+Kd 0.900 0.660 0.320
+Ke 0.000 0.000 0.000
+
+newmtl pancake_edge
+Kd 0.660 0.400 0.160
+Ke 0.000 0.000 0.000
+
+newmtl sugar
+Kd 0.950 0.950 0.960
+Ke 0.000 0.000 0.000
 

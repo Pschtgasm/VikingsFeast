@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.0
+- New: the Runic Cauldron and its three extensions have been completely remodeled in Valheim style. Each still changes its look with the cauldron level (Meadows, Swamp, Mistlands, Deep North).
+  - **Runic Cauldron:** a log A-frame with carved posts, an iron-banded beam and a chain holding the pot, a stone ring around the fire, two lanterns, a rune stone with a glowing rune, jars, a ladle and a bench. Level decorations: antlers and ivy, then a skull, moss, cattails and glowing mushrooms, then large glowing mushrooms and purple crystals, and finally dragon heads, icicles, snow and a frost rune.
+  - **Fermentation barrel:** now a lying barrel on a wooden trestle with animal heads and a wooden tap. The fermentation states are clearly visible: sealed bung while filled, a bubbling airlock with foam and glowing seams while fermenting, a wax seal and a small mead keg on top when ready.
+  - **Drying rack:** a tall A-frame with bundles of herbs, mushroom strings, meat and fish, a basket, a hanging lantern and a rune stone.
+  - **Ice distillery:** a copper still on a stone oven with glowing embers, a cooling coil in a wooden frame, bottles and a rune stone. Swamp level adds a tub of green water, Mistlands a purple crystal core, Deep North a block of ice.
+- New model for **Wolf herb roast**: a seared roast with a cut face on a carved wooden board, two roasted onion halves, herb sprigs, a large wolf fang and a strip of grey wolf fur. New inventory icon to match.
+- New: all 24 regular dishes have new hand-painted inventory icons in Valheim style and new 3D models built after them (carved wooden bowls, clay pots, iron pans and plates, carved boards, with the real ingredients on top, steam, mist or glowing details).
+- New: the three seasonal dishes and the seven secret recipes also have new hand-painted icons and new 3D models built after them (layered berry cake with a dandelion wreath, a turnip with a glowing carved grin in a clay pot, glazed yule roast with carrots and a fir sprig, a big stuffed mushroom, coiled blood sausage, tied roulade with a frosty spiral cut, fried eggs in an iron pan, a dark loaf with glowing cuts and magecaps, sulphur skewers, a tall pancake tower).
+- New: hand-painted icons for the three feast platters and the eight victory feasts (each with its boss trophy on the board).
+- New: dropped feast platters and victory feasts now have their own 3D models matching the icons (a round carved board with the dishes; frosted for the Deep North and Mountains). Victory feasts also carry their boss trophy when lying on the ground. Placed on the serving tray they keep the Valheim feast look.
+- New: hand-painted icons for the six animal feeds. Their feed sacks are now filled with the real ingredients (dandelions and raspberries, blueberries, carrots and mushrooms, turnips and thistles, wolf meat and a claw, barley and cloudberries, vineberries and smoke puffs); the symbol on the sack still glows in the biome colour.
+- Fixed: parts of the fermentation states with a different material (for example the mead on the ready barrel) were always visible.
+- Changed: mead now comes out at the new wooden tap.
+- Changed: the three extensions are now placed at full size (before 75 %), so they match the cauldron. Their collision grows with them.
+
+
 ## 1.8.2
 - New: Brazilian Portuguese, French, Polish and Simplified Chinese translation. All texts of the mod are now available in 8 languages: English, German, Russian, Spanish, Portuguese, French, Polish and Chinese.
 - The config option `Language` now also has `Portuguese_Brazilian`, `French`, `Polish` and `Chinese`. With `Auto`, European Portuguese uses the Brazilian translation and Traditional Chinese uses the Simplified Chinese one.

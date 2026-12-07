@@ -234,6 +234,12 @@ def pancake_tower():
 
 SECRETS = [grave_shroom, blood_sausage, roulade, fried_egg, pilzlaib, sulphur_skewer, pancake_tower]
 
+# 2.0: neue Modelle nach den gemalten Icons (tools/foods_v2b.py) ersetzen die alten
+import foods_v2 as _V2, foods_v2b as _V2B
+MATS.update(_V2.MATS); MATS.update(_V2B.MATS)
+cake, soup, roast = [(lambda f: (lambda: f(M)))(f) for f in _V2B.SEASONAL]
+SECRETS = [(lambda f: (lambda: f(M)))(f) for f in _V2B.SECRETS]
+
 if __name__ == '__main__':
     if '--secrets' in sys.argv:
         tiles = []

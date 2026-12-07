@@ -22,6 +22,14 @@ namespace VikingFoodPlus
             }
         }
 
+        /// <summary>Gibt es das eingebettete Modell (OBJ und MTL)?</summary>
+        public static bool Has(string model)
+        {
+            var asm = typeof(ModelLoader).Assembly;
+            return asm.GetManifestResourceInfo("VikingFoodPlus.Models." + model + ".obj") != null
+                && asm.GetManifestResourceInfo("VikingFoodPlus.Models." + model + ".mtl") != null;
+        }
+
         private static float F(string s) { return float.Parse(s, CultureInfo.InvariantCulture); }
 
         private static Dictionary<string, MatDef> ParseMtl(string text)
