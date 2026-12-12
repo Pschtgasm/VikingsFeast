@@ -393,6 +393,14 @@ Build on Windows: copy `local.props.example` to `local.props`, set your `BepInEx
 
 See the **Changelog** tab.
 
+## 🛡️ More from Team Pscht
+
+- [Viking's Starlevel](https://thunderstore.io/c/valheim/p/Pscht/Vikings_Starlevel/) – enemies with up to 10 stars and 16 elite affixes, 5 difficulty presets.
+- [All in One QoL](https://thunderstore.io/c/valheim/p/Pscht/AllInOne_QoL/) – many small quality-of-life improvements in one mod.
+- All Team Pscht mods: [thunderstore.io/c/valheim/p/Pscht](https://thunderstore.io/c/valheim/p/Pscht/) · source code: [github.com/Pschtgasm](https://github.com/Pschtgasm)
+
 ## 💬 Feedback & Bugs
 
 Found a bug or have an idea for a new dish or drink? Open an issue on [GitHub](https://github.com/Pschtgasm/VikingsFeast/issues)!
+
+💬 **Join our Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – questions, problems, wishes and sneak peeks of new content.
