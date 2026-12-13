@@ -284,3 +284,29 @@ vfp_yellowmushroomsoup	Yellow mushroom soup	Sopa de setas amarillas
 vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Amarilla. Caliente. Esperemos que sean las setas correctas.
 vfp_yuleroast	Yule roast	Asado de Yule
 vfp_yuleroast_desc	A feast roast for the longest night of the year.	Un asado festivo para la noche más larga del año.
+vfp_group_ration	Battle rations	Raciones de combate
+vfp_ration_busy	Your last ration is still working	Tu última ración todavía hace efecto
+vfp_ration_berrybite	Berry bite	Bocado de bayas
+vfp_ration_berrybite_tip	Stamina regenerates 15% faster.	El aguante se regenera un 15% más rápido.
+vfp_ration_berrybite_desc	Sweet, sticky and quickly eaten.\nInstantly: +10 health, +10 stamina.\n5 minutes: Stamina regenerates 15% faster.\nDoes not use a food slot.	Dulce, pegajoso y se come rápido.\nAl instante: +10 de salud, +10 de aguante.\n5 minutos: El aguante se regenera un 15% más rápido.\nNo ocupa una ranura de comida.
+vfp_ration_rangerjerky	Ranger's jerky	Cecina del montaraz
+vfp_ration_rangerjerky_tip	Attacks cost 10% less stamina.	Los ataques cuestan un 10% menos de aguante.
+vfp_ration_rangerjerky_desc	As tough as the ranger who invented it.\nInstantly: +15 health, +15 stamina.\n5 minutes: Attacks cost 10% less stamina.\nDoes not use a food slot.	Tan dura como el montaraz que la inventó.\nAl instante: +15 de salud, +15 de aguante.\n5 minutos: Los ataques cuestan un 10% menos de aguante.\nNo ocupa una ranura de comida.
+vfp_ration_bogsausagebite	Bog sausage bite	Bocado de morcilla del pantano
+vfp_ration_bogsausagebite_tip	Health regenerates 20% faster.	La salud se regenera un 20% más rápido.
+vfp_ration_bogsausagebite_desc	Don't ask what's inside. Just chew.\nInstantly: +20 health, +15 stamina.\n5 minutes: Health regenerates 20% faster.\nDoes not use a food slot.	No preguntes qué lleva. Solo mastica.\nAl instante: +20 de salud, +15 de aguante.\n5 minutos: La salud se regenera un 20% más rápido.\nNo ocupa una ranura de comida.
+vfp_ration_wolffatbar	Wolf fat bar	Barrita de grasa de lobo
+vfp_ration_wolffatbar_tip	25% less frost damage.	25% menos daño de escarcha.
+vfp_ration_wolffatbar_desc	Keeps you warm when the mountain bites.\nInstantly: +25 health, +20 stamina.\n5 minutes: 25% less frost damage.\nDoes not use a food slot.	Te calienta cuando la montaña muerde.\nAl instante: +25 de salud, +20 de aguante.\n5 minutos: 25% menos daño de escarcha.\nNo ocupa una ranura de comida.
+vfp_ration_cloudberrybar	Cloudberry bar	Barrita de moras árticas
+vfp_ration_cloudberrybar_tip	Move 5% faster.	Te mueves un 5% más rápido.
+vfp_ration_cloudberrybar_desc	Baked crisp, for nimble legs.\nInstantly: +30 health, +25 stamina.\n5 minutes: Move 5% faster.\nDoes not use a food slot.	Crujiente, para piernas ágiles.\nAl instante: +30 de salud, +25 de aguante.\n5 minutos: Te mueves un 5% más rápido.\nNo ocupa una ranura de comida.
+vfp_ration_magecapcube	Magecap cube	Cubo de gorromago
+vfp_ration_magecapcube_tip	Eitr regenerates 15% faster.	El eitr se regenera un 15% más rápido.
+vfp_ration_magecapcube_desc	Glows faintly. Tingles on the tongue.\nInstantly: +30 health, +25 stamina, +20 eitr.\n5 minutes: Eitr regenerates 15% faster.\nDoes not use a food slot.	Brilla un poco. Hace cosquillas en la lengua.\nAl instante: +30 de salud, +25 de aguante, +20 de eitr.\n5 minutos: El eitr se regenera un 15% más rápido.\nNo ocupa una ranura de comida.
+vfp_ration_emberberrybar	Ember berry bar	Barrita de bayas ardientes
+vfp_ration_emberberrybar_tip	25% less fire damage.	25% menos daño de fuego.
+vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 health, +30 stamina, +15 eitr.\n5 minutes: 25% less fire damage.\nDoes not use a food slot.	Aún caliente de las Tierras de Ceniza.\nAl instante: +40 de salud, +30 de aguante, +15 de eitr.\n5 minutos: 25% menos daño de fuego.\nNo ocupa una ranura de comida.
+vfp_ration_moosepowerbar	Moose power bar	Barrita energética de grasa de alce
+vfp_ration_moosepowerbar_tip	Weapon damage +5%.	Daño de arma +5%.
+vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	Avena, grasa y bayas. Un guerrero no necesita más.\nAl instante: +45 de salud, +35 de aguante, +20 de eitr.\n5 minutos: Daño de arma +5%.\nNo ocupa una ranura de comida.

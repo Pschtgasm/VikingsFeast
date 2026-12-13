@@ -1,6 +1,6 @@
 # Viking Feast
 
-**24 hand-crafted Viking dishes, 8 victory feasts, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
+**24 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
@@ -34,6 +34,27 @@ This is the support repository for **Viking Feast**.
 
 ---
 
+## 🆕 New in 2.1: Battle rations
+
+![Battle Rations](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/battle_rations_v2.png)
+
+Eight small bars and bites for fights and journeys, one per biome, cooked at the Runic Cauldron (group **Battle rations**, 3 per recipe). They **do not use a food slot**: eat one in the middle of a fight for a little health and stamina at once (from the Mistlands also eitr), followed by a small bonus for 5 minutes, like faster stamina regeneration, less frost or fire damage or a bit more weapon damage. **One at a time:** while a ration is working you cannot eat another one, the message shows the remaining time. Rations work alongside food and meads.
+
+| Ration | Biome | Lvl | Ingredients | ❤️ | ⚡ | 🔮 | Bonus (5 min) |
+|---|---|:-:|---|:-:|:-:|:-:|---|
+| Berry bite | Meadows | 1 | Raspberries 3, Honey 1, Dandelion 1 | 10 | 10 | – | Stamina regenerates 15 % faster |
+| Ranger's jerky | Black Forest | 1 | Deer meat 1, Yellow mushroom 1, Blueberries 2 | 15 | 15 | – | Attacks cost 10 % less stamina |
+| Bog sausage bite | Swamp | 2 | Entrails 2, Bloodbag 1, Turnip 1 | 20 | 15 | – | Health regenerates 20 % faster |
+| Wolf fat bar | Mountains | 2 | Wolf meat 1, Onion 1, Freeze gland 1 | 25 | 20 | – | 25 % less frost damage |
+| Cloudberry bar | Plains | 2 | Barley flour 2, Cloudberries 2, Honey 1 | 30 | 25 | – | Move 5 % faster |
+| Magecap cube | Mistlands | 3 | Magecap 2, Jotun puffs 1, Royal jelly 1 | 30 | 25 | 20 | Eitr regenerates 15 % faster |
+| Ember berry bar | Ashlands | 3 | Asksvin meat 1, Vineberry cluster 2, Smoke puff 1 | 40 | 30 | 15 | 25 % less fire damage |
+| Moose power bar | Deep North | 4 | Moose meat 1, Oats 2, Lingonberries 2 | 45 | 35 | 20 | Weapon damage +5 % |
+
+Instant values are restored over 3 seconds. Frost and fire protection does not add up with frost/fire resistance meads or dishes (Valheim always uses the best protection).
+
+---
+
 ## 🆕 New in 2.0: a whole new look
 
 - **New station models in Valheim style:** the Runic Cauldron hangs on a chain from a log frame, next to a glowing rune stone. The Fermentation Barrel now lies on a trestle with a wooden tap, the Drying Rack is full of herbs, meat and fish, and the Ice Distillery has a copper still and a cooling coil. All of them change with the cauldron stage.
@@ -45,6 +66,7 @@ This is the support repository for **Viking Feast**.
 ## ✨ Features
 
 - **24 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **8 battle rations** *(new in 2.1.0)*: small bars and bites, one per biome, that do not use a food slot. A little health and stamina at once, then a small bonus for 5 minutes, one ration at a time
 - **8 victory feasts** *(new in 1.8.0)*: one feast per boss, made from its trophy. Stronger than any food of its biome, with a boss-themed bonus for the whole group. Unlocks once the boss is defeated
 - **6 animal feeds** *(new in 1.7.0)*: one per biome for boar, wolf, lox, asksvin and hen. Tame faster, breed faster, get offspring with an extra star or make your animals stronger. Fed animals glow in the colour of their feed
 - **7 secret recipes** *(new in 1.6.0)*: one per biome, learned from recipe scrolls found in chests or bought from traders, each with its own special effect
@@ -54,7 +76,7 @@ This is the support repository for **Viking Feast**.
 - **Four visual stages**: the cauldron changes its look with every upgrade (Standard → Swamp → Mistlands → Deep North), each with its own decorations and glowing rune: boar head, dead tree, Seeker, snowflake
 - **Three station upgrades**, each with its own custom model that also changes with the cauldron stage: a lying Fermentation Barrel on a trestle, a tall Drying Rack full of herbs and an Ice Distillery with copper still and cooling coil
 - **Fermentation Barrel** brews mead too: no roof needed, shows its state and the remaining time
-- **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
+- **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Battle rations**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
 - **Hand-painted Valheim-style icons** for every dish, feast, animal feed, drink and station, and **3D models built after them**: every dish sits in its own carved bowl, clay pot, iron pan or on a carved board with the real ingredients; feast platters and victory feasts lying on the ground show their dishes (victory feasts with the boss trophy)
 - **Small food effects**: 5 dishes give a mild extra effect for 10 minutes
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
@@ -316,11 +338,15 @@ Ferments mead like the vanilla Fermenter, but **without a roof**. You can see wh
 **7 - Victory Feasts**
 - Victory feasts on/off (`Enabled`), unlock only after the boss kill (`NeedBossKill`, default on), message on the first meal (`ShowMessage`) and the boss trophy on the platter (`TrophyDecoration`)
 
+**8 - Battle Rations**
+- Battle rations on/off (`Enabled`), duration (`Duration`, default `300` s), amount per recipe (`Yield`, default `3`) and station (`CraftAt`: `RuneCauldron` or `RuneCauldronAndWorkbench`)
+
 **Single dishes and drinks** (at the end of the file)
 - `Dish - <ID>`: on/off, health, stamina, eitr, duration, regen, ingredients (`Prefab:count`), portions
 - `Drink - <ID>`: on/off, ingredients, effect strength, duration
 - `Secret - <ID>`: on/off, values, ingredients, portions, chests (`LootChests`), trader (`SoldBy`) and boss key (`SoldAfterBoss`)
 - `Feed - <ID>`: on/off, ingredients, portions
+- `Ration - <ID>`: on/off, ingredients, instant health/stamina/eitr (`InstantHealth`, `InstantStamina`, `InstantEitr`) and bonus strength (`Bonus`)
 - `Victory - <Boss>`: on/off, ingredients, position of the trophy on the platter (`TrophyTurn`, `TrophyTilt`, `TrophySize`, `TrophyHeight`, `TrophyBack`, `TrophySide`)
 
 A game restart is required after most changes. On servers, everyone should use the same config.
@@ -345,6 +371,8 @@ Multiplayer: install the mod on **all clients and the server**.
 ---
 
 ## 🇩🇪 Deutsch
+
+**Neu in 2.1: Kampfrationen.** Acht kleine Riegel und Happen für Kampf und Reise, einer pro Biom, gekocht am Runenkessel (Gruppe **Kampfrationen**, 3 Stück pro Rezept): Beerenhappen, Waldläufer-Trockenfleisch, Moorwurst-Happen, Wolfsfett-Riegel, Moltebeeren-Riegel, Magierpilz-Würfel, Glutbeeren-Riegel und Elchfett-Kraftriegel. Sie belegen **keinen Essensplatz**: Mitten im Kampf gegessen geben sie sofort etwas Leben und Ausdauer (ab den Nebellanden auch Eitr) und danach 5 Minuten einen kleinen Bonus, etwa schnellere Ausdauer-Regeneration, weniger Frost- oder Feuerschaden oder etwas mehr Waffenschaden. Es wirkt immer nur eine Ration gleichzeitig, die Meldung zeigt die Restzeit.
 
 **Viking Feast** bringt 24 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
 

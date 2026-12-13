@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (Battle rations, includes test version 2.0.1)
+- New: **battle rations**, eight small snacks (bars and bites) for fights and journeys, one per biome, cooked at the Runic Cauldron in their own group "Battle rations" (3 per recipe).
+  - They do **not use a food slot**: eating one gives a little health and stamina at once (from the Mistlands also eitr), followed by a small bonus for 5 minutes.
+  - **One at a time:** while a ration is working you cannot eat another one; the message shows the remaining time. Rations work alongside food and meads.
+  - Berry bite (Meadows): stamina regenerates 15% faster. Ranger's jerky (Black Forest): attacks cost 10% less stamina. Bog sausage bite (Swamp): health regenerates 20% faster. Wolf fat bar (Mountains): 25% less frost damage. Cloudberry bar (Plains): move 5% faster. Magecap cube (Mistlands): eitr regenerates 15% faster. Ember berry bar (Ashlands): 25% less fire damage. Moose power bar (Deep North): weapon damage +5%.
+  - Frost and fire protection does not add up with frost/fire resistance meads or dishes (Valheim always uses the best protection).
+  - New config section `8 - Battle Rations` (on/off, duration, amount per recipe, optionally also at the workbench) and one section per ration (ingredients, instant values, bonus).
+  - Hand-painted icons in the style of 2.0 and matching 3D models (small bundles on leather, linen or a leaf, tied with cord). Translated into all languages of the mod.
+
 ## 2.0.0
 - New: the Runic Cauldron and its three extensions have been completely remodeled in Valheim style. Each still changes its look with the cauldron level (Meadows, Swamp, Mistlands, Deep North).
   - **Runic Cauldron:** a log A-frame with carved posts, an iron-banded beam and a chain holding the pot, a stone ring around the fire, two lanterns, a rune stone with a glowing rune, jars, a ladle and a bench. Level decorations: antlers and ivy, then a skull, moss, cattails and glowing mushrooms, then large glowing mushrooms and purple crystals, and finally dragon heads, icicles, snow and a frost rune.

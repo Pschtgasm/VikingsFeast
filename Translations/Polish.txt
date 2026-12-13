@@ -284,3 +284,29 @@ vfp_yellowmushroomsoup	Yellow mushroom soup	Zupa z żółtych grzybów
 vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Żółta. Ciepła. Miejmy nadzieję, że to właściwe grzyby.
 vfp_yuleroast	Yule roast	Pieczeń na Yule
 vfp_yuleroast_desc	A feast roast for the longest night of the year.	Świąteczna pieczeń na najdłuższą noc w roku.
+vfp_group_ration	Battle rations	Racje bojowe
+vfp_ration_busy	Your last ration is still working	Twoja ostatnia racja wciąż działa
+vfp_ration_berrybite	Berry bite	Jagodowy kęs
+vfp_ration_berrybite_tip	Stamina regenerates 15% faster.	Wytrzymałość regeneruje się o 15% szybciej.
+vfp_ration_berrybite_desc	Sweet, sticky and quickly eaten.\nInstantly: +10 health, +10 stamina.\n5 minutes: Stamina regenerates 15% faster.\nDoes not use a food slot.	Słodki, lepki i szybko zjedzony.\nOd razu: +10 zdrowia, +10 wytrzymałości.\n5 minut: Wytrzymałość regeneruje się o 15% szybciej.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_rangerjerky	Ranger's jerky	Suszone mięso tropiciela
+vfp_ration_rangerjerky_tip	Attacks cost 10% less stamina.	Ataki kosztują o 10% mniej wytrzymałości.
+vfp_ration_rangerjerky_desc	As tough as the ranger who invented it.\nInstantly: +15 health, +15 stamina.\n5 minutes: Attacks cost 10% less stamina.\nDoes not use a food slot.	Twarde jak tropiciel, który je wymyślił.\nOd razu: +15 zdrowia, +15 wytrzymałości.\n5 minut: Ataki kosztują o 10% mniej wytrzymałości.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_bogsausagebite	Bog sausage bite	Kęs bagiennej kiszki
+vfp_ration_bogsausagebite_tip	Health regenerates 20% faster.	Zdrowie regeneruje się o 20% szybciej.
+vfp_ration_bogsausagebite_desc	Don't ask what's inside. Just chew.\nInstantly: +20 health, +15 stamina.\n5 minutes: Health regenerates 20% faster.\nDoes not use a food slot.	Nie pytaj, co jest w środku. Po prostu żuj.\nOd razu: +20 zdrowia, +15 wytrzymałości.\n5 minut: Zdrowie regeneruje się o 20% szybciej.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_wolffatbar	Wolf fat bar	Baton z wilczego tłuszczu
+vfp_ration_wolffatbar_tip	25% less frost damage.	O 25% mniej obrażeń od mrozu.
+vfp_ration_wolffatbar_desc	Keeps you warm when the mountain bites.\nInstantly: +25 health, +20 stamina.\n5 minutes: 25% less frost damage.\nDoes not use a food slot.	Grzeje, gdy góra kąsa.\nOd razu: +25 zdrowia, +20 wytrzymałości.\n5 minut: O 25% mniej obrażeń od mrozu.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_cloudberrybar	Cloudberry bar	Baton z moroszki
+vfp_ration_cloudberrybar_tip	Move 5% faster.	Poruszasz się o 5% szybciej.
+vfp_ration_cloudberrybar_desc	Baked crisp, for nimble legs.\nInstantly: +30 health, +25 stamina.\n5 minutes: Move 5% faster.\nDoes not use a food slot.	Chrupiący, dla zwinnych nóg.\nOd razu: +30 zdrowia, +25 wytrzymałości.\n5 minut: Poruszasz się o 5% szybciej.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_magecapcube	Magecap cube	Kostka z magogrzyba
+vfp_ration_magecapcube_tip	Eitr regenerates 15% faster.	Eitr regeneruje się o 15% szybciej.
+vfp_ration_magecapcube_desc	Glows faintly. Tingles on the tongue.\nInstantly: +30 health, +25 stamina, +20 eitr.\n5 minutes: Eitr regenerates 15% faster.\nDoes not use a food slot.	Lekko świeci. Szczypie w język.\nOd razu: +30 zdrowia, +25 wytrzymałości, +20 eitru.\n5 minut: Eitr regeneruje się o 15% szybciej.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_emberberrybar	Ember berry bar	Baton z żarzących się jagód
+vfp_ration_emberberrybar_tip	25% less fire damage.	O 25% mniej obrażeń od ognia.
+vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 health, +30 stamina, +15 eitr.\n5 minutes: 25% less fire damage.\nDoes not use a food slot.	Jeszcze ciepły z Popielnych Ziem.\nOd razu: +40 zdrowia, +30 wytrzymałości, +15 eitru.\n5 minut: O 25% mniej obrażeń od ognia.\nNie zajmuje miejsca na jedzenie.
+vfp_ration_moosepowerbar	Moose power bar	Baton mocy z łosiego tłuszczu
+vfp_ration_moosepowerbar_tip	Weapon damage +5%.	Obrażenia broni +5%.
+vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	Owies, tłuszcz i jagody. Wojownikowi więcej nie trzeba.\nOd razu: +45 zdrowia, +35 wytrzymałości, +20 eitru.\n5 minut: Obrażenia broni +5%.\nNie zajmuje miejsca na jedzenie.

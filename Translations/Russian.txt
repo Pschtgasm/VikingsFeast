@@ -284,3 +284,29 @@ vfp_yellowmushroomsoup	Yellow mushroom soup	Суп из жёлтых грибо�
 vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Жёлтый. Тёплый. Надеемся, грибы те самые.
 vfp_yuleroast	Yule roast	Йольское жаркое
 vfp_yuleroast_desc	A feast roast for the longest night of the year.	Праздничное жаркое для самой длинной ночи года.
+vfp_group_ration	Battle rations	Боевые пайки
+vfp_ration_busy	Your last ration is still working	Предыдущий паёк ещё действует
+vfp_ration_berrybite	Berry bite	Ягодный кусочек
+vfp_ration_berrybite_tip	Stamina regenerates 15% faster.	Выносливость восстанавливается на 15% быстрее.
+vfp_ration_berrybite_desc	Sweet, sticky and quickly eaten.\nInstantly: +10 health, +10 stamina.\n5 minutes: Stamina regenerates 15% faster.\nDoes not use a food slot.	Сладкий, липкий и быстро съедается.\nСразу: +10 здоровья, +10 выносливости.\n5 минут: Выносливость восстанавливается на 15% быстрее.\nНе занимает слот еды.
+vfp_ration_rangerjerky	Ranger's jerky	Вяленое мясо следопыта
+vfp_ration_rangerjerky_tip	Attacks cost 10% less stamina.	Атаки тратят на 10% меньше выносливости.
+vfp_ration_rangerjerky_desc	As tough as the ranger who invented it.\nInstantly: +15 health, +15 stamina.\n5 minutes: Attacks cost 10% less stamina.\nDoes not use a food slot.	Жёсткое, как следопыт, который его придумал.\nСразу: +15 здоровья, +15 выносливости.\n5 минут: Атаки тратят на 10% меньше выносливости.\nНе занимает слот еды.
+vfp_ration_bogsausagebite	Bog sausage bite	Кусочек болотной колбасы
+vfp_ration_bogsausagebite_tip	Health regenerates 20% faster.	Здоровье восстанавливается на 20% быстрее.
+vfp_ration_bogsausagebite_desc	Don't ask what's inside. Just chew.\nInstantly: +20 health, +15 stamina.\n5 minutes: Health regenerates 20% faster.\nDoes not use a food slot.	Не спрашивай, что внутри. Просто жуй.\nСразу: +20 здоровья, +15 выносливости.\n5 минут: Здоровье восстанавливается на 20% быстрее.\nНе занимает слот еды.
+vfp_ration_wolffatbar	Wolf fat bar	Батончик из волчьего жира
+vfp_ration_wolffatbar_tip	25% less frost damage.	На 25% меньше урона от холода.
+vfp_ration_wolffatbar_desc	Keeps you warm when the mountain bites.\nInstantly: +25 health, +20 stamina.\n5 minutes: 25% less frost damage.\nDoes not use a food slot.	Греет, когда кусает гора.\nСразу: +25 здоровья, +20 выносливости.\n5 минут: На 25% меньше урона от холода.\nНе занимает слот еды.
+vfp_ration_cloudberrybar	Cloudberry bar	Морошковый батончик
+vfp_ration_cloudberrybar_tip	Move 5% faster.	Скорость движения +5%.
+vfp_ration_cloudberrybar_desc	Baked crisp, for nimble legs.\nInstantly: +30 health, +25 stamina.\n5 minutes: Move 5% faster.\nDoes not use a food slot.	Хрустящий, для быстрых ног.\nСразу: +30 здоровья, +25 выносливости.\n5 минут: Скорость движения +5%.\nНе занимает слот еды.
+vfp_ration_magecapcube	Magecap cube	Кубик из магогриба
+vfp_ration_magecapcube_tip	Eitr regenerates 15% faster.	Эйтр восстанавливается на 15% быстрее.
+vfp_ration_magecapcube_desc	Glows faintly. Tingles on the tongue.\nInstantly: +30 health, +25 stamina, +20 eitr.\n5 minutes: Eitr regenerates 15% faster.\nDoes not use a food slot.	Слегка светится. Щиплет язык.\nСразу: +30 здоровья, +25 выносливости, +20 эйтра.\n5 минут: Эйтр восстанавливается на 15% быстрее.\nНе занимает слот еды.
+vfp_ration_emberberrybar	Ember berry bar	Батончик из жгучих ягод
+vfp_ration_emberberrybar_tip	25% less fire damage.	На 25% меньше урона от огня.
+vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 health, +30 stamina, +15 eitr.\n5 minutes: 25% less fire damage.\nDoes not use a food slot.	Ещё тёплый с Пепельных земель.\nСразу: +40 здоровья, +30 выносливости, +15 эйтра.\n5 минут: На 25% меньше урона от огня.\nНе занимает слот еды.
+vfp_ration_moosepowerbar	Moose power bar	Силовой батончик из лосиного жира
+vfp_ration_moosepowerbar_tip	Weapon damage +5%.	Урон оружием +5%.
+vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	Овёс, жир и ягоды. Воину больше ничего не нужно.\nСразу: +45 здоровья, +35 выносливости, +20 эйтра.\n5 минут: Урон оружием +5%.\nНе занимает слот еды.

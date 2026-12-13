@@ -284,3 +284,29 @@ vfp_yellowmushroomsoup	Yellow mushroom soup	黄蘑菇汤
 vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	黄色的。温热的。希望是对的蘑菇。
 vfp_yuleroast	Yule roast	尤尔节烤肉
 vfp_yuleroast_desc	A feast roast for the longest night of the year.	为一年中最漫长的夜晚准备的节日烤肉。
+vfp_group_ration	Battle rations	战斗口粮
+vfp_ration_busy	Your last ration is still working	上一份口粮仍在生效
+vfp_ration_berrybite	Berry bite	浆果小食
+vfp_ration_berrybite_tip	Stamina regenerates 15% faster.	耐力恢复速度提高 15%。
+vfp_ration_berrybite_desc	Sweet, sticky and quickly eaten.\nInstantly: +10 health, +10 stamina.\n5 minutes: Stamina regenerates 15% faster.\nDoes not use a food slot.	甜甜的，黏黏的，几口就吃完。\n立即：+10 生命, +10 耐力。\n5 分钟：耐力恢复速度提高 15%。\n不占用食物栏位。
+vfp_ration_rangerjerky	Ranger's jerky	游侠肉干
+vfp_ration_rangerjerky_tip	Attacks cost 10% less stamina.	攻击消耗的耐力减少 10%。
+vfp_ration_rangerjerky_desc	As tough as the ranger who invented it.\nInstantly: +15 health, +15 stamina.\n5 minutes: Attacks cost 10% less stamina.\nDoes not use a food slot.	和发明它的游侠一样硬。\n立即：+15 生命, +15 耐力。\n5 分钟：攻击消耗的耐力减少 10%。\n不占用食物栏位。
+vfp_ration_bogsausagebite	Bog sausage bite	沼泽血肠小块
+vfp_ration_bogsausagebite_tip	Health regenerates 20% faster.	生命恢复速度提高 20%。
+vfp_ration_bogsausagebite_desc	Don't ask what's inside. Just chew.\nInstantly: +20 health, +15 stamina.\n5 minutes: Health regenerates 20% faster.\nDoes not use a food slot.	别问里面是什么，嚼就是了。\n立即：+20 生命, +15 耐力。\n5 分钟：生命恢复速度提高 20%。\n不占用食物栏位。
+vfp_ration_wolffatbar	Wolf fat bar	狼脂能量棒
+vfp_ration_wolffatbar_tip	25% less frost damage.	受到的冰霜伤害减少 25%。
+vfp_ration_wolffatbar_desc	Keeps you warm when the mountain bites.\nInstantly: +25 health, +20 stamina.\n5 minutes: 25% less frost damage.\nDoes not use a food slot.	山风刺骨时，它能让你暖和。\n立即：+25 生命, +20 耐力。\n5 分钟：受到的冰霜伤害减少 25%。\n不占用食物栏位。
+vfp_ration_cloudberrybar	Cloudberry bar	云莓能量棒
+vfp_ration_cloudberrybar_tip	Move 5% faster.	移动速度提高 5%。
+vfp_ration_cloudberrybar_desc	Baked crisp, for nimble legs.\nInstantly: +30 health, +25 stamina.\n5 minutes: Move 5% faster.\nDoes not use a food slot.	烤得酥脆，让双腿更轻快。\n立即：+30 生命, +25 耐力。\n5 分钟：移动速度提高 5%。\n不占用食物栏位。
+vfp_ration_magecapcube	Magecap cube	法师菇方块
+vfp_ration_magecapcube_tip	Eitr regenerates 15% faster.	埃达恢复速度提高 15%。
+vfp_ration_magecapcube_desc	Glows faintly. Tingles on the tongue.\nInstantly: +30 health, +25 stamina, +20 eitr.\n5 minutes: Eitr regenerates 15% faster.\nDoes not use a food slot.	微微发光，舌尖发麻。\n立即：+30 生命, +25 耐力, +20 埃达。\n5 分钟：埃达恢复速度提高 15%。\n不占用食物栏位。
+vfp_ration_emberberrybar	Ember berry bar	余烬浆果棒
+vfp_ration_emberberrybar_tip	25% less fire damage.	受到的火焰伤害减少 25%。
+vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 health, +30 stamina, +15 eitr.\n5 minutes: 25% less fire damage.\nDoes not use a food slot.	还带着灰烬之地的余温。\n立即：+40 生命, +30 耐力, +15 埃达。\n5 分钟：受到的火焰伤害减少 25%。\n不占用食物栏位。
+vfp_ration_moosepowerbar	Moose power bar	驼鹿脂能量棒
+vfp_ration_moosepowerbar_tip	Weapon damage +5%.	武器伤害提高 5%。
+vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	燕麦、油脂和浆果。战士别无所求。\n立即：+45 生命, +35 耐力, +20 埃达。\n5 分钟：武器伤害提高 5%。\n不占用食物栏位。

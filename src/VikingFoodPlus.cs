@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.0.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.1.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -193,12 +193,14 @@ namespace VikingFoodPlus
             BindSecretConfig();
             BindFeedConfig();
             BindVictoryConfig();
+            BindRationConfig();
             if (!enabledMod.Value) return;
             if (drinksEnabled.Value) ApplyDrinkStatics();
             if (secretsEnabled.Value) ApplySecretPatches();
             if (feedEnabled.Value) ApplyFeedPatches();
             if (victoryEnabled.Value) ApplyVictoryPatches();
-            RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value) && recipeGroups.Value;
+            if (rationsEnabled.Value) ApplyRationPatches();
+            RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value || rationsEnabled.Value) && recipeGroups.Value;
             ApplyRecipeGroups();   // Gruppen und/oder Sortier-Knoepfe (beides per Config abschaltbar)
             ItemManager.OnItemsRegistered += AssignSeasonalRecipes;
             PrefabManager.OnVanillaPrefabsAvailable += Register;
@@ -255,8 +257,10 @@ namespace VikingFoodPlus
                 try { RegisterVictoryFeasts(); }
                 catch (Exception ex) { Logger.LogError("Siegesmaehler: " + ex); }
             }
+            try { RegisterRations(); }
+            catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.0.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.1.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -838,6 +842,7 @@ namespace VikingFoodPlus
         private const bool FoodModels = true;
         /// <summary>Einheitliche Breite aller Gericht-Modelle auf Objektstaender und Boden (Meter).</summary>
         private const float DishWidth = 0.48f;
+        private const float RationWidth = 0.24f;   // Kampfrationen: kleine Riegel und Happen
 
         /// <summary>Ersetzt das Weltmodell eines Gerichts durch ein eigenes OBJ-Modell. Liegt am Kind "attach" (das zeigt der
         /// Objektstaender), skaliert auf die breiteste Seite des Vanilla-Modells.</summary>
@@ -899,7 +904,7 @@ namespace VikingFoodPlus
             }
             float size = g ? Mathf.Max(gb.size.x, gb.size.z) : 1f;
             float unit0 = Mathf.Abs(parent.lossyScale.x) > 1e-5f ? Mathf.Abs(parent.lossyScale.x) : 1f;
-            float width = model.StartsWith("VFP_Feast") || model.StartsWith("VFP_Victory") ? FeastWidth : DishWidth;
+            float width = model.StartsWith("VFP_Feast") || model.StartsWith("VFP_Victory") ? FeastWidth : model.StartsWith(RationPrefix) ? RationWidth : DishWidth;
             float k = size > 0.001f ? (width / unit0) / size : 1f;   // alle Gerichte gleich breit, Festmahle breiter
             float[] tw; float yOff = 0f;
             // feste Werte sind in Metern; "attach" kann skaliert sein -> in dessen lokale Einheiten umrechnen
@@ -1222,6 +1227,7 @@ namespace VikingFoodPlus
             if (secretsEnabled == null || secretsEnabled.Value) AddSecretTranslations(de, en);
             if (feedEnabled == null || feedEnabled.Value) AddFeedTranslations(de, en);
             if (victoryEnabled == null || victoryEnabled.Value) AddVictoryTranslations(de, en);
+            if (rationsEnabled == null || rationsEnabled.Value) AddRationTranslations(de, en);
             de["vfp_sort_health"] = "Gesundheit"; en["vfp_sort_health"] = "Health";
             de["vfp_sort_stamina"] = "Ausdauer"; en["vfp_sort_stamina"] = "Stamina";
             de["vfp_sort_eitr"] = "Eitr"; en["vfp_sort_eitr"] = "Eitr";

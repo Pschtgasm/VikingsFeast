@@ -284,3 +284,29 @@ vfp_yellowmushroomsoup	Yellow mushroom soup	Sopa de cogumelos amarelos
 vfp_yellowmushroomsoup_desc	Yellow. Warm. Hopefully the right mushrooms.	Amarela. Quente. Tomara que sejam os cogumelos certos.
 vfp_yuleroast	Yule roast	Assado de Yule
 vfp_yuleroast_desc	A feast roast for the longest night of the year.	Um assado festivo para a noite mais longa do ano.
+vfp_group_ration	Battle rations	Rações de combate
+vfp_ration_busy	Your last ration is still working	Sua última ração ainda está fazendo efeito
+vfp_ration_berrybite	Berry bite	Bocado de frutas vermelhas
+vfp_ration_berrybite_tip	Stamina regenerates 15% faster.	O vigor regenera 15% mais rápido.
+vfp_ration_berrybite_desc	Sweet, sticky and quickly eaten.\nInstantly: +10 health, +10 stamina.\n5 minutes: Stamina regenerates 15% faster.\nDoes not use a food slot.	Doce, grudento e rápido de comer.\nNa hora: +10 de vida, +10 de vigor.\n5 minutos: O vigor regenera 15% mais rápido.\nNão ocupa um espaço de comida.
+vfp_ration_rangerjerky	Ranger's jerky	Carne seca do patrulheiro
+vfp_ration_rangerjerky_tip	Attacks cost 10% less stamina.	Ataques custam 10% menos vigor.
+vfp_ration_rangerjerky_desc	As tough as the ranger who invented it.\nInstantly: +15 health, +15 stamina.\n5 minutes: Attacks cost 10% less stamina.\nDoes not use a food slot.	Dura como o patrulheiro que a inventou.\nNa hora: +15 de vida, +15 de vigor.\n5 minutos: Ataques custam 10% menos vigor.\nNão ocupa um espaço de comida.
+vfp_ration_bogsausagebite	Bog sausage bite	Bocado de linguiça do pântano
+vfp_ration_bogsausagebite_tip	Health regenerates 20% faster.	A vida regenera 20% mais rápido.
+vfp_ration_bogsausagebite_desc	Don't ask what's inside. Just chew.\nInstantly: +20 health, +15 stamina.\n5 minutes: Health regenerates 20% faster.\nDoes not use a food slot.	Não pergunte o que tem dentro. Só mastigue.\nNa hora: +20 de vida, +15 de vigor.\n5 minutos: A vida regenera 20% mais rápido.\nNão ocupa um espaço de comida.
+vfp_ration_wolffatbar	Wolf fat bar	Barra de gordura de lobo
+vfp_ration_wolffatbar_tip	25% less frost damage.	25% menos dano de gelo.
+vfp_ration_wolffatbar_desc	Keeps you warm when the mountain bites.\nInstantly: +25 health, +20 stamina.\n5 minutes: 25% less frost damage.\nDoes not use a food slot.	Esquenta quando a montanha morde.\nNa hora: +25 de vida, +20 de vigor.\n5 minutos: 25% menos dano de gelo.\nNão ocupa um espaço de comida.
+vfp_ration_cloudberrybar	Cloudberry bar	Barra de amora-ártica
+vfp_ration_cloudberrybar_tip	Move 5% faster.	Mova-se 5% mais rápido.
+vfp_ration_cloudberrybar_desc	Baked crisp, for nimble legs.\nInstantly: +30 health, +25 stamina.\n5 minutes: Move 5% faster.\nDoes not use a food slot.	Crocante, para pernas ágeis.\nNa hora: +30 de vida, +25 de vigor.\n5 minutos: Mova-se 5% mais rápido.\nNão ocupa um espaço de comida.
+vfp_ration_magecapcube	Magecap cube	Cubo de cogumelo-mago
+vfp_ration_magecapcube_tip	Eitr regenerates 15% faster.	O eitr regenera 15% mais rápido.
+vfp_ration_magecapcube_desc	Glows faintly. Tingles on the tongue.\nInstantly: +30 health, +25 stamina, +20 eitr.\n5 minutes: Eitr regenerates 15% faster.\nDoes not use a food slot.	Brilha de leve. Formiga na língua.\nNa hora: +30 de vida, +25 de vigor, +20 de eitr.\n5 minutos: O eitr regenera 15% mais rápido.\nNão ocupa um espaço de comida.
+vfp_ration_emberberrybar	Ember berry bar	Barra de frutas em brasa
+vfp_ration_emberberrybar_tip	25% less fire damage.	25% menos dano de fogo.
+vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 health, +30 stamina, +15 eitr.\n5 minutes: 25% less fire damage.\nDoes not use a food slot.	Ainda quente das Terras de Cinzas.\nNa hora: +40 de vida, +30 de vigor, +15 de eitr.\n5 minutos: 25% menos dano de fogo.\nNão ocupa um espaço de comida.
+vfp_ration_moosepowerbar	Moose power bar	Barra de força de gordura de alce
+vfp_ration_moosepowerbar_tip	Weapon damage +5%.	Dano de arma +5%.
+vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	Aveia, gordura e frutas. Um guerreiro não precisa de mais nada.\nNa hora: +45 de vida, +35 de vigor, +20 de eitr.\n5 minutos: Dano de arma +5%.\nNão ocupa um espaço de comida.

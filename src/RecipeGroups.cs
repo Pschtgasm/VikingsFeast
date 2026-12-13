@@ -16,7 +16,7 @@ namespace VikingFoodPlus
     /// </summary>
     public static class RecipeGroups
     {
-        internal static bool FoodOpen = true, MeadOpen = true, SecretOpen = true, FeedOpen = true, VictoryOpen = true;
+        internal static bool FoodOpen = true, MeadOpen = true, SecretOpen = true, FeedOpen = true, VictoryOpen = true, RationOpen = true;
         /// <summary>Siegesmaehler: { Item-Prefab (Material), Namens-Schluessel, Hinweis-Schluessel, Icon-Prefab (Trophaee),
         /// Titel-Schluessel, Erklaerungs-Schluessel, globaler Boss-Schluessel }.</summary>
         internal static readonly List<string[]> VictoryItems = new List<string[]>();
@@ -132,6 +132,12 @@ namespace VikingFoodPlus
             return n.StartsWith(FeedIds.ItemPrefix);
         }
 
+        private static bool IsRation(Recipe r)
+        {
+            var n = r != null && r.m_item != null ? r.m_item.name : "";
+            return n.StartsWith(VikingFoodPlus.RationPrefix);
+        }
+
         private static bool IsMead(Recipe r)
         {
             var n = r != null && r.m_item != null ? r.m_item.name : "";
@@ -194,7 +200,7 @@ namespace VikingFoodPlus
             if ((!groups && !sorting) || AvailableField == null) return;
             var list = AvailableField.GetValue(gui) as IList;
             if (list == null || list.Count == 0) return;
-            var food = new List<object>(); var mead = new List<object>(); var secret = new List<object>(); var feed = new List<object>(); var victory = new List<object>();
+            var food = new List<object>(); var mead = new List<object>(); var secret = new List<object>(); var feed = new List<object>(); var victory = new List<object>(); var ration = new List<object>();
             PropertyInfo recipeProp = null, elemProp = null;
             foreach (var pair in list)
             {
@@ -209,6 +215,7 @@ namespace VikingFoodPlus
                 else if (groups && IsSecret(rcp)) secret.Add(pair);
                 else if (groups && IsFeed(rcp)) feed.Add(pair);
                 else if (groups && IsVictory(rcp)) victory.Add(pair);
+                else if (groups && IsRation(rcp)) ration.Add(pair);
                 else food.Add(pair);
             }
             if (sorting)
@@ -248,6 +255,8 @@ namespace VikingFoodPlus
                     else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
                 }
                 victory = victoryShown;
+                foreach (var p in ration)
+                    if (RationOpen) list.Add(p); else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
                 foreach (var p in feed)
                     if (FeedOpen) list.Add(p); else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
                 foreach (var p in mead)
@@ -321,6 +330,13 @@ namespace VikingFoodPlus
                             headers.Add(lk);
                         }
                     }
+                }
+                if (ration.Count > 0)
+                {
+                    string rLabel = CauldronFire.Loc("$vfp_group_ration");
+                    if (string.IsNullOrEmpty(rLabel) || rLabel.StartsWith("[") || rLabel.StartsWith("$")) rLabel = "Kampfrationen";
+                    headers.Add(MakeHeader(gui, (RationOpen ? "▼ " : "▶ ") + rLabel + " (" + ration.Count + ")", row++, () => { RationOpen = !RationOpen; Refresh(gui); }));
+                    if (RationOpen) foreach (var p in ration) Place(elemProp.GetValue(p, null) as GameObject, row++, space);
                 }
                 if (feed.Count > 0)
                 {

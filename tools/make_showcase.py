@@ -124,6 +124,17 @@ def stations():
         center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
     im.save(os.path.join(OUT, 'cauldron_upgrades_v2.png')); print('cauldron_upgrades_v2.png', im.size)
 
+def battle_rations():
+    row_of_cards('battle_rations_v2.png', 'Battle Rations', [
+        ('Ration_BerryBite', 'Berry bite', 'Stamina regen +15%', BIOME['Meadows']),
+        ('Ration_RangerJerky', "Ranger's jerky", 'Attacks -10% stamina', BIOME['Black Forest']),
+        ('Ration_BogSausageBite', 'Bog sausage bite', 'Health regen +20%', BIOME['Swamp']),
+        ('Ration_WolfFatBar', 'Wolf fat bar', '25% less frost damage', BIOME['Mountains']),
+        ('Ration_CloudberryBar', 'Cloudberry bar', 'Move 5% faster', BIOME['Plains']),
+        ('Ration_MagecapCube', 'Magecap cube', 'Eitr regen +15%', BIOME['Mistlands']),
+        ('Ration_EmberBerryBar', 'Ember berry bar', '25% less fire damage', BIOME['Ashlands']),
+        ('Ration_MoosePowerBar', 'Moose power bar', 'Weapon damage +5%', BIOME['Deep North'])], isz=176, cw=190)
+
 if __name__ == '__main__':
     stations()
     food_grid()
@@ -158,3 +169,4 @@ if __name__ == '__main__':
         ('FeastBog', 'Bog feast', 'Feast platter', BIOME['Swamp']),
         ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
         ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=200, cw=250)
+    battle_rations()
