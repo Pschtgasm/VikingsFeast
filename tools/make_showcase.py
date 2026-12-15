@@ -59,11 +59,11 @@ def row_of_cards(fname, title, items, isz=220, cw=280, sub_fill=None):
 
 # ---------------------------------------------------------------- 24 Gerichte nach Biom
 DISHES = [
-    ('Meadows', [('BoarHerbRoast', 'Boar herb roast'), ('BerryMash', 'Forest berry mash'), ('HerbFish', 'Grilled herb fish')]),
-    ('Black Forest', [('YellowMushroomSoup', 'Yellow mushroom soup'), ('ForestFishPan', 'Forest mushroom fish pan')]),
-    ('Swamp', [('DraugrStew', 'Draugr meat stew'), ('BloodThistleStew', 'Blood seaweed stew'), ('SwampFishStew', 'Swamp fish stew')]),
-    ('Mountains', [('WolfHerbRoast', 'Wolf herb roast'), ('WolfThistleStew', 'Dragon broth'), ('FrostFishRoast', 'Frost fish roast')]),
-    ('Plains', [('GoldenBarleyPorridge', 'Golden barley porridge'), ('PufferBarleyPan', 'Pufferfish barley pan'), ('HeartyFlatbread', 'Hearty flatbread')]),
+    ('Meadows', [('BoarHerbRoast', 'Boar herb roast'), ('BerryMash', 'Forest berry mash'), ('HerbFish', 'Grilled herb fish'), ('ElfdewBowl', 'Elf dew bowl')]),
+    ('Black Forest', [('YellowMushroomSoup', 'Yellow mushroom soup'), ('ForestFishPan', 'Forest mushroom fish pan'), ('SeeressBrew', 'Seeress brew')]),
+    ('Swamp', [('DraugrStew', 'Draugr meat stew'), ('BloodThistleStew', 'Blood seaweed stew'), ('SwampFishStew', 'Swamp fish stew'), ('WispSoup', "Will-o'-the-wisp soup")]),
+    ('Mountains', [('WolfHerbRoast', 'Wolf herb roast'), ('WolfThistleStew', 'Dragon broth'), ('FrostFishRoast', 'Frost fish roast'), ('MoonfrostIce', 'Moonfrost berry ice')]),
+    ('Plains', [('GoldenBarleyPorridge', 'Golden barley porridge'), ('PufferBarleyPan', 'Pufferfish barley pan'), ('HeartyFlatbread', 'Hearty flatbread'), ('ShamanPorridge', 'Shaman porridge')]),
     ('Mistlands', [('MagicMushroomCream', 'Magic mushroom cream'), ('AnglerMistSoup', 'Anglerfish mist soup'), ('RoyalMistRagout', 'Royal mist ragout'), ('TickSud', 'Tick broth')]),
     ('Ashlands', [('AsksvinFireRoast', 'Volcanic vulture roast'), ('EmberHerbSoup', 'Ember herb soup'), ('AsksvinEmberFeast', 'Asksvin ember feast')]),
     ('Deep North', [('EternalFrostEssence', 'Essence of eternal frost'), ('MooseBurger', 'Moose burger'), ('NorthernOatPorridge', 'Northern lights oat porridge')]),
@@ -80,7 +80,7 @@ def food_grid():
             y = 150 + r * rh
             im.paste(icon(ic, isz), (int(cx - isz / 2), y), icon(ic, isz))
             center_text(d, cx, y + isz + 2, name, SMALL, GREY, cw - 16)
-    im.save(os.path.join(OUT, 'food_showcase_v2.png')); print('food_showcase_v2.png', im.size)
+    im.save(os.path.join(OUT, 'food_showcase_v3.png')); print('food_showcase_v3.png', im.size)
 
 # ---------------------------------------------------------------- Stationen (aus den Modell-Vorschauen geschnitten)
 def fit(tile, maxw, maxh):
@@ -123,6 +123,14 @@ def stations():
         framed(im, d, tile, x, y, cw, ch, col)
         center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
     im.save(os.path.join(OUT, 'cauldron_upgrades_v2.png')); print('cauldron_upgrades_v2.png', im.size)
+
+def eitr_dishes():
+    row_of_cards('eitr_dishes_v2.png', 'Eitr Dishes for the Early Biomes', [
+        ('ElfdewBowl', 'Elf dew bowl', 'Meadows · 25 eitr', BIOME['Meadows']),
+        ('SeeressBrew', 'Seeress brew', 'Black Forest · 40 eitr', BIOME['Black Forest']),
+        ('WispSoup', "Will-o'-the-wisp soup", 'Swamp · 50 eitr', BIOME['Swamp']),
+        ('MoonfrostIce', 'Moonfrost berry ice', 'Mountains · 60 eitr', BIOME['Mountains']),
+        ('ShamanPorridge', 'Shaman porridge', 'Plains · 70 eitr', BIOME['Plains'])], isz=240, cw=300)
 
 def battle_rations():
     row_of_cards('battle_rations_v2.png', 'Battle Rations', [
@@ -170,3 +178,4 @@ if __name__ == '__main__':
         ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
         ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=200, cw=250)
     battle_rations()
+    eitr_dishes()

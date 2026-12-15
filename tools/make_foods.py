@@ -263,16 +263,20 @@ def NorthernOatPorridge():
 # Gerichte 2.0 (nach den gemalten Icons) ersetzen die alten Funktionen gleichen Namens
 import foods_v2 as V2
 D.MATS.update(V2.MATS)
-for _n, _f in V2.DISHES.items(): globals()[_n] = (lambda f: (lambda: f(new)))(_f)
+# Eitr-Gerichte der fruehen Biome (ab 2.1.1)
+import foods_eitr as VE
+D.MATS.update(VE.MATS)
+for _n, _f in {**V2.DISHES, **VE.DISHES}.items(): globals()[_n] = (lambda f: (lambda: f(new)))(_f)
 
 ALL = [BoarHerbRoast, BerryMash, YellowMushroomSoup, DraugrStew, BloodThistleStew, WolfHerbRoast, WolfThistleStew, GoldenBarleyPorridge,
        MagicMushroomCream, AsksvinFireRoast, EmberHerbSoup, HerbFish, ForestFishPan, SwampFishStew, FrostFishRoast, PufferBarleyPan,
-       AnglerMistSoup, RoyalMistRagout, AsksvinEmberFeast, EternalFrostEssence, TickSud, HeartyFlatbread, MooseBurger, NorthernOatPorridge]
+       AnglerMistSoup, RoyalMistRagout, AsksvinEmberFeast, EternalFrostEssence, TickSud, HeartyFlatbread, MooseBurger, NorthernOatPorridge,
+       ElfdewBowl, SeeressBrew, WispSoup, MoonfrostIce, ShamanPorridge]
 if __name__ == '__main__':
     T = 220; tiles = []
     for f in ALL:
         mdl = f(); n = mdl.export(OUT); print('%-34s %5d' % (mdl.name, n))
         tiles.append(render(mdl, 25, -32, size=T, center=(0, .08, 0), dist=5.2, zoom=9.0))
-    im = Image.new('RGB', (T * 6, T * 4))
+    im = Image.new('RGB', (T * 6, T * ((len(ALL) + 5) // 6)))
     for i, t in enumerate(tiles): im.paste(t, ((i % 6) * T, (i // 6) * T))
     im.save(os.path.join(HERE, 'preview_foods.png'))

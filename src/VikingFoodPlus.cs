@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.1.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.2.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -72,6 +72,12 @@ namespace VikingFoodPlus
             new FoodSpec("MooseBurger","Elchburger","Moose burger","CookedLoxMeat",110,35,4,"MooseMeat:2,BarleyFlour:4,Onion:2,Lingonberry:3",0,1800,5),
             // Hoher-Norden-IDs gegen Valheim 1.0 geprueft (FrozenFuel = Fluessiger Frost, Oat = Hafer).
             new FoodSpec("NorthernOatPorridge","Nordlicht-Haferbrei","Northern lights oat porridge","QueensJam",35,112,4,"Oat:8,Lingonberry:5,OatMilk:4,Poteitr:3"),
+            // Eitr-Gerichte fuer die Biome vor den Nebellanden (ab 2.1.1): wenig Leben/Ausdauer, Eitr steigt je Biom (Nebellande: 75-85)
+            new FoodSpec("ElfdewBowl","Alfentau-Schale","Elf dew bowl","QueensJam",10,10,1,"Dandelion:5,Mushroom:3,Honey:2",25,1200,1),
+            new FoodSpec("SeeressBrew","Seherinnen-Sud","Seeress brew","QueensJam",14,14,1,"Thistle:4,GreydwarfEye:3,Blueberries:4",40,1200,2),
+            new FoodSpec("WispSoup","Irrlicht-Suppe","Will-o'-the-wisp soup","QueensJam",18,18,2,"Guck:2,Turnip:3,Thistle:3",50,1500,2),
+            new FoodSpec("MoonfrostIce","Mondfrost-Beereneis","Moonfrost berry ice","QueensJam",22,22,2,"FreezeGland:2,Blueberries:6,Honey:3",60,1500,3),
+            new FoodSpec("ShamanPorridge","Schamanen-Grütze","Shaman porridge","QueensJam",26,26,2,"Cloudberry:8,BarleyFlour:3,Thistle:4",70,1500,3),
             // Saisongerichte (95-105 % der Valheim-Bestwerte): nur waehrend Valheims Mittsommer-, Halloween- und Julfest-Zeit (siehe Seasons)
             new FoodSpec("MidsummerCake","Mittsommer-Beerenkuchen","Midsummer berry cake","QueensJam",14,45,1,"Raspberry:6,Blueberries:6,Honey:4,Dandelion:3"),
             new FoodSpec("TurnipGhostSoup","Grinsende Rübenbrühe","Grinning turnip broth","TurnipStew",18,54,2,"Turnip:4,Ooze:2,MushroomYellow:2,SpiceForests:1"),
@@ -113,6 +119,11 @@ namespace VikingFoodPlus
             {"MidsummerCake", new[] { "Schmeckt nach langen Tagen und kurzen Nächten.", "Tastes of long days and short nights." }},
             {"TurnipGhostSoup", new[] { "Die Rübe grinst zurück.", "The turnip grins back." }},
             {"YuleRoast", new[] { "Ein Festbraten für die längste Nacht des Jahres.", "A feast roast for the longest night of the year." }},
+            {"ElfdewBowl", new[] { "Ein Schluck, und die Finger kribbeln.", "One sip and your fingers tingle." }},
+            {"SeeressBrew", new[] { "Er sieht dich an. Sieh nicht zurück.", "It looks at you. Don't look back." }},
+            {"WispSoup", new[] { "Folge nicht dem Licht. Iss es.", "Don't follow the light. Eat it." }},
+            {"MoonfrostIce", new[] { "Kalt wie der Mond. Nur süßer.", "Cold as the moon. Only sweeter." }},
+            {"ShamanPorridge", new[] { "Kein Fuling hat das Rezept freiwillig verraten.", "No fuling gave up this recipe willingly." }},
             {"NorthernOatPorridge", new[] { "Wärmt von innen, wenn draußen alles friert.", "Warms you inside when everything outside freezes." }}
         };
 
@@ -260,7 +271,7 @@ namespace VikingFoodPlus
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.1.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.2.0 registration complete.");
         }
 
         private void RegisterStation()

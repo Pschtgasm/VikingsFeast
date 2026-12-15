@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 (Eitr dishes for the early biomes, includes test version 2.1.1)
+- New: **five eitr dishes for the early biomes**, one each for Meadows, Black Forest, Swamp, Mountains and Plains, cooked at the Runic Cauldron (2 portions per recipe). They give little health and stamina but a growing amount of eitr, always below the Mistlands dishes.
+  - Elf dew bowl (Meadows, level 1): 10 health, 10 stamina, 25 eitr. Dandelion 5, Mushroom 3, Honey 2.
+  - Seeress brew (Black Forest, level 1): 14 health, 14 stamina, 40 eitr. Thistle 4, Greydwarf eye 3, Blueberries 4.
+  - Will-o'-the-wisp soup (Swamp, level 2): 18 health, 18 stamina, 50 eitr. Guck 2, Turnip 3, Thistle 3.
+  - Moonfrost berry ice (Mountains, level 2): 22 health, 22 stamina, 60 eitr. Freeze gland 2, Blueberries 6, Honey 3.
+  - Shaman porridge (Plains, level 2): 26 health, 26 stamina, 70 eitr. Cloudberries 8, Barley flour 3, Thistle 4.
+  - Useful with magic mods or staffs brought from another world: Valheim itself has no magic before the Mistlands.
+  - Hand-painted icons and matching 3D models with glowing food. Each dish has its own config section (`Dish - <ID>`). Translated into all languages of the mod.
+
 ## 2.1.0 (Battle rations, includes test version 2.0.1)
 - New: **battle rations**, eight small snacks (bars and bites) for fights and journeys, one per biome, cooked at the Runic Cauldron in their own group "Battle rations" (3 per recipe).
   - They do **not use a food slot**: eating one gives a little health and stamina at once (from the Mistlands also eitr), followed by a small bonus for 5 minutes.

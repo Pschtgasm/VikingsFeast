@@ -310,3 +310,13 @@ vfp_ration_emberberrybar_desc	Still warm from the Ashlands.\nInstantly: +40 heal
 vfp_ration_moosepowerbar	Moose power bar	Barrita energética de grasa de alce
 vfp_ration_moosepowerbar_tip	Weapon damage +5%.	Daño de arma +5%.
 vfp_ration_moosepowerbar_desc	Oats, fat and berries. A warrior needs nothing more.\nInstantly: +45 health, +35 stamina, +20 eitr.\n5 minutes: Weapon damage +5%.\nDoes not use a food slot.	Avena, grasa y bayas. Un guerrero no necesita más.\nAl instante: +45 de salud, +35 de aguante, +20 de eitr.\n5 minutos: Daño de arma +5%.\nNo ocupa una ranura de comida.
+vfp_elfdewbowl	Elf dew bowl	Cuenco de rocío élfico
+vfp_elfdewbowl_desc	One sip and your fingers tingle.	Un sorbo y te hormiguean los dedos.
+vfp_seeressbrew	Seeress brew	Brebaje de la vidente
+vfp_seeressbrew_desc	It looks at you. Don't look back.	Te está mirando. No le devuelvas la mirada.
+vfp_wispsoup	Will-o'-the-wisp soup	Sopa de fuego fatuo
+vfp_wispsoup_desc	Don't follow the light. Eat it.	No sigas la luz. Cómetela.
+vfp_moonfrostice	Moonfrost berry ice	Helado de bayas de escarcha lunar
+vfp_moonfrostice_desc	Cold as the moon. Only sweeter.	Frío como la luna. Solo que más dulce.
+vfp_shamanporridge	Shaman porridge	Gachas del chamán
+vfp_shamanporridge_desc	No fuling gave up this recipe willingly.	Ningún fuling reveló esta receta por voluntad propia.

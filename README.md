@@ -1,6 +1,6 @@
 # Viking Feast
 
-**24 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
+**29 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
@@ -31,6 +31,22 @@ This is the support repository for **Viking Feast**.
 | Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
 [Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+
+---
+
+## 🆕 New in 2.2: Eitr dishes for the early biomes
+
+![Eitr Dishes](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/eitr_dishes_v2.png)
+
+Five glowing dishes, one each for the Meadows, Black Forest, Swamp, Mountains and Plains, cooked at the Runic Cauldron. They give little health and stamina but **25 to 70 eitr**, growing from biome to biome and always below the Mistlands dishes. Made for players who use magic mods or bring a staff from another world: Valheim itself has no magic before the Mistlands.
+
+| Dish | Biome | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
+|---|---|:-:|:-:|:-:|:-:|---|
+| Elf Dew Bowl | Meadows | 10 | 10 | 25 | 1 | Dandelion 5, Mushroom 3, Honey 2 |
+| Seeress Brew | Black Forest | 14 | 14 | 40 | 1 | Thistle 4, Greydwarf eye 3, Blueberries 4 |
+| Will-o'-the-wisp Soup | Swamp | 18 | 18 | 50 | 2 | Guck 2, Turnip 3, Thistle 3 |
+| Moonfrost Berry Ice | Mountains | 22 | 22 | 60 | 2 | Freeze gland 2, Blueberries 6, Honey 3 |
+| Shaman Porridge | Plains | 26 | 26 | 70 | 2 | Cloudberries 8, Barley flour 3, Thistle 4 |
 
 ---
 
@@ -65,7 +81,8 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 
 ## ✨ Features
 
-- **24 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **29 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **5 eitr dishes for the early biomes** *(new in 2.2.0)*: one each from the Meadows to the Plains, for magic mods and staffs brought from another world
 - **8 battle rations** *(new in 2.1.0)*: small bars and bites, one per biome, that do not use a food slot. A little health and stamina at once, then a small bonus for 5 minutes, one ration at a time
 - **8 victory feasts** *(new in 1.8.0)*: one feast per boss, made from its trophy. Stronger than any food of its biome, with a boss-themed bonus for the whole group. Unlocks once the boss is defeated
 - **6 animal feeds** *(new in 1.7.0)*: one per biome for boar, wolf, lox, asksvin and hen. Tame faster, breed faster, get offspring with an extra star or make your animals stronger. Fed animals glow in the colour of their feed
@@ -101,7 +118,7 @@ Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire
 
 ## 🍲 Recipes
 
-![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v2.png)
+![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v3.png)
 
 📊 **Sortable recipe sheet** with all dishes, drinks and feeds plus a list of every ingredient: [Recipe sheet](https://claude.ai/artifact/HViqJptevjZptkcLeBPn3C)
 
@@ -115,6 +132,8 @@ Every dish makes **two portions** by default.
 | Yellow Mushroom Soup | 15 | 48 | – | 1 | Yellow mushroom 8, Carrot 4, Blueberries 4 |
 | Grilled Herb Fish | 38 | 15 | – | 1 | Raw fish 2, Dandelion 3, Honey 2 |
 | Forest Mushroom Fish Pan | 42 | 20 | – | 1 | Raw fish 2, Yellow mushroom 4, Thistle 3 |
+| Elf Dew Bowl | 10 | 10 | 25 | 1 | Dandelion 5, Mushroom 3, Honey 2 |
+| Seeress Brew | 14 | 14 | 40 | 1 | Thistle 4, Greydwarf eye 3, Blueberries 4 |
 
 ### 🐸 Swamp
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
@@ -122,6 +141,7 @@ Every dish makes **two portions** by default.
 | Draugr Meat Stew | 66 | 20 | – | 2 | Entrails 5, Turnip 4, Thistle 5 |
 | Blood Seaweed Stew | 64 | 22 | – | 2 | Bloodbag 4, Entrails 4, Thistle 5 |
 | Swamp Fish Stew | 22 | 60 | – | 2 | Trollfish 2, Thistle 4, Turnip 3 |
+| Will-o'-the-wisp Soup | 18 | 18 | 50 | 2 | Guck 2, Turnip 3, Thistle 3 |
 
 ### 🏔️ Mountains
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
@@ -129,6 +149,7 @@ Every dish makes **two portions** by default.
 | Wolf Herb Roast | 68 | 22 | – | 2 | Wolf trophy 1, Wolf meat 4, Onion 4 |
 | Dragon Broth | 24 | 70 | – | 2 | Powdered dragon eggshells 2, Onion 4, Freeze gland 2 |
 | Frost Fish Roast | 71 | 24 | – | 2 | Northern salmon 2, Onion 4, Freeze gland 2 |
+| Moonfrost Berry Ice | 22 | 22 | 60 | 2 | Freeze gland 2, Blueberries 6, Honey 3 |
 
 ### 🌾 Plains
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
@@ -136,6 +157,7 @@ Every dish makes **two portions** by default.
 | Golden Barley Porridge | 25 | 78 | – | 2 | Barley flour 8, Cloudberries 6, Honey 4 |
 | Pufferfish Barley Pan | 82 | 28 | – | 2 | Pufferfish 2, Barley flour 5, Cloudberries 4 |
 | Hearty Flatbread | 35 | 70 | – | 2 | Dough: Barley flour 10, Onion 3, Lox meat 2 → bake in the oven |
+| Shaman Porridge | 26 | 26 | 70 | 2 | Cloudberries 8, Barley flour 3, Thistle 4 |
 
 ### 🍄 Mistlands
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
@@ -372,9 +394,11 @@ Multiplayer: install the mod on **all clients and the server**.
 
 ## 🇩🇪 Deutsch
 
+**Neu in 2.2: Eitr-Gerichte für die frühen Biome.** Fünf leuchtende Gerichte am Runenkessel, je eins für Wiesen, Schwarzwald, Sumpf, Berge und Ebenen: Alfentau-Schale (25 Eitr), Seherinnen-Sud (40), Irrlicht-Suppe (50), Mondfrost-Beereneis (60) und Schamanen-Grütze (70). Sie geben wenig Leben und Ausdauer und bleiben unter den Gerichten der Nebellande. Gedacht sind sie für alle, die Magie-Mods nutzen oder einen Stab aus einer anderen Welt mitbringen, denn in Valheim selbst gibt es vor den Nebellanden keine Magie.
+
 **Neu in 2.1: Kampfrationen.** Acht kleine Riegel und Happen für Kampf und Reise, einer pro Biom, gekocht am Runenkessel (Gruppe **Kampfrationen**, 3 Stück pro Rezept): Beerenhappen, Waldläufer-Trockenfleisch, Moorwurst-Happen, Wolfsfett-Riegel, Moltebeeren-Riegel, Magierpilz-Würfel, Glutbeeren-Riegel und Elchfett-Kraftriegel. Sie belegen **keinen Essensplatz**: Mitten im Kampf gegessen geben sie sofort etwas Leben und Ausdauer (ab den Nebellanden auch Eitr) und danach 5 Minuten einen kleinen Bonus, etwa schnellere Ausdauer-Regeneration, weniger Frost- oder Feuerschaden oder etwas mehr Waffenschaden. Es wirkt immer nur eine Ration gleichzeitig, die Meldung zeigt die Restzeit.
 
-**Viking Feast** bringt 24 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
+**Viking Feast** bringt 29 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
 
 - **Gärfass** → Kochstufe 2, gärt außerdem Met (auch ohne Dach, mit Restzeit-Anzeige)
 - **Runen-Trockengestell** → Kochstufe 3
