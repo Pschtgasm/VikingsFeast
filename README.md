@@ -1,5 +1,7 @@
 # Viking Feast
 
+💬 **Join our Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – questions, problems, wishes and sneak peeks of new content.
+
 **29 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.

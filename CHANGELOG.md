@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.1
+- README: Discord link moved to the top of the page.
+
 ## 2.2.0 (Eitr dishes for the early biomes, includes test version 2.1.1)
 - New: **five eitr dishes for the early biomes**, one each for Meadows, Black Forest, Swamp, Mountains and Plains, cooked at the Runic Cauldron (2 portions per recipe). They give little health and stamina but a growing amount of eitr, always below the Mistlands dishes.
   - Elf dew bowl (Meadows, level 1): 10 health, 10 stamina, 25 eitr. Dandelion 5, Mushroom 3, Honey 2.

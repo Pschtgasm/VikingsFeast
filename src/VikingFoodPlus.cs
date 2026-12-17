@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.2.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.2.1")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -271,7 +271,7 @@ namespace VikingFoodPlus
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.2.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.2.1 registration complete.");
         }
 
         private void RegisterStation()
