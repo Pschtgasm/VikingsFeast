@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2
+- Cleaner log: removed start-up lines that were only needed while testing (chest and boss lists, drink sound details, per-language statistics). Languages are only reported when texts are missing.
+- The website link and the feedback section of the Thunderstore page now lead to our Discord instead of GitHub.
+
 ## 2.2.1
 - README: Discord link moved to the top of the page.
 

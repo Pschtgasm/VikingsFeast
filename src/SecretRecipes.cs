@@ -270,13 +270,7 @@ namespace VikingFoodPlus
             }
         }
 
-        private readonly HashSet<string> loggedChests = new HashSet<string>();
         internal void LogInfo(string text) { Logger.LogInfo(text); }
-
-        internal void LogChest(string n)
-        {
-            if (loggedChests.Add(n)) Logger.LogInfo("Truhe (LogChests): " + n);
-        }
 
         private void ApplySecretPatches()
         {
@@ -409,34 +403,6 @@ namespace VikingFoodPlus
             private static void Log(string msg)
             {
                 if (VikingFoodPlus.LogChests && VikingFoodPlus.Self != null) VikingFoodPlus.Self.LogInfo("Truhe (LogChests): " + msg);
-            }
-        }
-
-        /// <summary>Einmal pro Spielstart alle Truhen-Prefabs ins Log schreiben (zum Pruefen der LootSources).</summary>
-        [HarmonyPatch(typeof(ZNetScene), "Awake")]
-        public static class ListChests
-        {
-            private static bool done;
-            public static void Postfix(ZNetScene __instance)
-            {
-                if (done || __instance == null || VikingFoodPlus.Self == null) return;
-                done = true;
-                try
-                {
-                    var names = new List<string>();
-                    foreach (var go in __instance.m_prefabs)
-                        if (go != null && go.GetComponent<Container>() != null) names.Add(go.name);
-                    names.Sort(StringComparer.OrdinalIgnoreCase);
-                    VikingFoodPlus.Self.LogInfo("Truhen-Prefabs (" + names.Count + "): " + string.Join(", ", names.ToArray()));
-                    var bosses = new List<string>();
-                    foreach (var go in __instance.m_prefabs)
-                    {
-                        var ch = go != null ? go.GetComponent<Character>() : null;
-                        if (ch != null && ch.m_boss) bosses.Add(go.name + "=" + ch.m_defeatSetGlobalKey);
-                    }
-                    VikingFoodPlus.Self.LogInfo("Bosse (Prefab=Schluessel): " + string.Join(", ", bosses.ToArray()));
-                }
-                catch (Exception) { }
             }
         }
 

@@ -196,9 +196,6 @@ namespace VikingFoodPlus
             {
                 var tse = drinkTemplateSe.GetComponent<ItemDrop>().m_itemData.m_shared.m_consumeStatusEffect;
                 if (tse != null) drinkStartEffects = tse.m_startEffects;
-                if (drinkStartEffects != null && drinkStartEffects.m_effectPrefabs != null)
-                    foreach (var e in drinkStartEffects.m_effectPrefabs)
-                        if (e != null && e.m_prefab != null) Logger.LogInfo("Getraenke: Trinkeffekt " + e.m_prefab.name);
             }
             var drinkTemplate = FindVanillaItem("MeadTasty", "Mead");
             if (baseTemplate == null || drinkTemplate == null) throw new Exception("Valheim-Met (MeadBaseTasty/MeadTasty) nicht gefunden");
@@ -573,7 +570,6 @@ namespace VikingFoodPlus
                 PrefabManager.Instance.AddPrefab(new CustomPrefab(fx, false));
                 result = new EffectList();
                 result.m_effectPrefabs = new[] { new EffectList.EffectData { m_prefab = fx, m_enabled = true, m_variant = -1, m_attach = true } };
-                Logger.LogInfo("Getraenke: eigenes Trinkgeraeusch " + variant + (template != null ? " (ueber " + template.name + ")" : " (AudioSource)"));
             }
             catch (Exception ex) { Logger.LogWarning("Trinkgeraeusch: " + ex.Message); }
             drinkSounds[variant] = result;

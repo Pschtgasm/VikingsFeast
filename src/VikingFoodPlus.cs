@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.2.1")]
+    [BepInPlugin(Guid, "Viking Feast", "2.2.2")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -271,7 +271,7 @@ namespace VikingFoodPlus
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.2.1 registration complete.");
+            Logger.LogInfo("Viking Feast 2.2.2 registration complete.");
         }
 
         private void RegisterStation()
@@ -387,7 +387,7 @@ namespace VikingFoodPlus
             }
             if (layer < 0) layer = LayerMask.NameToLayer("effect_area");
             if (layer < 0) layer = LayerMask.NameToLayer("effect");
-            if (layer < 0) { Logger.LogInfo("Kesselfeuer: keine eigene Feuer-Zone noetig, Lagerfeuer-Flammen erkennen das Feuer"); return; }
+            if (layer < 0) return;   // keine eigene Feuer-Zone noetig, Lagerfeuer-Flammen erkennen das Feuer
             var points = new List<Transform>();
             var station = stationGo.GetComponent<CraftingStation>();
             var field = typeof(CraftingStation).GetField("m_fireCheckPoints", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
@@ -1123,12 +1123,11 @@ namespace VikingFoodPlus
             {
                 int ok, stale;
                 extra[l] = Translator.Build(l, en, out ok, out stale);
-                Logger.LogInfo("Sprache/Language " + l + ": " + ok + " Texte übersetzt, " + stale + " veraltet (Englisch), " + (en.Count - ok - stale) + " fehlen (Englisch)");
+                if (ok < en.Count) Logger.LogWarning("Sprache/Language " + l + ": " + (en.Count - ok) + " von " + en.Count + " Texten nicht übersetzt (Englisch)");
             }
             // Fuer jede Valheim-Sprache ausdruecklich eine Fassung anmelden. Vorher gab es nur "German" und "English":
             // bei anderen Spielsprachen entschied Jotunn selbst, und Spieler sahen teils Deutsch (Ticket #1, Dedicated Server).
             string mode = language != null ? language.Value : "Auto";
-            var used = new Dictionary<string, int>();
             foreach (var lang in GameLanguages())
             {
                 string pick = mode == "Auto" ? lang : mode;
@@ -1136,14 +1135,10 @@ namespace VikingFoodPlus
                 if (!extra.ContainsKey(pick) && NearLanguage.TryGetValue(pick, out near)) pick = near;
                 Dictionary<string, string> dict;
                 if (pick == "German") dict = de;
-                else if (!extra.TryGetValue(pick, out dict)) { dict = en; pick = "English"; }
+                else if (!extra.TryGetValue(pick, out dict)) dict = en;
                 loc.AddTranslation(lang, dict);
-                int n; used.TryGetValue(pick, out n); used[pick] = n + 1;
             }
             LocalizationManager.Instance.AddLocalization(loc);
-            var parts = new List<string>();
-            foreach (var kv in used) parts.Add(kv.Key + " x" + kv.Value);
-            Logger.LogInfo("Sprache/Language: " + mode + " (" + string.Join(", ", parts.ToArray()) + " Spielsprachen)");
         }
 
         /// <summary>Sprachen mit eigener Übersetzungsdatei (Valheim-Sprachname = Dateiname in Translations/).</summary>
