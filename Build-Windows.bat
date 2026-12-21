@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-set "MODVERSION=2.2.2"
+set "MODVERSION=2.3.0"
 cd /d "%~dp0"
 rem ==========================================================================
 rem  Viking Feast - Build ohne Eingaben

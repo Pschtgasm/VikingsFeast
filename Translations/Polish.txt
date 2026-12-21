@@ -320,3 +320,19 @@ vfp_moonfrostice	Moonfrost berry ice	Lody jagodowe z księżycowego szronu
 vfp_moonfrostice_desc	Cold as the moon. Only sweeter.	Zimne jak księżyc. Tylko słodsze.
 vfp_shamanporridge	Shaman porridge	Kasza szamana
 vfp_shamanporridge_desc	No fuling gave up this recipe willingly.	Żaden fuling nie zdradził tego przepisu dobrowolnie.
+vfp_saltmeat	Sailor's salt meat	Peklowane mięso żeglarza
+vfp_saltmeat_desc	Lasts through any crossing.\nWhile it lasts, your ship rows 15 % faster while you steer.	Wytrzyma każdą przeprawę.\nDopóki działa, twój statek płynie na wiosłach o 15 % szybciej, gdy nim sterujesz.
+vfp_serpentskewers	Serpent skewers	Szaszłyki z węża morskiego
+vfp_serpentskewers_desc	Eat the serpent and you stop fearing it.\nWhile they last: 15 % more damage against sea serpents.	Zjedz węża, a przestaniesz się go bać.\nDopóki działają: o 15 % więcej obrażeń przeciw wężom morskim.
+vfp_shipsbiscuit	Ship's biscuit	Suchar okrętowy
+vfp_shipsbiscuit_desc	Hard as planks and just as durable.\nWhile it lasts, your ship takes 25 % less damage while you steer.	Twardy jak deski i równie trwały.\nDopóki działa, twój statek otrzymuje o 25 % mniej obrażeń, gdy nim sterujesz.
+vfp_bonemawroast	Bonemaw roast	Pieczeń z kościstego węża
+vfp_bonemawroast_desc	From the depths even ships avoid.\nWhile it lasts: swim 15 % faster and use 20 % less stamina swimming.	Z głębin, których unikają nawet statki.\nDopóki działa: pływasz o 15 % szybciej i zużywasz o 20 % mniej wytrzymałości.
+vfp_buff_rowing	Sea legs	Morskie nogi
+vfp_buff_rowing_tip	Your ship rows faster while you steer.	Twój statek płynie na wiosłach szybciej, gdy nim sterujesz.
+vfp_buff_serpent	Serpent hunter	Łowca węży
+vfp_buff_serpent_tip	More damage against sea serpents.	Więcej obrażeń przeciw wężom morskim.
+vfp_buff_ship	Sturdy hull	Mocny kadłub
+vfp_buff_ship_tip	Your ship takes less damage while you steer.	Twój statek otrzymuje mniej obrażeń, gdy nim sterujesz.
+vfp_buff_swim	Deep swimmer	Pływak głębin
+vfp_buff_swim_tip	Swim faster and use less stamina swimming.	Pływasz szybciej i zużywasz mniej wytrzymałości.

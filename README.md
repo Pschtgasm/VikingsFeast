@@ -2,7 +2,7 @@
 
 💬 **Join our Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – questions, problems, wishes and sneak peeks of new content.
 
-**29 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
+**33 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
@@ -33,6 +33,21 @@ This is the support repository for **Viking Feast**.
 | Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
 [Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+
+---
+
+## 🆕 New in 2.3: Sea cuisine
+
+![Sea Cuisine](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/sea_dishes_v2.png)
+
+Four hearty dishes for long voyages, none of them made from fish, cooked at the Runic Cauldron. Each has a small seafaring effect that lasts **exactly as long as the dish**: **Sailor's salt meat** makes your ship row 15% faster while you steer it, **Serpent skewers** deal 15% more damage to sea serpents and bonemaw serpents, **Ship's biscuit** lets your ship take 25% less damage while you steer it, and the **Bonemaw roast** makes you swim 15% faster with 20% less stamina. All strengths can be changed in the config.
+
+| Dish | ❤️ Health | ⚡ Stamina | ⏱️ Duration | Lvl | Ingredients | Effect |
+|---|:-:|:-:|:-:|:-:|---|---|
+| Sailor's Salt Meat | 60 | 20 | 35 min | 2 | Raw meat 3, Ocean spice 1, Honey 2 | Ship rows 15% faster while you steer |
+| Serpent Skewers | 76 | 25 | 25 min | 2 | Serpent meat 2, Onion 3, Honey 2 | +15% damage vs. sea serpents and bonemaw serpents |
+| Ship's Biscuit | 45 | 45 | 40 min | 2 | Barley flour 4, Honey 2, Cloudberries 2 | Ship takes 25% less damage while you steer |
+| Bonemaw Roast | 98 | 30 | 30 min | 3 | Bonemaw meat 2, Vineberry cluster 3, Ocean spice 1 | Swim 15% faster, 20% less swim stamina |
 
 ---
 
@@ -83,7 +98,8 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 
 ## ✨ Features
 
-- **29 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **33 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **4 sea dishes** *(new in 2.3.0)*: seafarer's food without fish. Row faster, protect your ship, hunt sea serpents or swim further, for as long as the dish lasts
 - **5 eitr dishes for the early biomes** *(new in 2.2.0)*: one each from the Meadows to the Plains, for magic mods and staffs brought from another world
 - **8 battle rations** *(new in 2.1.0)*: small bars and bites, one per biome, that do not use a food slot. A little health and stamina at once, then a small bonus for 5 minutes, one ration at a time
 - **8 victory feasts** *(new in 1.8.0)*: one feast per boss, made from its trophy. Stronger than any food of its biome, with a boss-themed bonus for the whole group. Unlocks once the boss is defeated
@@ -97,7 +113,7 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 - **Fermentation Barrel** brews mead too: no roof needed, shows its state and the remaining time
 - **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Battle rations**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
 - **Hand-painted Valheim-style icons** for every dish, feast, animal feed, drink and station, and **3D models built after them**: every dish sits in its own carved bowl, clay pot, iron pan or on a carved board with the real ingredients; feast platters and victory feasts lying on the ground show their dishes (victory feasts with the boss trophy)
-- **Small food effects**: 5 dishes give a mild extra effect for 10 minutes
+- **Small food effects**: 5 dishes give a mild extra effect for 10 minutes, the 4 sea dishes a seafaring effect for as long as the dish lasts
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
 - **Fully configurable**: values, ingredients, portions, effects, stations and much more
 - **8 languages:** English, German, Russian, Spanish, Portuguese, French, Polish and Chinese, with a config option to choose the language of the mod texts *(Portuguese, French, Polish and Chinese new in 1.8.2)*
@@ -120,7 +136,7 @@ Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire
 
 ## 🍲 Recipes
 
-![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v3.png)
+![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v4.png)
 
 📊 **Sortable recipe sheet** with all dishes, drinks and feeds plus a list of every ingredient: [Recipe sheet](https://claude.ai/artifact/HViqJptevjZptkcLeBPn3C)
 
@@ -182,6 +198,14 @@ Every dish makes **two portions** by default.
 | Essence of Eternal Frost | 38 | 20 | 110 | 4 | Liquid frost 6, Kale 2, Lingonberries 5 |
 | Moose Burger | 110 | 35 | – | 4 | Moose meat 2, Barley flour 4, Onion 2, Lingonberries 3 |
 | Northern Lights Oat Porridge | 35 | 112 | – | 4 | Oats 8, Lingonberries 5, Oat milk 4, Poteitr 3 |
+
+### 🌊 Sea cuisine *(new in 2.3.0, effect lasts as long as the dish)*
+| Dish | ❤️ Health | ⚡ Stamina | ⏱️ Duration | Lvl | Ingredients | Effect |
+|---|:-:|:-:|:-:|:-:|---|---|
+| Sailor's Salt Meat | 60 | 20 | 35 min | 2 | Raw meat 3, Ocean spice 1, Honey 2 | Ship rows 15% faster while you steer |
+| Serpent Skewers | 76 | 25 | 25 min | 2 | Serpent meat 2, Onion 3, Honey 2 | +15% damage vs. sea serpents and bonemaw serpents |
+| Ship's Biscuit | 45 | 45 | 40 min | 2 | Barley flour 4, Honey 2, Cloudberries 2 | Ship takes 25% less damage while you steer |
+| Bonemaw Roast | 98 | 30 | 30 min | 3 | Bonemaw meat 2, Vineberry cluster 3, Ocean spice 1 | Swim 15% faster, 20% less swim stamina |
 
 ### 🎉 Seasonal *(only during Valheim's Midsummer, Halloween and Yule events)*
 
@@ -338,7 +362,7 @@ Ferments mead like the vanilla Fermenter, but **without a roof**. You can see wh
 - Build cost of the Ice Distillery (`IceDistilleryCost`)
 
 **2 - Food**
-- Small food effects (`FoodBuffs`, default on)
+- Small food effects (`FoodBuffs`, default on) and the strength of the sea cuisine effects (`SeaRowingBonus`, `SeaSerpentDamageBonus`, `SeaShipProtection`, `SeaSwimSpeed`, `SeaSwimStamina`, in percent)
 - Feast platters on/off (`Feasts`) and where they are made (`FeastStation`: `PrepTable` (default) or `RuneCauldron`)
 
 **3 - Drinks**
@@ -396,11 +420,13 @@ Multiplayer: install the mod on **all clients and the server**.
 
 ## 🇩🇪 Deutsch
 
+**Neu in 2.3: Meeresküche.** Vier Seefahrer-Gerichte ohne Fisch am Runenkessel, jedes mit einem kleinen Effekt, der genau so lange wirkt wie das Gericht: **Pökelfleisch** (Schiff rudert 15 % schneller, solange du steuerst), **Seeschlangen-Spieße** (15 % mehr Schaden gegen Seeschlangen und Knochenschlund-Schlangen), **Schiffszwieback** (Schiff nimmt 25 % weniger Schaden, solange du steuerst) und **Knochenschlund-Braten** (15 % schneller schwimmen, 20 % weniger Ausdauer beim Schwimmen). Die Stärke lässt sich in der Config einstellen.
+
 **Neu in 2.2: Eitr-Gerichte für die frühen Biome.** Fünf leuchtende Gerichte am Runenkessel, je eins für Wiesen, Schwarzwald, Sumpf, Berge und Ebenen: Alfentau-Schale (25 Eitr), Seherinnen-Sud (40), Irrlicht-Suppe (50), Mondfrost-Beereneis (60) und Schamanen-Grütze (70). Sie geben wenig Leben und Ausdauer und bleiben unter den Gerichten der Nebellande. Gedacht sind sie für alle, die Magie-Mods nutzen oder einen Stab aus einer anderen Welt mitbringen, denn in Valheim selbst gibt es vor den Nebellanden keine Magie.
 
 **Neu in 2.1: Kampfrationen.** Acht kleine Riegel und Happen für Kampf und Reise, einer pro Biom, gekocht am Runenkessel (Gruppe **Kampfrationen**, 3 Stück pro Rezept): Beerenhappen, Waldläufer-Trockenfleisch, Moorwurst-Happen, Wolfsfett-Riegel, Moltebeeren-Riegel, Magierpilz-Würfel, Glutbeeren-Riegel und Elchfett-Kraftriegel. Sie belegen **keinen Essensplatz**: Mitten im Kampf gegessen geben sie sofort etwas Leben und Ausdauer (ab den Nebellanden auch Eitr) und danach 5 Minuten einen kleinen Bonus, etwa schnellere Ausdauer-Regeneration, weniger Frost- oder Feuerschaden oder etwas mehr Waffenschaden. Es wirkt immer nur eine Ration gleichzeitig, die Meldung zeigt die Restzeit.
 
-**Viking Feast** bringt 29 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
+**Viking Feast** bringt 33 neue Wikinger-Gerichte für jedes Biom, von der Wiese bis zum Hohen Norden, dazu Met, Geheimrezepte und Tierfutter. Gekocht wird am **Runenkessel** mit eingebautem Feuer (Holz nachlegen wie beim Lagerfeuer, in der Config abschaltbar), der mit jeder Erweiterung sein Aussehen und sein Leuchtzeichen ändert (Standard → Sumpf → Nebelland → Hoher Norden).
 
 - **Gärfass** → Kochstufe 2, gärt außerdem Met (auch ohne Dach, mit Restzeit-Anzeige)
 - **Runen-Trockengestell** → Kochstufe 3

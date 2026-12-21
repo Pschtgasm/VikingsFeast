@@ -320,3 +320,19 @@ vfp_moonfrostice	Moonfrost berry ice	Sorvete de frutas da geada lunar
 vfp_moonfrostice_desc	Cold as the moon. Only sweeter.	Frio como a lua. Só que mais doce.
 vfp_shamanporridge	Shaman porridge	Mingau do xamã
 vfp_shamanporridge_desc	No fuling gave up this recipe willingly.	Nenhum fuling entregou esta receita de bom grado.
+vfp_saltmeat	Sailor's salt meat	Carne salgada do marinheiro
+vfp_saltmeat_desc	Lasts through any crossing.\nWhile it lasts, your ship rows 15 % faster while you steer.	Aguenta qualquer travessia.\nEnquanto dura, seu barco rema 15 % mais rápido enquanto você o pilota.
+vfp_serpentskewers	Serpent skewers	Espetinhos de serpente marinha
+vfp_serpentskewers_desc	Eat the serpent and you stop fearing it.\nWhile they last: 15 % more damage against sea serpents.	Coma a serpente e pare de temê-la.\nEnquanto duram: 15 % mais dano contra serpentes marinhas.
+vfp_shipsbiscuit	Ship's biscuit	Biscoito de bordo
+vfp_shipsbiscuit_desc	Hard as planks and just as durable.\nWhile it lasts, your ship takes 25 % less damage while you steer.	Duro como tábuas e igualmente resistente.\nEnquanto dura, seu barco sofre 25 % menos dano enquanto você o pilota.
+vfp_bonemawroast	Bonemaw roast	Assado de serpente-ossuda
+vfp_bonemawroast_desc	From the depths even ships avoid.\nWhile it lasts: swim 15 % faster and use 20 % less stamina swimming.	Das profundezas que até os barcos evitam.\nEnquanto dura: nade 15 % mais rápido e gaste 20 % menos vigor nadando.
+vfp_buff_rowing	Sea legs	Pernas de marujo
+vfp_buff_rowing_tip	Your ship rows faster while you steer.	Seu barco rema mais rápido enquanto você o pilota.
+vfp_buff_serpent	Serpent hunter	Caçador de serpentes
+vfp_buff_serpent_tip	More damage against sea serpents.	Mais dano contra serpentes marinhas.
+vfp_buff_ship	Sturdy hull	Casco firme
+vfp_buff_ship_tip	Your ship takes less damage while you steer.	Seu barco sofre menos dano enquanto você o pilota.
+vfp_buff_swim	Deep swimmer	Nadador das profundezas
+vfp_buff_swim_tip	Swim faster and use less stamina swimming.	Nade mais rápido e gaste menos vigor nadando.

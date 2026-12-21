@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.2.2")]
+    [BepInPlugin(Guid, "Viking Feast", "2.3.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -78,6 +78,11 @@ namespace VikingFoodPlus
             new FoodSpec("WispSoup","Irrlicht-Suppe","Will-o'-the-wisp soup","QueensJam",18,18,2,"Guck:2,Turnip:3,Thistle:3",50,1500,2),
             new FoodSpec("MoonfrostIce","Mondfrost-Beereneis","Moonfrost berry ice","QueensJam",22,22,2,"FreezeGland:2,Blueberries:6,Honey:3",60,1500,3),
             new FoodSpec("ShamanPorridge","Schamanen-Grütze","Shaman porridge","QueensJam",26,26,2,"Cloudberry:8,BarleyFlour:3,Thistle:4",70,1500,3),
+            // Meeresküche / Seefahrer-Proviant (ab 2.2.3): ohne Fisch, Zusatz-Effekt haelt so lange wie das Gericht (SeaFood.cs)
+            new FoodSpec("SaltMeat","Pökelfleisch","Sailor's salt meat","QueensJam",60,20,2,"RawMeat:3,SpiceOceans:1,Honey:2",0,2100,3),
+            new FoodSpec("SerpentSkewers","Seeschlangen-Spieße","Serpent skewers","QueensJam",76,25,2,"SerpentMeat:2,Onion:3,Honey:2",0,1500,4),
+            new FoodSpec("ShipsBiscuit","Schiffszwieback","Ship's biscuit","QueensJam",45,45,2,"BarleyFlour:4,Honey:2,Cloudberry:2",0,2400,3),
+            new FoodSpec("BonemawRoast","Knochenschlund-Braten","Bonemaw roast","QueensJam",98,30,3,"BoneMawSerpentMeat:2,Vineberry:3,SpiceOceans:1",0,1800,5),
             // Saisongerichte (95-105 % der Valheim-Bestwerte): nur waehrend Valheims Mittsommer-, Halloween- und Julfest-Zeit (siehe Seasons)
             new FoodSpec("MidsummerCake","Mittsommer-Beerenkuchen","Midsummer berry cake","QueensJam",14,45,1,"Raspberry:6,Blueberries:6,Honey:4,Dandelion:3"),
             new FoodSpec("TurnipGhostSoup","Grinsende Rübenbrühe","Grinning turnip broth","TurnipStew",18,54,2,"Turnip:4,Ooze:2,MushroomYellow:2,SpiceForests:1"),
@@ -124,7 +129,11 @@ namespace VikingFoodPlus
             {"WispSoup", new[] { "Folge nicht dem Licht. Iss es.", "Don't follow the light. Eat it." }},
             {"MoonfrostIce", new[] { "Kalt wie der Mond. Nur süßer.", "Cold as the moon. Only sweeter." }},
             {"ShamanPorridge", new[] { "Kein Fuling hat das Rezept freiwillig verraten.", "No fuling gave up this recipe willingly." }},
-            {"NorthernOatPorridge", new[] { "Wärmt von innen, wenn draußen alles friert.", "Warms you inside when everything outside freezes." }}
+            {"NorthernOatPorridge", new[] { "Wärmt von innen, wenn draußen alles friert.", "Warms you inside when everything outside freezes." }},
+            {"SaltMeat", new[] { "Hält jede Überfahrt durch.\nSolange es wirkt, rudert dein Schiff beim Steuern 15 % schneller.", "Lasts through any crossing.\nWhile it lasts, your ship rows 15 % faster while you steer." }},
+            {"SerpentSkewers", new[] { "Wer Seeschlange isst, fürchtet sie nicht mehr.\nSolange sie wirken: 15 % mehr Schaden gegen Seeschlangen.", "Eat the serpent and you stop fearing it.\nWhile they last: 15 % more damage against sea serpents." }},
+            {"ShipsBiscuit", new[] { "Hart wie Planken und genauso haltbar.\nSolange er wirkt, nimmt dein Schiff beim Steuern 25 % weniger Schaden.", "Hard as planks and just as durable.\nWhile it lasts, your ship takes 25 % less damage while you steer." }},
+            {"BonemawRoast", new[] { "Aus der Tiefe, die selbst Schiffe meiden.\nSolange er wirkt: 15 % schneller schwimmen, 20 % weniger Ausdauer beim Schwimmen.", "From the depths even ships avoid.\nWhile it lasts: swim 15 % faster and use 20 % less stamina swimming." }}
         };
 
         // Kleine Zusatz-Effekte fuer einige Gerichte (10 Minuten). Schutz = "SlightlyResistant" (-25 % Schaden),
@@ -183,7 +192,7 @@ namespace VikingFoodPlus
             fireHeightOffset = Config.Bind(SecGeneral, "CauldronFireHeight", 0f,
                 "Hoehe des eingebauten Feuers relativ zum Kessel in Metern (z. B. -0.2 oder 0.1). Neustart noetig.");
             foodBuffs = Config.Bind(SecFood, "FoodBuffs", true,
-                "Einige Gerichte geben zusaetzlich einen kleinen Effekt fuer 10 Minuten (z. B. etwas Frostschutz). Neustart noetig.");
+                "Einige Gerichte geben zusaetzlich einen kleinen Effekt fuer 10 Minuten (z. B. etwas Frostschutz), die Meeresgerichte so lange wie das Gericht wirkt (Rudern, Schiffsschutz, Seeschlangen, Schwimmen). Neustart noetig.");
             cookTime = Config.Bind(SecGeneral, "CookTime", 0f,
                 new ConfigDescription("Kochzeit am Runenkessel in Sekunden. 0 = wie in Valheim (Standard). Groessere Werte verlaengern den Fortschrittsbalken beim Herstellen. Sofort wirksam.", new AcceptableValueRange<float>(0f, 15f)));
             fireSmoke = Config.Bind(SecGeneral, "CauldronFireSmoke", true,
@@ -205,12 +214,14 @@ namespace VikingFoodPlus
             BindFeedConfig();
             BindVictoryConfig();
             BindRationConfig();
+            BindSeaConfig();
             if (!enabledMod.Value) return;
             if (drinksEnabled.Value) ApplyDrinkStatics();
             if (secretsEnabled.Value) ApplySecretPatches();
             if (feedEnabled.Value) ApplyFeedPatches();
             if (victoryEnabled.Value) ApplyVictoryPatches();
             if (rationsEnabled.Value) ApplyRationPatches();
+            if (foodBuffs.Value) ApplySeaPatches();
             RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value || rationsEnabled.Value) && recipeGroups.Value;
             ApplyRecipeGroups();   // Gruppen und/oder Sortier-Knoepfe (beides per Config abschaltbar)
             ItemManager.OnItemsRegistered += AssignSeasonalRecipes;
@@ -271,7 +282,7 @@ namespace VikingFoodPlus
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.2.2 registration complete.");
+            Logger.LogInfo("Viking Feast 2.3.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -977,6 +988,16 @@ namespace VikingFoodPlus
                 }
                 catch (Exception ex) { Logger.LogWarning("Effekt " + food.Id + ": " + ex.Message); }
             }
+            string seaKey;
+            if (foodBuffs.Value && SeaEffects.TryGetValue(food.Id, out seaKey))
+            {
+                try
+                {
+                    Sprite icon = shared.m_icons != null && shared.m_icons.Length > 0 ? shared.m_icons[0] : null;
+                    shared.m_consumeStatusEffect = CreateSeaEffect(food.Id, seaKey, icon, duration[food.Id].Value);
+                }
+                catch (Exception ex) { Logger.LogWarning("Effekt " + food.Id + ": " + ex.Message); }
+            }
             if (DishModels.Contains(food.Id) || FoodModels)
             {
                 try { ApplyDishModel(go, DishModels.Contains(food.Id) ? "VFP_" + food.Id : "VFP_Food_" + food.Id); }
@@ -1175,6 +1196,14 @@ namespace VikingFoodPlus
                 {"vfp_buff_ghost_tip", "Leben erholt sich etwas schneller."},
                 {"vfp_buff_yule", "Julwärme"},
                 {"vfp_buff_yule_tip", "Etwas weniger Frostschaden."},
+                {"vfp_buff_rowing", "Seebeine"},
+                {"vfp_buff_rowing_tip", "Dein Schiff rudert schneller, solange du es steuerst."},
+                {"vfp_buff_serpent", "Schlangenjäger"},
+                {"vfp_buff_serpent_tip", "Mehr Schaden gegen Seeschlangen."},
+                {"vfp_buff_ship", "Fester Rumpf"},
+                {"vfp_buff_ship_tip", "Dein Schiff nimmt weniger Schaden, solange du es steuerst."},
+                {"vfp_buff_swim", "Tiefenschwimmer"},
+                {"vfp_buff_swim_tip", "Schneller schwimmen, weniger Ausdauer beim Schwimmen."},
                 {"vfp_fermentbarrel", "Gärfass"},
                 {"vfp_fermentbarrel_desc", "Erweiterung für den Runenkessel. Erhöht die Kochstufe auf 2. In der Nähe des Runenkessels aufstellen."},
                 {"vfp_runedryingrack", "Runen-Trockengestell"},
@@ -1206,6 +1235,14 @@ namespace VikingFoodPlus
                 {"vfp_buff_ghost_tip", "Health regenerates a little faster."},
                 {"vfp_buff_yule", "Yule warmth"},
                 {"vfp_buff_yule_tip", "Slightly less frost damage."},
+                {"vfp_buff_rowing", "Sea legs"},
+                {"vfp_buff_rowing_tip", "Your ship rows faster while you steer."},
+                {"vfp_buff_serpent", "Serpent hunter"},
+                {"vfp_buff_serpent_tip", "More damage against sea serpents."},
+                {"vfp_buff_ship", "Sturdy hull"},
+                {"vfp_buff_ship_tip", "Your ship takes less damage while you steer."},
+                {"vfp_buff_swim", "Deep swimmer"},
+                {"vfp_buff_swim_tip", "Swim faster and use less stamina swimming."},
                 {"vfp_fermentbarrel", "Fermentation Barrel"},
                 {"vfp_fermentbarrel_desc", "Runic Cauldron upgrade. Raises the cooking station level to 2. Place near the Runic Cauldron."},
                 {"vfp_runedryingrack", "Runic Drying Rack"},

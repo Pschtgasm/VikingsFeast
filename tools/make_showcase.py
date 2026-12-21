@@ -15,7 +15,8 @@ def font(name, size):
 TITLE = font('georgiab.ttf', 46); NAME = font('georgiab.ttf', 19); SMALL = font('segoeui.ttf', 16); HEAD = font('georgiab.ttf', 22)
 GOLD = (236, 214, 160); BORDER = (150, 112, 60); GREY = (196, 196, 200)
 BIOME = {'Meadows': (240, 196, 90), 'Black Forest': (150, 200, 110), 'Swamp': (150, 220, 90), 'Mountains': (190, 215, 245),
-         'Plains': (245, 200, 110), 'Mistlands': (215, 150, 245), 'Ashlands': (255, 140, 80), 'Deep North': (140, 200, 255)}
+         'Plains': (245, 200, 110), 'Mistlands': (215, 150, 245), 'Ashlands': (255, 140, 80), 'Deep North': (140, 200, 255),
+         'Ocean': (90, 190, 210)}
 
 def canvas(w, h, title):
     y = np.linspace(0, 1, h)[:, None]
@@ -67,10 +68,11 @@ DISHES = [
     ('Mistlands', [('MagicMushroomCream', 'Magic mushroom cream'), ('AnglerMistSoup', 'Anglerfish mist soup'), ('RoyalMistRagout', 'Royal mist ragout'), ('TickSud', 'Tick broth')]),
     ('Ashlands', [('AsksvinFireRoast', 'Volcanic vulture roast'), ('EmberHerbSoup', 'Ember herb soup'), ('AsksvinEmberFeast', 'Asksvin ember feast')]),
     ('Deep North', [('EternalFrostEssence', 'Essence of eternal frost'), ('MooseBurger', 'Moose burger'), ('NorthernOatPorridge', 'Northern lights oat porridge')]),
+    ('Ocean', [('SaltMeat', "Sailor's salt meat"), ('SerpentSkewers', 'Serpent skewers'), ('ShipsBiscuit', "Ship's biscuit"), ('BonemawRoast', 'Bonemaw roast')]),
 ]
 def food_grid():
     cw, isz, rh = 192, 132, 196
-    w = cw * 8 + 64; h = 120 + 44 + rh * 4 + 20
+    w = cw * len(DISHES) + 64; h = 120 + 44 + rh * 4 + 20
     im, d = canvas(w, h, 'A Feast for Every Biome')
     for c, (biome, dishes) in enumerate(DISHES):
         cx = 32 + cw * c + cw / 2
@@ -80,7 +82,7 @@ def food_grid():
             y = 150 + r * rh
             im.paste(icon(ic, isz), (int(cx - isz / 2), y), icon(ic, isz))
             center_text(d, cx, y + isz + 2, name, SMALL, GREY, cw - 16)
-    im.save(os.path.join(OUT, 'food_showcase_v3.png')); print('food_showcase_v3.png', im.size)
+    im.save(os.path.join(OUT, 'food_showcase_v4.png')); print('food_showcase_v4.png', im.size)
 
 # ---------------------------------------------------------------- Stationen (aus den Modell-Vorschauen geschnitten)
 def fit(tile, maxw, maxh):
@@ -143,7 +145,18 @@ def battle_rations():
         ('Ration_EmberBerryBar', 'Ember berry bar', '25% less fire damage', BIOME['Ashlands']),
         ('Ration_MoosePowerBar', 'Moose power bar', 'Weapon damage +5%', BIOME['Deep North'])], isz=176, cw=190)
 
+def sea_dishes():
+    sea = BIOME['Ocean']
+    row_of_cards('sea_dishes_v2.png', 'Sea Cuisine', [
+        ('SaltMeat', "Sailor's salt meat", 'Row 15% faster', sea),
+        ('SerpentSkewers', 'Serpent skewers', '+15% vs. sea serpents', sea),
+        ('ShipsBiscuit', "Ship's biscuit", 'Ship takes 25% less damage', sea),
+        ('BonemawRoast', 'Bonemaw roast', 'Swim faster, less stamina', sea)], isz=240, cw=310)
+
 if __name__ == '__main__':
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'sea':
+        sea_dishes(); food_grid(); sys.exit()
     stations()
     food_grid()
     row_of_cards('victory_feasts_v2.png', 'Victory Feasts', [
@@ -179,3 +192,4 @@ if __name__ == '__main__':
         ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=200, cw=250)
     battle_rations()
     eitr_dishes()
+    sea_dishes()

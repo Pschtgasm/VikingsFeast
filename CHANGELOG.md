@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0 (Sea cuisine, includes test versions 2.2.3 to 2.2.5)
+- New: **sea cuisine**, four seafarer's dishes without fish, cooked at the Runic Cauldron (2 portions per recipe). Each has a small extra effect that lasts exactly as long as the dish itself and ends as soon as the dish leaves its food slot (for example when vomiting from Pukeberries):
+  - Sailor's salt meat (level 2): 60 health, 20 stamina, 35 min. Raw meat 3, Ocean spice 1, Honey 2. Your ship rows 15% faster while you steer it (paddling; the Rower's keg still boosts the sail).
+  - Serpent skewers (level 2): 76 health, 25 stamina, 25 min. Serpent meat 2, Onion 3, Honey 2. 15% more damage against sea serpents and bonemaw serpents.
+  - Ship's biscuit (level 2): 45 health, 45 stamina, 40 min. Barley flour 4, Honey 2, Cloudberries 2. Your ship takes 25% less damage while you steer it (rocks, waves, capsizing, Ashlands water, monsters).
+  - Bonemaw roast (level 3): 98 health, 30 stamina, 30 min. Bonemaw meat 2, Vineberry clusters 3, Ocean spice 1. Swim 15% faster and use 20% less stamina while swimming.
+  - Hand-painted icons and matching 3D models (salt meat barrel, skewers on a serpent scale, biscuit stack on sailcloth, roast on driftwood). Strengths can be changed in the config (`2 - Food`: SeaRowingBonus, SeaSerpentDamageBonus, SeaShipProtection, SeaSwimSpeed, SeaSwimStamina); `FoodBuffs = false` turns the effects off. Each dish has its own config section (`Dish - <ID>`). Translated into all languages of the mod.
+- README: new sea cuisine image, the dish overview now shows all 33 dishes including a column for the sea cuisine.
+
 ## 2.2.2
 - Cleaner log: removed start-up lines that were only needed while testing (chest and boss lists, drink sound details, per-language statistics). Languages are only reported when texts are missing.
 - The website link and the feedback section of the Thunderstore page now lead to our Discord instead of GitHub.

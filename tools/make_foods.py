@@ -266,12 +266,15 @@ D.MATS.update(V2.MATS)
 # Eitr-Gerichte der fruehen Biome (ab 2.1.1)
 import foods_eitr as VE
 D.MATS.update(VE.MATS)
-for _n, _f in {**V2.DISHES, **VE.DISHES}.items(): globals()[_n] = (lambda f: (lambda: f(new)))(_f)
+# Meeresküche / Seefahrer-Proviant (ab 2.2.3)
+import foods_sea as VS
+D.MATS.update(VS.MATS)
+for _n, _f in {**V2.DISHES, **VE.DISHES, **VS.DISHES}.items(): globals()[_n] = (lambda f: (lambda: f(new)))(_f)
 
 ALL = [BoarHerbRoast, BerryMash, YellowMushroomSoup, DraugrStew, BloodThistleStew, WolfHerbRoast, WolfThistleStew, GoldenBarleyPorridge,
        MagicMushroomCream, AsksvinFireRoast, EmberHerbSoup, HerbFish, ForestFishPan, SwampFishStew, FrostFishRoast, PufferBarleyPan,
        AnglerMistSoup, RoyalMistRagout, AsksvinEmberFeast, EternalFrostEssence, TickSud, HeartyFlatbread, MooseBurger, NorthernOatPorridge,
-       ElfdewBowl, SeeressBrew, WispSoup, MoonfrostIce, ShamanPorridge]
+       ElfdewBowl, SeeressBrew, WispSoup, MoonfrostIce, ShamanPorridge, SaltMeat, SerpentSkewers, ShipsBiscuit, BonemawRoast]
 if __name__ == '__main__':
     T = 220; tiles = []
     for f in ALL:
