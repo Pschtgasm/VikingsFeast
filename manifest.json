@@ -1,8 +1,8 @@
 {
   "name": "VikingsFeast",
-  "version_number": "2.3.0",
+  "version_number": "2.4.0",
   "website_url": "https://discord.gg/USv6carPmZ",
-  "description": "29 Viking-inspired recipes, 8 battle rations, 7 secret recipes with scrolls, 8 victory feasts, 11 meads and mead kegs, 6 animal feeds, 3 seasonal dishes, 3 feast platters, a Runic Cauldron with built-in fire and three upgrades and custom icons.",
+  "description": "33 Viking recipes, 8 battle rations, 7 secret recipes with scrolls, 8 victory feasts, 11 meads and mead kegs, 6 animal feeds, 6 seasonal dishes, 3 feast platters, a Runic Cauldron with built-in fire and three upgrades and custom icons.",
   "dependencies": [
     "ValheimModding-Jotunn-2.30.2"
   ]

@@ -153,10 +153,31 @@ def sea_dishes():
         ('ShipsBiscuit', "Ship's biscuit", 'Ship takes 25% less damage', sea),
         ('BonemawRoast', 'Bonemaw roast', 'Swim faster, less stamina', sea)], isz=240, cw=310)
 
+def yule_dishes():
+    row_of_cards('yule_dishes_v2.png', 'Christmas Dishes', [
+        ('RoastedBeechnuts', 'Candied beechnuts', 'You do not get cold', (240, 196, 90)),
+        ('HoneyGingerbread', 'Honey gingerbread', 'Stamina regen +10%, shared', (245, 170, 90)),
+        ('YuleChicken', 'Stuffed Yule chicken', 'Health regen +10%', (230, 110, 100))], isz=250, cw=400)
+
+def seasonal():
+    yule = (230, 110, 100)
+    row_of_cards('seasonal_feasts_v3.png', 'Seasonal Dishes & Feast Platters', [
+        ('MidsummerCake', 'Midsummer berry cake', 'Midsummer', (240, 196, 90)),
+        ('TurnipGhostSoup', 'Grinning turnip broth', 'Halloween', (255, 160, 70)),
+        ('YuleRoast', 'Yule roast', 'Yule', yule),
+        ('RoastedBeechnuts', 'Candied beechnuts', 'Yule', yule),
+        ('HoneyGingerbread', 'Honey gingerbread', 'Yule', yule),
+        ('YuleChicken', 'Stuffed Yule chicken', 'Yule', yule),
+        ('FeastBog', 'Bog feast', 'Feast platter', BIOME['Swamp']),
+        ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
+        ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=176, cw=190)
+
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == 'sea':
         sea_dishes(); food_grid(); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'yule':
+        yule_dishes(); seasonal(); sys.exit()
     stations()
     food_grid()
     row_of_cards('victory_feasts_v2.png', 'Victory Feasts', [
@@ -183,13 +204,8 @@ if __name__ == '__main__':
         ('Feed_FenrirBite', "Fenrir's bite", '+25% damage', (140, 203, 255)),
         ('Feed_ArmorGrain', 'Armor grain', '25% less damage', (255, 204, 77)),
         ('Feed_EmberShell', 'Ember shell', 'Half fire damage', (255, 122, 51))], isz=200, cw=250)
-    row_of_cards('seasonal_feasts_v2.png', 'Seasonal Dishes & Feast Platters', [
-        ('MidsummerCake', 'Midsummer berry cake', 'Midsummer', (240, 196, 90)),
-        ('TurnipGhostSoup', 'Grinning turnip broth', 'Halloween', (255, 160, 70)),
-        ('YuleRoast', 'Yule roast', 'Yule', (230, 110, 100)),
-        ('FeastBog', 'Bog feast', 'Feast platter', BIOME['Swamp']),
-        ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
-        ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=200, cw=250)
+    seasonal()
+    yule_dishes()
     battle_rations()
     eitr_dishes()
     sea_dishes()

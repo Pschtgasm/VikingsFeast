@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 (Christmas dishes, includes test version 2.3.1)
+- New: **three Christmas dishes** next to the Yule roast, cooked at the Runic Cauldron (2 portions per recipe). Like the other seasonal dishes they can be cooked all year by default, or only during Valheim's Yule event with `AlwaysAvailable = false`. Each has a small effect for 10 minutes:
+  - Candied beechnuts (level 1): 14 health, 44 stamina, 20 min. Beech seeds 8, Honey 4, Raspberries 3. You do not get cold (no help against freezing).
+  - Honey gingerbread (level 2): 48 health, 48 stamina, 25 min. Barley flour 5, Honey 4, Cloudberries 3. Stamina regenerates 10% faster, also for players within 10 m when you eat it.
+  - Stuffed Yule chicken (level 3): 80 health, 26 stamina, 30 min. Chicken meat 2, Onion 4, Cloudberries 3. Health regenerates 10% faster.
+  - Hand-painted icons and matching 3D models. Each dish has its own config section (`Dish - <ID>`); `FoodBuffs = false` turns the effects off. Translated into all languages of the mod.
+- README: new Christmas dishes image, the seasonal overview now shows all six seasonal dishes.
+
 ## 2.3.0 (Sea cuisine, includes test versions 2.2.3 to 2.2.5)
 - New: **sea cuisine**, four seafarer's dishes without fish, cooked at the Runic Cauldron (2 portions per recipe). Each has a small extra effect that lasts exactly as long as the dish itself and ends as soon as the dish leaves its food slot (for example when vomiting from Pukeberries):
   - Sailor's salt meat (level 2): 60 health, 20 stamina, 35 min. Raw meat 3, Ocean spice 1, Honey 2. Your ship rows 15% faster while you steer it (paddling; the Rower's keg still boosts the sail).

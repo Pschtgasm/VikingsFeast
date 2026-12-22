@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.3.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.4.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -86,14 +86,21 @@ namespace VikingFoodPlus
             // Saisongerichte (95-105 % der Valheim-Bestwerte): nur waehrend Valheims Mittsommer-, Halloween- und Julfest-Zeit (siehe Seasons)
             new FoodSpec("MidsummerCake","Mittsommer-Beerenkuchen","Midsummer berry cake","QueensJam",14,45,1,"Raspberry:6,Blueberries:6,Honey:4,Dandelion:3"),
             new FoodSpec("TurnipGhostSoup","Grinsende Rübenbrühe","Grinning turnip broth","TurnipStew",18,54,2,"Turnip:4,Ooze:2,MushroomYellow:2,SpiceForests:1"),
-            new FoodSpec("YuleRoast","Julfest-Braten","Yule roast","CookedDeerMeat",45,14,1,"DeerMeat:3,Raspberry:4,Honey:2,Carrot:2")
+            new FoodSpec("YuleRoast","Julfest-Braten","Yule roast","CookedDeerMeat",45,14,1,"DeerMeat:3,Raspberry:4,Honey:2,Carrot:2"),
+            // Weihnachtsgerichte (ab 2.3.1): eins fuer den Anfang, die Ebenen und die Zeit nach Yagluth (Sonder-Effekte in YuleFood.cs)
+            new FoodSpec("RoastedBeechnuts","Gebrannte Bucheckern","Candied beechnuts","QueensJam",14,44,1,"BeechSeeds:8,Honey:4,Raspberry:3",0,1200,2),
+            new FoodSpec("HoneyGingerbread","Honig-Lebkuchen","Honey gingerbread","QueensJam",48,48,2,"BarleyFlour:5,Honey:4,Cloudberry:3",0,1500,3),
+            new FoodSpec("YuleChicken","Gefülltes Julhuhn","Stuffed Yule chicken","QueensJam",80,26,3,"ChickenMeat:2,Onion:4,Cloudberry:3",0,1800,4)
         };
 
         // Saison je Gericht: Schluesselwoerter der passenden Vanilla-SeasonalItemGroup
         private static readonly Dictionary<string, string[]> Seasons = new Dictionary<string, string[]> {
             {"MidsummerCake",   new[] { "maypole", "midsummer" }},
             {"TurnipGhostSoup", new[] { "pointy", "jack", "halloween", "pumpkin" }},
-            {"YuleRoast",       new[] { "xmas", "yule", "christmas", "mistletoe", "garland", "gift" }}
+            {"YuleRoast",       new[] { "xmas", "yule", "christmas", "mistletoe", "garland", "gift" }},
+            {"RoastedBeechnuts", new[] { "xmas", "yule", "christmas", "mistletoe", "garland", "gift" }},
+            {"HoneyGingerbread", new[] { "xmas", "yule", "christmas", "mistletoe", "garland", "gift" }},
+            {"YuleChicken", new[] { "xmas", "yule", "christmas", "mistletoe", "garland", "gift" }}
         };
 
         // Eigene Beschreibung je Gericht im Valheim-Stil (kurz): Id -> { Deutsch, Englisch }
@@ -124,6 +131,9 @@ namespace VikingFoodPlus
             {"MidsummerCake", new[] { "Schmeckt nach langen Tagen und kurzen Nächten.", "Tastes of long days and short nights." }},
             {"TurnipGhostSoup", new[] { "Die Rübe grinst zurück.", "The turnip grins back." }},
             {"YuleRoast", new[] { "Ein Festbraten für die längste Nacht des Jahres.", "A feast roast for the longest night of the year." }},
+            {"RoastedBeechnuts", new[] { "Eine Tüte voll Knistern für kalte Nächte.\nWärmt 10 Minuten: keine Kälte. Gegen Eiseskälte hilft es nicht.", "A bag full of crackle for cold nights.\nWarms you for 10 minutes: no cold. Does not help against freezing." }},
+            {"HoneyGingerbread", new[] { "Wer teilt, bekommt den Julbock.\n10 Minuten: Ausdauer erholt sich 10 % schneller, auch bei Mitspielern in deiner Nähe.", "Share it and you get the ram.\n10 minutes: stamina regenerates 10 % faster, for players near you too." }},
+            {"YuleChicken", new[] { "Es wollte zum Julfest eingeladen werden. Nun ja.\n10 Minuten: Leben erholt sich 10 % schneller.", "It wanted to be invited to the Yule feast. Well.\n10 minutes: health regenerates 10 % faster." }},
             {"ElfdewBowl", new[] { "Ein Schluck, und die Finger kribbeln.", "One sip and your fingers tingle." }},
             {"SeeressBrew", new[] { "Er sieht dich an. Sieh nicht zurück.", "It looks at you. Don't look back." }},
             {"WispSoup", new[] { "Folge nicht dem Licht. Iss es.", "Don't follow the light. Eat it." }},
@@ -146,7 +156,10 @@ namespace VikingFoodPlus
             {"NorthernOatPorridge", new BuffSpec("north",  null,     1.1f, 0f)},
             {"MidsummerCake",       new BuffSpec("summer", null,     1.1f, 0f)},
             {"TurnipGhostSoup",     new BuffSpec("ghost",  null,     0f,   0f, 1.1f)},
-            {"YuleRoast",           new BuffSpec("yule",   "Frost",  0f,   0f)}
+            {"YuleRoast",           new BuffSpec("yule",   "Frost",  0f,   0f)},
+            {"RoastedBeechnuts",    new BuffSpec("warm",   null,     0f,   0f)},
+            {"HoneyGingerbread",    new BuffSpec("joy",    null,     1.1f, 0f)},
+            {"YuleChicken",         new BuffSpec("feast",  null,     0f,   0f, 1.1f)}
         };
         private const float BuffDuration = 600f;
 
@@ -206,7 +219,7 @@ namespace VikingFoodPlus
                 new ConfigDescription("Wo die Festmahl-Platten hergestellt werden: PrepTable = Zubereitungstisch (wie in Valheim), RuneCauldron = Runenkessel (Stufe 2/3/4). Neustart noetig.",
                 new AcceptableValueList<string>("PrepTable", "RuneCauldron")));
             seasonalEnabled = Config.Bind(SecSeasonal, "Enabled", true,
-                "Saisongerichte (Mittsommer-Beerenkuchen, Grinsende Rübenbrühe, Julfest-Braten). Neustart noetig.");
+                "Saisongerichte (Mittsommer-Beerenkuchen, Grinsende Rübenbrühe, Julfest-Braten, Gebrannte Bucheckern, Honig-Lebkuchen, Gefülltes Julhuhn). Neustart noetig.");
             seasonalAlways = Config.Bind(SecSeasonal, "AlwaysAvailable", true,
                 "true = Saisongerichte das ganze Jahr kochbar (Standard). false = nur waehrend Valheims Mittsommer-, Halloween- und Julfest-Zeit. Neustart noetig.");
             BindDrinkConfig();
@@ -222,6 +235,7 @@ namespace VikingFoodPlus
             if (victoryEnabled.Value) ApplyVictoryPatches();
             if (rationsEnabled.Value) ApplyRationPatches();
             if (foodBuffs.Value) ApplySeaPatches();
+            if (foodBuffs.Value && seasonalEnabled.Value) ApplyYulePatches();
             RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value || rationsEnabled.Value) && recipeGroups.Value;
             ApplyRecipeGroups();   // Gruppen und/oder Sortier-Knoepfe (beides per Config abschaltbar)
             ItemManager.OnItemsRegistered += AssignSeasonalRecipes;
@@ -282,7 +296,7 @@ namespace VikingFoodPlus
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.3.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.4.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -984,7 +998,7 @@ namespace VikingFoodPlus
                 {
                     Sprite icon = shared.m_icons != null && shared.m_icons.Length > 0 ? shared.m_icons[0] : null;
                     var effect = CreateBuff(food.Id, buff, icon);
-                    if (effect != null) shared.m_consumeStatusEffect = effect;
+                    if (effect != null) { shared.m_consumeStatusEffect = effect; RememberYuleEffect(food.Id, effect); }
                 }
                 catch (Exception ex) { Logger.LogWarning("Effekt " + food.Id + ": " + ex.Message); }
             }
@@ -1196,6 +1210,12 @@ namespace VikingFoodPlus
                 {"vfp_buff_ghost_tip", "Leben erholt sich etwas schneller."},
                 {"vfp_buff_yule", "Julwärme"},
                 {"vfp_buff_yule_tip", "Etwas weniger Frostschaden."},
+                {"vfp_buff_warm", "Warm von innen"},
+                {"vfp_buff_warm_tip", "Dir wird nicht kalt. Eiseskälte bleibt gefährlich."},
+                {"vfp_buff_joy", "Julfreude"},
+                {"vfp_buff_joy_tip", "Ausdauer erholt sich etwas schneller."},
+                {"vfp_buff_feast", "Festschmaus"},
+                {"vfp_buff_feast_tip", "Leben erholt sich etwas schneller."},
                 {"vfp_buff_rowing", "Seebeine"},
                 {"vfp_buff_rowing_tip", "Dein Schiff rudert schneller, solange du es steuerst."},
                 {"vfp_buff_serpent", "Schlangenjäger"},
@@ -1235,6 +1255,12 @@ namespace VikingFoodPlus
                 {"vfp_buff_ghost_tip", "Health regenerates a little faster."},
                 {"vfp_buff_yule", "Yule warmth"},
                 {"vfp_buff_yule_tip", "Slightly less frost damage."},
+                {"vfp_buff_warm", "Warm inside"},
+                {"vfp_buff_warm_tip", "You do not get cold. Freezing is still dangerous."},
+                {"vfp_buff_joy", "Yule joy"},
+                {"vfp_buff_joy_tip", "Stamina regenerates a little faster."},
+                {"vfp_buff_feast", "Festive feast"},
+                {"vfp_buff_feast_tip", "Health regenerates a little faster."},
                 {"vfp_buff_rowing", "Sea legs"},
                 {"vfp_buff_rowing_tip", "Your ship rows faster while you steer."},
                 {"vfp_buff_serpent", "Serpent hunter"},

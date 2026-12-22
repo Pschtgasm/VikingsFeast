@@ -336,3 +336,15 @@ vfp_buff_ship	Sturdy hull	Крепкий корпус
 vfp_buff_ship_tip	Your ship takes less damage while you steer.	Твой корабль получает меньше урона, пока ты у руля.
 vfp_buff_swim	Deep swimmer	Глубинный пловец
 vfp_buff_swim_tip	Swim faster and use less stamina swimming.	Плаваешь быстрее и тратишь меньше выносливости.
+vfp_roastedbeechnuts	Candied beechnuts	Засахаренные буковые орешки
+vfp_roastedbeechnuts_desc	A bag full of crackle for cold nights.\nWarms you for 10 minutes: no cold. Does not help against freezing.	Кулёк, полный хруста, для холодных ночей.\nСогревает 10 минут: вам не холодно. От мороза не спасает.
+vfp_honeygingerbread	Honey gingerbread	Медовый пряник
+vfp_honeygingerbread_desc	Share it and you get the ram.\n10 minutes: stamina regenerates 10 % faster, for players near you too.	Поделись — и получишь барана.\n10 минут: выносливость восстанавливается на 10 % быстрее, в том числе у игроков рядом с вами.
+vfp_yulechicken	Stuffed Yule chicken	Фаршированная йольская курица
+vfp_yulechicken_desc	It wanted to be invited to the Yule feast. Well.\n10 minutes: health regenerates 10 % faster.	Она хотела, чтобы её пригласили на Йоль. Что ж.\n10 минут: здоровье восстанавливается на 10 % быстрее.
+vfp_buff_warm	Warm inside	Тепло изнутри
+vfp_buff_warm_tip	You do not get cold. Freezing is still dangerous.	Вам не холодно. Мороз по-прежнему опасен.
+vfp_buff_joy	Yule joy	Йольская радость
+vfp_buff_joy_tip	Stamina regenerates a little faster.	Выносливость восстанавливается чуть быстрее.
+vfp_buff_feast	Festive feast	Праздничный пир
+vfp_buff_feast_tip	Health regenerates a little faster.	Здоровье восстанавливается чуть быстрее.

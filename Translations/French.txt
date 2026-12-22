@@ -336,3 +336,15 @@ vfp_buff_ship	Sturdy hull	Coque solide
 vfp_buff_ship_tip	Your ship takes less damage while you steer.	Ton navire subit moins de dégâts pendant que tu le pilotes.
 vfp_buff_swim	Deep swimmer	Nageur des profondeurs
 vfp_buff_swim_tip	Swim faster and use less stamina swimming.	Nage plus vite et use moins d'endurance en nageant.
+vfp_roastedbeechnuts	Candied beechnuts	Faînes caramélisées
+vfp_roastedbeechnuts_desc	A bag full of crackle for cold nights.\nWarms you for 10 minutes: no cold. Does not help against freezing.	Un cornet plein de croquant pour les nuits froides.\nRéchauffe pendant 10 minutes : plus de froid. N'aide pas contre le gel.
+vfp_honeygingerbread	Honey gingerbread	Pain d'épices au miel
+vfp_honeygingerbread_desc	Share it and you get the ram.\n10 minutes: stamina regenerates 10 % faster, for players near you too.	Partage-le et le bélier est à toi.\n10 minutes : l'endurance se régénère 10 % plus vite, aussi pour les joueurs près de toi.
+vfp_yulechicken	Stuffed Yule chicken	Poulet de Yule farci
+vfp_yulechicken_desc	It wanted to be invited to the Yule feast. Well.\n10 minutes: health regenerates 10 % faster.	Il voulait être invité à la fête de Yule. Eh bien.\n10 minutes : la santé se régénère 10 % plus vite.
+vfp_buff_warm	Warm inside	Chaleur intérieure
+vfp_buff_warm_tip	You do not get cold. Freezing is still dangerous.	Tu n'as pas froid. Le gel reste dangereux.
+vfp_buff_joy	Yule joy	Joie de Yule
+vfp_buff_joy_tip	Stamina regenerates a little faster.	L'endurance se régénère un peu plus vite.
+vfp_buff_feast	Festive feast	Festin de fête
+vfp_buff_feast_tip	Health regenerates a little faster.	La santé se régénère un peu plus vite.

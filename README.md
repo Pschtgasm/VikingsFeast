@@ -2,7 +2,7 @@
 
 💬 **Join our Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – questions, problems, wishes and sneak peeks of new content.
 
-**33 hand-crafted Viking dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
+**33 hand-crafted Viking dishes, 6 seasonal dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
@@ -33,6 +33,20 @@ This is the support repository for **Viking Feast**.
 | Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
 [Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+
+---
+
+## 🆕 New in 2.4: Christmas dishes
+
+![Christmas Dishes](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/yule_dishes_v2.png)
+
+Three festive dishes join the Yule roast at the Runic Cauldron, each with a small effect for 10 minutes: **Candied beechnuts** keep you from getting cold at night (they do not help against freezing in the mountains), **Honey gingerbread** makes stamina regenerate 10% faster for you and all players within 10 m when you eat it, and the **Stuffed Yule chicken** makes health regenerate 10% faster. Like all seasonal dishes they can be cooked all year by default, or only during Valheim's Yule event (`AlwaysAvailable = false`).
+
+| Dish | ❤️ Health | ⚡ Stamina | ⏱️ Duration | Lvl | Ingredients | Effect (10 min) |
+|---|:-:|:-:|:-:|:-:|---|---|
+| Candied Beechnuts | 14 | 44 | 20 min | 1 | Beech seeds 8, Honey 4, Raspberries 3 | You do not get cold |
+| Honey Gingerbread | 48 | 48 | 25 min | 2 | Barley flour 5, Honey 4, Cloudberries 3 | Stamina regeneration +10%, also for players within 10 m |
+| Stuffed Yule Chicken | 80 | 26 | 30 min | 3 | Chicken meat 2, Onion 4, Cloudberries 3 | Health regeneration +10% |
 
 ---
 
@@ -98,7 +112,7 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 
 ## ✨ Features
 
-- **33 new recipes** plus **3 seasonal dishes** for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **33 new recipes** plus **6 seasonal dishes** *(3 Christmas dishes new in 2.4.0)* for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
 - **4 sea dishes** *(new in 2.3.0)*: seafarer's food without fish. Row faster, protect your ship, hunt sea serpents or swim further, for as long as the dish lasts
 - **5 eitr dishes for the early biomes** *(new in 2.2.0)*: one each from the Meadows to the Plains, for magic mods and staffs brought from another world
 - **8 battle rations** *(new in 2.1.0)*: small bars and bites, one per biome, that do not use a food slot. A little health and stamina at once, then a small bonus for 5 minutes, one ration at a time
@@ -113,7 +127,7 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 - **Fermentation Barrel** brews mead too: no roof needed, shows its state and the remaining time
 - **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Battle rations**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
 - **Hand-painted Valheim-style icons** for every dish, feast, animal feed, drink and station, and **3D models built after them**: every dish sits in its own carved bowl, clay pot, iron pan or on a carved board with the real ingredients; feast platters and victory feasts lying on the ground show their dishes (victory feasts with the boss trophy)
-- **Small food effects**: 5 dishes give a mild extra effect for 10 minutes, the 4 sea dishes a seafaring effect for as long as the dish lasts
+- **Small food effects**: 5 dishes give a mild extra effect for 10 minutes, the 4 sea dishes a seafaring effect for as long as the dish lasts, and every seasonal dish has its own small effect too
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
 - **Fully configurable**: values, ingredients, portions, effects, stations and much more
 - **8 languages:** English, German, Russian, Spanish, Portuguese, French, Polish and Chinese, with a config option to choose the language of the mod texts *(Portuguese, French, Polish and Chinese new in 1.8.2)*
@@ -207,17 +221,20 @@ Every dish makes **two portions** by default.
 | Ship's Biscuit | 45 | 45 | 40 min | 2 | Barley flour 4, Honey 2, Cloudberries 2 | Ship takes 25% less damage while you steer |
 | Bonemaw Roast | 98 | 30 | 30 min | 3 | Bonemaw meat 2, Vineberry cluster 3, Ocean spice 1 | Swim 15% faster, 20% less swim stamina |
 
-### 🎉 Seasonal *(only during Valheim's Midsummer, Halloween and Yule events)*
+### 🎉 Seasonal *(for Valheim's Midsummer, Halloween and Yule events)*
 
-![Seasonal Feasts](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/seasonal_feasts_v2.png)
+![Seasonal Feasts](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/seasonal_feasts_v3.png)
 
 | Dish | ❤️ Health | ⚡ Stamina | 🔮 Eitr | Lvl | Ingredients |
 |---|:-:|:-:|:-:|:-:|---|
 | Midsummer Berry Cake | 14 | 45 | – | 1 | Raspberries 6, Blueberries 6, Honey 4, Dandelion 3 |
 | Grinning Turnip Broth | 18 | 54 | – | 2 | Turnip 4, Ooze 2, Yellow mushroom 2, Woodland herb blend 1 |
 | Yule Roast | 45 | 14 | – | 1 | Deer meat 3, Raspberries 4, Honey 2, Carrot 2 |
+| Candied Beechnuts | 14 | 44 | – | 1 | Beech seeds 8, Honey 4, Raspberries 3 |
+| Honey Gingerbread | 48 | 48 | – | 2 | Barley flour 5, Honey 4, Cloudberries 3 |
+| Stuffed Yule Chicken | 80 | 26 | – | 3 | Chicken meat 2, Onion 4, Cloudberries 3 |
 
-The seasonal dishes appear at the Runic Cauldron together with Valheim's own seasonal content and disappear again when the event ends. Dishes you have already cooked stay edible. With `[Seasonal] AlwaysAvailable = true` they can be cooked all year.
+By default the seasonal dishes can be cooked all year. With `AlwaysAvailable = false` (section `5 - Seasonal`) they appear at the Runic Cauldron together with Valheim's own seasonal content and disappear again when the event ends. Dishes you have already cooked stay edible.
 
 ### 🍖 Feast platters
 Made at the **Food Preparation Table** (or the Runic Cauldron, see config) and placed with the vanilla **Serving Tray**. Everyone at the table can eat: 10 servings, 50 minutes each. Unlike the balanced vanilla feasts, each platter has a focus: Bog Feast health, Golden Harvest Table stamina, Northern Lights Banquet eitr.
@@ -239,6 +256,9 @@ Made at the **Food Preparation Table** (or the Runic Cauldron, see config) and p
 | Midsummer Berry Cake 🎉 | Stamina regeneration +10 % |
 | Grinning Turnip Broth 🎉 | Health regeneration +10 % |
 | Yule Roast 🎉 | Slightly less frost damage (−25 %) |
+| Candied Beechnuts 🎉 | You do not get cold (no help against freezing) |
+| Honey Gingerbread 🎉 | Stamina regeneration +10 %, also for players within 10 m when you eat it |
+| Stuffed Yule Chicken 🎉 | Health regeneration +10 % |
 
 The effects are intentionally weaker than vanilla resistance meads and can be switched off in the config.
 
@@ -420,6 +440,8 @@ Multiplayer: install the mod on **all clients and the server**.
 
 ## 🇩🇪 Deutsch
 
+**Neu in 2.4: Weihnachtsgerichte.** Drei neue Saisongerichte neben dem Julfest-Braten, jedes mit einem kleinen Effekt für 10 Minuten: **Gebrannte Bucheckern** (nachts wird dir nicht kalt, gegen Eiseskälte in den Bergen helfen sie nicht), **Honig-Lebkuchen** (Ausdauer erholt sich 10 % schneller, auch bei allen Mitspielern im Umkreis von 10 m, wenn du ihn isst) und **Gefülltes Julhuhn** (Leben erholt sich 10 % schneller). Sie sind das ganze Jahr kochbar, mit `AlwaysAvailable = false` nur zu Valheims Julfest.
+
 **Neu in 2.3: Meeresküche.** Vier Seefahrer-Gerichte ohne Fisch am Runenkessel, jedes mit einem kleinen Effekt, der genau so lange wirkt wie das Gericht: **Pökelfleisch** (Schiff rudert 15 % schneller, solange du steuerst), **Seeschlangen-Spieße** (15 % mehr Schaden gegen Seeschlangen und Knochenschlund-Schlangen), **Schiffszwieback** (Schiff nimmt 25 % weniger Schaden, solange du steuerst) und **Knochenschlund-Braten** (15 % schneller schwimmen, 20 % weniger Ausdauer beim Schwimmen). Die Stärke lässt sich in der Config einstellen.
 
 **Neu in 2.2: Eitr-Gerichte für die frühen Biome.** Fünf leuchtende Gerichte am Runenkessel, je eins für Wiesen, Schwarzwald, Sumpf, Berge und Ebenen: Alfentau-Schale (25 Eitr), Seherinnen-Sud (40), Irrlicht-Suppe (50), Mondfrost-Beereneis (60) und Schamanen-Grütze (70). Sie geben wenig Leben und Ausdauer und bleiben unter den Gerichten der Nebellande. Gedacht sind sie für alle, die Magie-Mods nutzen oder einen Stab aus einer anderen Welt mitbringen, denn in Valheim selbst gibt es vor den Nebellanden keine Magie.
@@ -444,7 +466,7 @@ Multiplayer: install the mod on **all clients and the server**.
 
 **Neu in 1.5.0: 11 Getränke.** 7 Einzelmets aus Metkessel und Fermenter (zum Beispiel Fischerbräu, Gärtnermet oder Galdr-Met) und 4 Metfässchen für Gruppen aus Runenkessel und Gärfass, die man mit dem Servierbrett aufstellt (Schildbrüder-Met, Schlachtruf-Met, Skaldenbräu, Ruderer-Fass). Jedes Getränk hat einen kleinen Effekt, den es in Valheim so nicht gibt. Höchstens 2 Getränke wirken gleichzeitig. Am Runenkessel sind die Rezepte in die aufklappbaren Gruppen **Essen** und **Met** sortiert, und die Gerichte lassen sich per Klick nach Gesundheit, Ausdauer oder Eitr ordnen.
 
-Dazu kommen drei Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle; alle Gerichte, Festmahle, Tierfutter und Getränke haben gemalte Icons im Valheim-Stil, und die Gerichte haben eigene 3D-Modelle nach diesen Icons. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett in 8 Sprachen übersetzt: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Französisch, Polnisch und Chinesisch.
+Dazu kommen sechs Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei Festmahl-Platten für Gruppen (Moorschmaus, Goldene Erntetafel, Nordlicht-Festtafel). Fünf Gerichte geben zusätzlich einen kleinen Effekt für 10 Minuten, etwa etwas Frost- oder Feuerschutz. Alle Bauteile haben eigene 3D-Modelle; alle Gerichte, Festmahle, Tierfutter und Getränke haben gemalte Icons im Valheim-Stil, und die Gerichte haben eigene 3D-Modelle nach diesen Icons. Werte, Zutaten, Portionen und Stationen lassen sich in der Config anpassen. Der Mod ist komplett in 8 Sprachen übersetzt: Deutsch, Englisch, Russisch, Spanisch, Portugiesisch, Französisch, Polnisch und Chinesisch.
 
 ---
 

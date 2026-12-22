@@ -336,3 +336,15 @@ vfp_buff_ship	Sturdy hull	坚固船体
 vfp_buff_ship_tip	Your ship takes less damage while you steer.	你掌舵时船受到的伤害更少。
 vfp_buff_swim	Deep swimmer	深海泳者
 vfp_buff_swim_tip	Swim faster and use less stamina swimming.	游得更快，游泳消耗更少耐力。
+vfp_roastedbeechnuts	Candied beechnuts	焦糖山毛榉坚果
+vfp_roastedbeechnuts_desc	A bag full of crackle for cold nights.\nWarms you for 10 minutes: no cold. Does not help against freezing.	一整袋香脆，献给寒冷的夜晚。\n温暖 10 分钟：不会感到寒冷。无法抵御冰冻。
+vfp_honeygingerbread	Honey gingerbread	蜂蜜姜饼
+vfp_honeygingerbread_desc	Share it and you get the ram.\n10 minutes: stamina regenerates 10 % faster, for players near you too.	愿意分享的人，能得到那只公羊。\n10 分钟：耐力恢复速度提高 10 %，附近的玩家同样有效。
+vfp_yulechicken	Stuffed Yule chicken	填馅冬至烤鸡
+vfp_yulechicken_desc	It wanted to be invited to the Yule feast. Well.\n10 minutes: health regenerates 10 % faster.	它本想受邀参加冬至宴会。好吧。\n10 分钟：生命恢复速度提高 10 %。
+vfp_buff_warm	Warm inside	由内而暖
+vfp_buff_warm_tip	You do not get cold. Freezing is still dangerous.	你不会感到寒冷。冰冻依然危险。
+vfp_buff_joy	Yule joy	冬至之乐
+vfp_buff_joy_tip	Stamina regenerates a little faster.	耐力恢复得稍快一些。
+vfp_buff_feast	Festive feast	节日盛宴
+vfp_buff_feast_tip	Health regenerates a little faster.	生命恢复得稍快一些。
