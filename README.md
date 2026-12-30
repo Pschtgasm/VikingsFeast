@@ -2,13 +2,15 @@
 
 💬 **Join our Discord – Valheim Mods - Team Pscht:** [discord.gg/USv6carPmZ](https://discord.gg/USv6carPmZ) – questions, problems, wishes and sneak peeks of new content.
 
-**33 hand-crafted Viking dishes, 6 seasonal dishes, 8 victory feasts, 8 battle rations, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
+**33 hand-crafted Viking dishes, 6 seasonal dishes, 8 victory feasts, 8 battle rations, 8 lures, 11 meads, 6 animal feeds, a Runic Cauldron that grows with your journey, and three station upgrades with fully custom 3D models.**
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
 ![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_v2.png)
 
 ---
+
+![What's in the Mod](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/overview_v2.png)
 
 ## 🛠️ Support
 
@@ -33,6 +35,38 @@ This is the support repository for **Viking Feast**.
 | Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
 [Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+
+---
+
+## 🆕 New in 2.5: Lures and the set table
+
+![Lures](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/lures_v2.png)
+
+**Eight lures, one per biome**, made at the Runic Cauldron (group **Lures**, 3 per recipe). Use one to throw it: matching creatures within 20 m drop everything, even in combat, run to it and eat for a few seconds. Up to 3 creatures follow one lure, and a hit ends the distraction.
+
+- **Something always bites:** if fewer than 2 matching creatures are nearby, more appear until there are 2 to 3. Only in the lure's own biome and never in dungeons.
+- **Three tiers:** tier I attracts creatures without a star, tier II up to one star, tier III any number of stars. An upgrade costs 3 lures of the tier below and a trophy; tier III also needs the boss of the biome defeated.
+- **Bosses never take the bait**, and tamed animals ignore it. There are 30 seconds between two throws.
+
+| Lure | Biome | Lvl | Ingredients (tier I, makes 3) | Attracts | Tier II | Tier III | Boss for tier III |
+|---|---|:-:|---|---|---|---|---|
+| Game lure | Meadows | 1 | Raspberries 4, Dandelion 3, Honey 1 | Deer, boars, necks | Deer trophy | Boar trophy | Eikthyr |
+| Forest lure | Black Forest | 1 | Yellow mushroom 3, Blueberries 3, Greydwarf eye 1 | Greydwarfs, trolls, bears | Greydwarf trophy | Troll trophy | The Elder |
+| Blood lure | Swamp | 2 | Entrails 2, Bloodbag 1, Raw meat 1 | Draugr | Draugr trophy | Draugr elite trophy | Bonemass |
+| Wolf lure | Mountains | 2 | Wolf meat 2, Blueberries 2, Freeze gland 1 | Wolves, fenrings | Wolf trophy | Fenring trophy | Moder |
+| Fuling cake | Plains | 2 | Barley flour 2, Cloudberries 3, Honey 1 | Fulings | Fuling trophy | Fuling berserker trophy | Yagluth |
+| Crawler lure | Mistlands | 3 | Sap 1, Magecap 2, Bloodbag 1 | Seekers, seeker broods, ticks | Seeker trophy | Seeker soldier trophy | The Queen |
+| Ember lure | Ashlands | 3 | Volture meat 1, Vineberry clusters 2, Smoke puff 1 | Asksvins, charred | Asksvin trophy | Charred warrior trophy | Fader |
+| Frost lure | Deep North | 4 | Oats 2, Lingonberries 3, Honey 1 | Moose, frozen greydwarfs, northern fulings | Fuling trophy | Moose trophy | Kall Fimbulbringer |
+
+Tier II and III each cost 3 lures of the tier below plus the trophy.
+
+![The Set Table](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/set_table_v2.png)
+
+**Set table:** place all 33 dishes, 6 seasonal dishes and 7 secret recipes one by one with the **Serving Tray** (own tab **Viking Feast**) and eat straight from the table with **E**.
+
+- **Comfort:** 3 different dishes on the table give +1 comfort under a roof, 6 give +2.
+- **Table companion:** a dish eaten from a table with at least 3 different dishes lasts 10% longer.
 
 ---
 
@@ -113,6 +147,8 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 ## ✨ Features
 
 - **33 new recipes** plus **6 seasonal dishes** *(3 Christmas dishes new in 2.4.0)* for Valheim's Midsummer, Halloween and Yule events, covering Meadows, Black Forest, Swamp, Mountains, Plains, Mistlands, Ashlands and the Deep North
+- **8 lures** *(new in 2.5.0)*: one per biome, in three tiers. Throw one to distract enemies in a fight or to call the creatures you are looking for
+- **Set table** *(new in 2.5.0)*: place 46 dishes one by one with the Serving Tray, eat from the table and get more comfort
 - **4 sea dishes** *(new in 2.3.0)*: seafarer's food without fish. Row faster, protect your ship, hunt sea serpents or swim further, for as long as the dish lasts
 - **5 eitr dishes for the early biomes** *(new in 2.2.0)*: one each from the Meadows to the Plains, for magic mods and staffs brought from another world
 - **8 battle rations** *(new in 2.1.0)*: small bars and bites, one per biome, that do not use a food slot. A little health and stamina at once, then a small bonus for 5 minutes, one ration at a time
@@ -125,7 +161,7 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 - **Four visual stages**: the cauldron changes its look with every upgrade (Standard → Swamp → Mistlands → Deep North), each with its own decorations and glowing rune: boar head, dead tree, Seeker, snowflake
 - **Three station upgrades**, each with its own custom model that also changes with the cauldron stage: a lying Fermentation Barrel on a trestle, a tall Drying Rack full of herbs and an Ice Distillery with copper still and cooling coil
 - **Fermentation Barrel** brews mead too: no roof needed, shows its state and the remaining time
-- **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Battle rations**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
+- **Tidy cooking menu**: at the Runic Cauldron the recipes are split into the collapsible groups **Food**, **Secret recipes**, **Victory feasts**, **Battle rations**, **Lures**, **Animal feed** and **Mead**. Three potions at the top right sort the dishes by health, stamina or eitr (also at other stations if you like, see config)
 - **Hand-painted Valheim-style icons** for every dish, feast, animal feed, drink and station, and **3D models built after them**: every dish sits in its own carved bowl, clay pot, iron pan or on a carved board with the real ingredients; feast platters and victory feasts lying on the ground show their dishes (victory feasts with the boss trophy)
 - **Small food effects**: 5 dishes give a mild extra effect for 10 minutes, the 4 sea dishes a seafaring effect for as long as the dish lasts, and every seasonal dish has its own small effect too
 - **Hearty Flatbread**: prepare the dough at the Runic Cauldron, then bake it in the vanilla oven
@@ -150,9 +186,12 @@ Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire
 
 ## 🍲 Recipes
 
-![Food Showcase](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/food_showcase_v4.png)
+![Dishes from the Meadows to the Plains](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/dishes_early_v2.png)
 
-📊 **Sortable recipe sheet** with all dishes, drinks and feeds plus a list of every ingredient: [Recipe sheet](https://claude.ai/artifact/HViqJptevjZptkcLeBPn3C)
+![Dishes from the Mistlands to the Deep North and the sea](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/dishes_late_v2.png)
+
+
+📊 **Sortable recipe sheet** with all dishes, drinks and feeds plus a list of every ingredient: [Recipe sheet](https://pschtgasm.github.io/VikingsFeast/)
 
 Every dish makes **two portions** by default.
 
@@ -333,7 +372,7 @@ No secret dish is stronger in total than the best Valheim food of its biome; the
 
 ## 🍺 Drinks *(new in 1.5.0)*
 
-![Drinks](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/drinks_showcase.png)
+![Drinks](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/drinks_v2.png)
 
 Small meads with useful effects that Valheim does not have. They don't take a food slot and are meant to complement the vanilla meads, not replace them. **At most 2 drinks** can be active at the same time; drinking a third ends the oldest.
 
@@ -409,11 +448,19 @@ Ferments mead like the vanilla Fermenter, but **without a roof**. You can see wh
 **8 - Battle Rations**
 - Battle rations on/off (`Enabled`), duration (`Duration`, default `300` s), amount per recipe (`Yield`, default `3`) and station (`CraftAt`: `RuneCauldron` or `RuneCauldronAndWorkbench`)
 
+**9 - Set Table**
+- Set table on/off (`Enabled`), comfort on/off (`ComfortEnabled`), different dishes needed for +1 and +2 comfort (`DishesForComfort1`, `DishesForComfort2`), radius (`ComfortRadius`) and longer duration when eating from the table (`TableDurationBonus`)
+
+**10 - Lures**
+- Lures on/off (`Enabled`), radius (`Radius`, default `20` m), eating time (`EatSeconds`), creatures per lure (`MaxCreatures`, default `3`), how long they stay full (`FullSeconds`), pause between two throws (`ThrowCooldown`, default `30` s) and use in combat (`WorksInCombat`)
+- Creatures that appear when too few are nearby (`SpawnIfNoneNearby`, `SpawnMin`, `SpawnMax`), tier III only after the boss kill (`Tier3NeedsBoss`), amount per recipe (`Yield`) and lures per upgrade (`LuresPerUpgrade`)
+
 **Single dishes and drinks** (at the end of the file)
 - `Dish - <ID>`: on/off, health, stamina, eitr, duration, regen, ingredients (`Prefab:count`), portions
 - `Drink - <ID>`: on/off, ingredients, effect strength, duration
 - `Secret - <ID>`: on/off, values, ingredients, portions, chests (`LootChests`), trader (`SoldBy`) and boss key (`SoldAfterBoss`)
 - `Feed - <ID>`: on/off, ingredients, portions
+- `Lure - <ID>`: on/off, ingredients, creatures with their weight (`Prefab:weight`) and the trophies for tier II and III
 - `Ration - <ID>`: on/off, ingredients, instant health/stamina/eitr (`InstantHealth`, `InstantStamina`, `InstantEitr`) and bonus strength (`Bonus`)
 - `Victory - <Boss>`: on/off, ingredients, position of the trophy on the platter (`TrophyTurn`, `TrophyTilt`, `TrophySize`, `TrophyHeight`, `TrophyBack`, `TrophySide`)
 
@@ -439,6 +486,8 @@ Multiplayer: install the mod on **all clients and the server**.
 ---
 
 ## 🇩🇪 Deutsch
+
+**Neu in 2.5: Köder und gedeckte Tafel.** Acht **Köder** am Runenkessel (Gruppe **Köder**, 3 Stück pro Rezept), einer pro Biom: Wildköder, Waldköder, Blutköder, Wolfsköder, Goblinkuchen, Krabbelköder, Glutköder und Frostköder. Einmal geworfen, lassen passende Kreaturen im Umkreis von 20 m alles stehen, auch mitten im Kampf, und fressen ein paar Sekunden. Sind weniger als 2 in der Nähe, kommen weitere dazu, bis es 2 bis 3 sind, aber nur im passenden Biom. Stufe I lockt Kreaturen ohne Stern, Stufe II bis 1 Stern, Stufe III beliebig viele. Aufwerten kostet 3 Köder und eine Trophäe, Stufe III gibt es erst nach dem Bosssieg. Bosse beißen nie an. Mit der **gedeckten Tafel** stellst du 46 Gerichte einzeln mit dem Servierbrett auf und isst direkt vom Tisch: 3 verschiedene Gerichte geben unter einem Dach +1 Komfort, 6 geben +2, und ab 3 verschiedenen hält das Gericht 10 % länger.
 
 **Neu in 2.4: Weihnachtsgerichte.** Drei neue Saisongerichte neben dem Julfest-Braten, jedes mit einem kleinen Effekt für 10 Minuten: **Gebrannte Bucheckern** (nachts wird dir nicht kalt, gegen Eiseskälte in den Bergen helfen sie nicht), **Honig-Lebkuchen** (Ausdauer erholt sich 10 % schneller, auch bei allen Mitspielern im Umkreis von 10 m, wenn du ihn isst) und **Gefülltes Julhuhn** (Leben erholt sich 10 % schneller). Sie sind das ganze Jahr kochbar, mit `AlwaysAvailable = false` nur zu Valheims Julfest.
 

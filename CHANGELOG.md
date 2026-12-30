@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.5.0 (Lures and the set table, includes test versions 2.4.1 to 2.4.5)
+- New: **lures**, one for each biome, crafted at the Runic Cauldron (own group **Lures**, 3 per recipe). Use a lure to throw it about 8 m. Matching creatures within 20 m drop everything, even in combat, walk to it and eat for 8 seconds. Up to 3 creatures per lure; a hit ends the distraction. Afterwards they are full for 60 seconds.
+  - Game lure (level 1): deer, boars, necks. Raspberries 4, Dandelion 3, Honey 1.
+  - Forest lure (level 1): greydwarfs, trolls, bears. Yellow mushroom 3, Blueberries 3, Greydwarf eye 1.
+  - Blood lure (level 2): draugr. Entrails 2, Bloodbag 1, Raw meat 1.
+  - Wolf lure (level 2): wolves, fenrings. Wolf meat 2, Blueberries 2, Freeze gland 1.
+  - Fuling cake (level 2): fulings. Barley flour 2, Cloudberries 3, Honey 1.
+  - Crawler lure (level 3): seekers, seeker broods, ticks. Sap 1, Magecap 2, Bloodbag 1.
+  - Ember lure (level 3): asksvins, charred. Volture meat 1, Vineberry clusters 2, Smoke puff 1.
+  - Frost lure (level 4): moose, frozen greydwarfs, northern fulings. Oats 2, Lingonberries 3, Honey 1.
+- Lures can be upgraded: tier I attracts creatures without a star, tier II up to one star, tier III any number of stars. An upgrade costs 3 lures of the tier below and a trophy of the biome; tier III also needs the boss of the biome defeated.
+- Something always bites: if fewer than 2 matching creatures are nearby, more appear (usually 25 to 35 m away, closer if there is no good spot) until there are 2 to 3, with the stars of the tier. Only in the matching biome, never in dungeons.
+- Bosses and mini-bosses never react to lures and never appear, even if they are added in the config. Tamed animals and raid creatures are not affected either.
+- There are 30 seconds between two throws. A lure that nobody eats disappears after 30 seconds.
+- New config section `10 - Lures` (`Enabled`, `Radius`, `EatSeconds`, `MaxCreatures`, `FullSeconds`, `ThrowCooldown`, `WorksInCombat`, `SpawnIfNoneNearby`, `SpawnMin`, `SpawnMax`, `Tier3NeedsBoss`, `Yield`, `LuresPerUpgrade`) and one section per lure (`Lure - <ID>`: ingredients, creatures, trophies).
+- Hand-painted icons with stars for the tiers and matching 3D models. Translated into all languages of the mod.
+- New: **set table**. All 33 dishes, 6 seasonal dishes and 7 secret recipes can be placed one by one with the Serving Tray (own tab **Viking Feast**). Eat from the table with E, or remove the dish with the tray to get it back.
+- Different dishes on the table raise the comfort under a roof: 3 different dishes within 10 m give +1, 6 give +2 (maximum). The same dish counts only once.
+- Table companion: eating from a table with at least 3 different dishes makes that dish last 10% longer. The effects of the sea dishes last longer with it.
+- Honey gingerbread eaten from the table also shares its effect with players nearby.
+- New config section `9 - Set Table`: `Enabled`, `ComfortEnabled`, `DishesForComfort1`, `DishesForComfort2`, `ComfortRadius`, `TableDurationBonus`.
+- README rebuilt: overview of everything in the mod, large dish images with their values, new images for lures, set table and drinks, and a new searchable online recipe table with pictures that works without an account: https://pschtgasm.github.io/VikingsFeast/
+
 ## 2.4.0 (Christmas dishes, includes test version 2.3.1)
 - New: **three Christmas dishes** next to the Yule roast, cooked at the Runic Cauldron (2 portions per recipe). Like the other seasonal dishes they can be cooked all year by default, or only during Valheim's Yule event with `AlwaysAvailable = false`. Each has a small effect for 10 minutes:
   - Candied beechnuts (level 1): 14 health, 44 stamina, 20 min. Beech seeds 8, Honey 4, Raspberries 3. You do not get cold (no help against freezing).

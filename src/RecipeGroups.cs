@@ -16,7 +16,7 @@ namespace VikingFoodPlus
     /// </summary>
     public static class RecipeGroups
     {
-        internal static bool FoodOpen = true, MeadOpen = true, SecretOpen = true, FeedOpen = true, VictoryOpen = true, RationOpen = true;
+        internal static bool FoodOpen = true, MeadOpen = true, SecretOpen = true, FeedOpen = true, VictoryOpen = true, RationOpen = true, LureOpen = false;   // Koeder: 24 Rezepte, daher anfangs zugeklappt
         /// <summary>Siegesmaehler: { Item-Prefab (Material), Namens-Schluessel, Hinweis-Schluessel, Icon-Prefab (Trophaee),
         /// Titel-Schluessel, Erklaerungs-Schluessel, globaler Boss-Schluessel }.</summary>
         internal static readonly List<string[]> VictoryItems = new List<string[]>();
@@ -138,6 +138,12 @@ namespace VikingFoodPlus
             return n.StartsWith(VikingFoodPlus.RationPrefix);
         }
 
+        private static bool IsLure(Recipe r)
+        {
+            var n = r != null && r.m_item != null ? r.m_item.name : "";
+            return n.StartsWith(VikingFoodPlus.LurePrefix);
+        }
+
         private static bool IsMead(Recipe r)
         {
             var n = r != null && r.m_item != null ? r.m_item.name : "";
@@ -200,7 +206,7 @@ namespace VikingFoodPlus
             if ((!groups && !sorting) || AvailableField == null) return;
             var list = AvailableField.GetValue(gui) as IList;
             if (list == null || list.Count == 0) return;
-            var food = new List<object>(); var mead = new List<object>(); var secret = new List<object>(); var feed = new List<object>(); var victory = new List<object>(); var ration = new List<object>();
+            var food = new List<object>(); var mead = new List<object>(); var secret = new List<object>(); var feed = new List<object>(); var victory = new List<object>(); var ration = new List<object>(); var lure = new List<object>();
             PropertyInfo recipeProp = null, elemProp = null;
             foreach (var pair in list)
             {
@@ -216,6 +222,7 @@ namespace VikingFoodPlus
                 else if (groups && IsFeed(rcp)) feed.Add(pair);
                 else if (groups && IsVictory(rcp)) victory.Add(pair);
                 else if (groups && IsRation(rcp)) ration.Add(pair);
+                else if (groups && IsLure(rcp)) lure.Add(pair);
                 else food.Add(pair);
             }
             if (sorting)
@@ -257,6 +264,8 @@ namespace VikingFoodPlus
                 victory = victoryShown;
                 foreach (var p in ration)
                     if (RationOpen) list.Add(p); else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
+                foreach (var p in lure)
+                    if (LureOpen) list.Add(p); else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
                 foreach (var p in feed)
                     if (FeedOpen) list.Add(p); else UnityEngine.Object.Destroy(elemProp.GetValue(p, null) as GameObject);
                 foreach (var p in mead)
@@ -337,6 +346,30 @@ namespace VikingFoodPlus
                     if (string.IsNullOrEmpty(rLabel) || rLabel.StartsWith("[") || rLabel.StartsWith("$")) rLabel = "Kampfrationen";
                     headers.Add(MakeHeader(gui, (RationOpen ? "▼ " : "▶ ") + rLabel + " (" + ration.Count + ")", row++, () => { RationOpen = !RationOpen; Refresh(gui); }));
                     if (RationOpen) foreach (var p in ration) Place(elemProp.GetValue(p, null) as GameObject, row++, space);
+                }
+                if (lure.Count > 0)
+                {
+                    string lLabel = CauldronFire.Loc("$vfp_group_lure");
+                    if (string.IsNullOrEmpty(lLabel) || lLabel.StartsWith("[") || lLabel.StartsWith("$")) lLabel = "Köder";
+                    headers.Add(MakeHeader(gui, (LureOpen ? "▼ " : "▶ ") + lLabel + " (" + lure.Count + ")", row++, () => { LureOpen = !LureOpen; Refresh(gui); }));
+                    if (LureOpen)
+                    {
+                        foreach (var p in lure) Place(elemProp.GetValue(p, null) as GameObject, row++, space);
+                        // Stufe 3 vor dem Bosssieg: ??? mit Hinweis, aber nur fuer Koeder, die der Spieler schon kennt
+                        var pl = Player.m_localPlayer;
+                        foreach (var li in LureRules.BossGated)
+                        {
+                            if (!LureRules.NeedBoss || VikingFoodPlus.BossDefeated(li[6]) || pl == null || !pl.IsRecipeKnown(li[7])) continue;
+                            var info = li;
+                            GameObject lk = null;
+                            lk = MakeHeader(gui, "   ???", row++, () => SelectLocked(gui, info, lk));
+                            var nm = lk.transform.Find("name");
+                            var g2 = nm != null ? nm.GetComponent<Graphic>() : null;
+                            if (g2 != null) g2.color = LockedSel == info[0] ? new Color(1f, 0.82f, 0.45f) : new Color(0.62f, 0.56f, 0.48f);
+                            lk.name = "VFP_LockedRow";
+                            headers.Add(lk);
+                        }
+                    }
                 }
                 if (feed.Count > 0)
                 {

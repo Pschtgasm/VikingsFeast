@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viking Feast – Recipe table</title>
+<meta name="description" content="All dishes, feasts, lures, drinks and feeds of the Valheim mod Viking Feast with values, ingredients and effects.">
+<style>
+:root{--bg:#0c0f16;--panel:#141924;--line:#2b3242;--gold:#ecd6a0;--text:#dfe2ea;--dim:#a2a9ba;--hp:#f0776c;--st:#f3cf5b;--ei:#c293fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+h1{font:700 34px/1.2 Georgia,serif;color:var(--gold);margin:0}
+.sub{color:var(--dim);margin:6px 0 20px}
+a{color:#8cc8ff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--text);padding:7px 13px;border-radius:7px;font:inherit;cursor:pointer}
+.tabs button:hover{border-color:#96703c}
+.tabs button[aria-selected=true]{background:#96703c;border-color:#96703c;color:#fff;font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+input{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:9px 12px;font:inherit;width:min(360px,100%)}
+input::placeholder{color:var(--dim)}
+.note{color:var(--dim)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;padding:0;border-bottom:2px solid #96703c;white-space:nowrap}
+th button{all:unset;box-sizing:border-box;width:100%;padding:11px 12px;cursor:pointer;color:var(--gold);font-weight:600}
+th button:hover{color:#fff}
+th button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#1b2130}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+th.n button{text-align:right}
+.name{display:flex;align-items:center;gap:11px;font-weight:600;min-width:210px}
+.name img{width:52px;height:52px;flex:none}
+.hp{color:var(--hp);font-weight:600}.st{color:var(--st);font-weight:600}.ei{color:var(--ei);font-weight:600}
+.long{min-width:210px}
+.empty{padding:28px;color:var(--dim);text-align:center}
+h2{font:700 21px Georgia,serif;color:var(--gold);margin:26px 0 10px}
+@media(max-width:600px){.wrap{padding:18px 12px 40px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Viking Feast recipe table</h1>
+<p class="sub">Version __VERSION__ · <a href="https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/">Get the mod on Thunderstore</a> · <a href="https://discord.gg/USv6carPmZ">Discord</a></p>
+<div class="tabs" role="tablist" aria-label="Groups" id="tabs"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search all groups: honey, Swamp, fire …" aria-label="Search all groups"><span class="note" id="note" aria-live="polite"></span></div>
+<div id="out"></div>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent), S = D.secs, NUM = ['Health','Stamina','Eitr','Level','Healing','Amount'], CLS = {Health:'hp',Stamina:'st',Eitr:'ei'};
+const $ = id => document.getElementById(id), sort = {};
+let cur = S.find(s => '#' + s.id === location.hash) || S[0];
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+function table(s, rows) {
+  const box = el('div', 'scroll'), t = el('table'), h = el('tr'), b = el('tbody'), o = sort[s.id];
+  s.cols.forEach((c, i) => {
+    const th = el('th', NUM.includes(c) ? 'n' : ''), bt = el('button', '', c + (o && o.i === i ? (o.d > 0 ? ' ▲' : ' ▼') : ''));
+    if (o && o.i === i) th.setAttribute('aria-sort', o.d > 0 ? 'ascending' : 'descending');
+    bt.onclick = () => { const first = NUM.includes(c) && c !== 'Level' ? -1 : 1; sort[s.id] = o && o.i === i ? { i, d: -o.d } : { i, d: first }; draw(); };
+    th.append(bt); h.append(th);
+  });
+  if (o) rows = [...rows].sort((x, y) => { const p = x[o.i], q = y[o.i]; if (p === null || q === null) return (p === null) - (q === null); return o.d * (typeof p === 'number' && typeof q === 'number' ? p - q : String(p).localeCompare(String(q))); });
+  for (const r of rows) {
+    const tr = el('tr');
+    r.forEach((v, i) => {
+      const c = s.cols[i], td = el('td', NUM.includes(c) ? 'n ' + (v === null ? '' : CLS[c] || '') : /Ingredients|Effect|Bonus|Attracts|Scroll/.test(c) ? 'long' : '');
+      if (i === 0) { const w = el('div', 'name'); if (D.icons[v]) { const im = el('img'); im.src = 'data:image/webp;base64,' + D.icons[v]; im.alt = ''; w.append(im); } w.append(el('span', '', v)); if (!D.icons[v]) w.style.minWidth = '0'; td.append(w); }
+      else td.textContent = v === null || v === '' ? '–' : v;
+      tr.append(td);
+    });
+    b.append(tr);
+  }
+  const th = el('thead'); th.append(h); t.append(th, b); box.append(t); return box;
+}
+function draw() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), out = $('out'); out.replaceChildren();
+  for (const b of $('tabs').children) b.setAttribute('aria-selected', !words.length && b.dataset.id === cur.id);
+  if (!words.length) { $('note').textContent = cur.note; out.append(table(cur, cur.rows)); return; }
+  let n = 0;
+  for (const s of S) {
+    if (s.id === 'ingredients') continue;
+    const hit = s.rows.filter(r => { const t = r.join(' ').toLowerCase(); return words.every(w => t.includes(w)); });
+    if (hit.length) { n += hit.length; out.append(el('h2', '', s.title), table(s, hit)); }
+  }
+  $('note').textContent = n + (n === 1 ? ' match' : ' matches');
+  if (!n) out.append(el('div', 'empty', 'Nothing found. Try a single ingredient or biome.'));
+}
+for (const s of S) { const b = el('button', '', s.title); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.id = s.id; b.onclick = () => { cur = s; $('q').value = ''; history.replaceState(null, '', '#' + s.id); draw(); }; $('tabs').append(b); }
+addEventListener('hashchange', () => { const s = S.find(x => '#' + x.id === location.hash); if (s) { cur = s; $('q').value = ''; draw(); } });
+$('q').oninput = draw; draw();
+</script>
+</body>
+</html>

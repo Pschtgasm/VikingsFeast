@@ -348,3 +348,66 @@ vfp_buff_joy	Yule joy	冬至之乐
 vfp_buff_joy_tip	Stamina regenerates a little faster.	耐力恢复得稍快一些。
 vfp_buff_feast	Festive feast	节日盛宴
 vfp_buff_feast_tip	Health regenerates a little faster.	生命恢复得稍快一些。
+vfp_table_mate	Table companion: the dish lasts longer.	同桌共餐：这道菜的效果持续更久。
+vfp_group_lure	Lures	诱饵
+vfp_lure_wait	Too soon for another lure	现在投掷下一个诱饵还太早
+vfp_lure_comes	Something has caught the scent ...	有什么东西闻到了诱饵……
+vfp_lure_nothing	Nothing here takes the bait	这里没有东西上钩
+vfp_lure_locked	??? – Tier III lure	??? – 三级诱饵
+vfp_lure_locked_desc	Defeat the boss to craft the highest tier of this lure.	击败首领以制作此诱饵的最高等级。
+vfp_lure_gamelure_hint	Defeat Eikthyr.	击败艾克瑟尔。
+vfp_lure_gamelure	Game lure	野味诱饵
+vfp_lure_gamelure_desc	Sweet berries and honey, tied up in leaves.\n\n<color=#ffd27a>Attracts: deer, boars and necks.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	甜浆果和蜂蜜，用树叶捆好。\n\n<color=#ffd27a>吸引：鹿、野猪和尼克。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_gamelure_2	Game lure II	野味诱饵 II
+vfp_lure_gamelure_2_desc	Sweet berries and honey, tied up in leaves.\n\n<color=#ffd27a>Attracts: deer, boars and necks.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	甜浆果和蜂蜜，用树叶捆好。\n\n<color=#ffd27a>吸引：鹿、野猪和尼克。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_gamelure_3	Game lure III	野味诱饵 III
+vfp_lure_gamelure_3_desc	Sweet berries and honey, tied up in leaves.\n\n<color=#ffd27a>Attracts: deer, boars and necks.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	甜浆果和蜂蜜，用树叶捆好。\n\n<color=#ffd27a>吸引：鹿、野猪和尼克。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_forestlure_hint	Defeat the Elder.	击败古树长老。
+vfp_lure_forestlure	Forest lure	森林诱饵
+vfp_lure_forestlure_desc	The eye looks back. So does the forest.\n\n<color=#ffd27a>Attracts: greydwarfs, trolls and bears.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	那只眼睛在回望你。森林也是。\n\n<color=#ffd27a>吸引：灰矮人、巨魔和熊。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_forestlure_2	Forest lure II	森林诱饵 II
+vfp_lure_forestlure_2_desc	The eye looks back. So does the forest.\n\n<color=#ffd27a>Attracts: greydwarfs, trolls and bears.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	那只眼睛在回望你。森林也是。\n\n<color=#ffd27a>吸引：灰矮人、巨魔和熊。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_forestlure_3	Forest lure III	森林诱饵 III
+vfp_lure_forestlure_3_desc	The eye looks back. So does the forest.\n\n<color=#ffd27a>Attracts: greydwarfs, trolls and bears.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	那只眼睛在回望你。森林也是。\n\n<color=#ffd27a>吸引：灰矮人、巨魔和熊。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_bloodlure_hint	Defeat Bonemass.	击败骨堆。
+vfp_lure_bloodlure	Blood lure	鲜血诱饵
+vfp_lure_bloodlure_desc	The dead forget much, but never hunger.\n\n<color=#ffd27a>Attracts: draugr.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	亡者忘却许多，却从不忘记饥饿。\n\n<color=#ffd27a>吸引：尸鬼。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_bloodlure_2	Blood lure II	鲜血诱饵 II
+vfp_lure_bloodlure_2_desc	The dead forget much, but never hunger.\n\n<color=#ffd27a>Attracts: draugr.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	亡者忘却许多，却从不忘记饥饿。\n\n<color=#ffd27a>吸引：尸鬼。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_bloodlure_3	Blood lure III	鲜血诱饵 III
+vfp_lure_bloodlure_3_desc	The dead forget much, but never hunger.\n\n<color=#ffd27a>Attracts: draugr.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	亡者忘却许多，却从不忘记饥饿。\n\n<color=#ffd27a>吸引：尸鬼。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_wolflure_hint	Defeat Moder.	击败莫德。
+vfp_lure_wolflure	Wolf lure	狼诱饵
+vfp_lure_wolflure_desc	A howl in the distance. Then another, closer.\n\n<color=#ffd27a>Attracts: wolves and fenrings.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	远处一声狼嚎。接着又一声，更近了。\n\n<color=#ffd27a>吸引：狼和芬林。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_wolflure_2	Wolf lure II	狼诱饵 II
+vfp_lure_wolflure_2_desc	A howl in the distance. Then another, closer.\n\n<color=#ffd27a>Attracts: wolves and fenrings.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	远处一声狼嚎。接着又一声，更近了。\n\n<color=#ffd27a>吸引：狼和芬林。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_wolflure_3	Wolf lure III	狼诱饵 III
+vfp_lure_wolflure_3_desc	A howl in the distance. Then another, closer.\n\n<color=#ffd27a>Attracts: wolves and fenrings.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	远处一声狼嚎。接着又一声，更近了。\n\n<color=#ffd27a>吸引：狼和芬林。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_fulingcake_hint	Defeat Yagluth.	击败亚格鲁斯。
+vfp_lure_fulingcake	Fuling cake	哥布林蛋糕
+vfp_lure_fulingcake_desc	Baked the fuling way: cake outside, trap inside.\n\n<color=#ffd27a>Attracts: fulings.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	哥布林式烘焙：外面是蛋糕，里面是陷阱。\n\n<color=#ffd27a>吸引：哥布林。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_fulingcake_2	Fuling cake II	哥布林蛋糕 II
+vfp_lure_fulingcake_2_desc	Baked the fuling way: cake outside, trap inside.\n\n<color=#ffd27a>Attracts: fulings.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	哥布林式烘焙：外面是蛋糕，里面是陷阱。\n\n<color=#ffd27a>吸引：哥布林。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_fulingcake_3	Fuling cake III	哥布林蛋糕 III
+vfp_lure_fulingcake_3_desc	Baked the fuling way: cake outside, trap inside.\n\n<color=#ffd27a>Attracts: fulings.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	哥布林式烘焙：外面是蛋糕，里面是陷阱。\n\n<color=#ffd27a>吸引：哥布林。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_crawlerlure_hint	Defeat the Queen.	击败女王。
+vfp_lure_crawlerlure	Crawler lure	爬虫诱饵
+vfp_lure_crawlerlure_desc	Something rustles in the mist. Many legs, one goal.\n\n<color=#ffd27a>Attracts: seekers, seeker broods and ticks.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	雾中传来沙沙声。许多条腿，一个目标。\n\n<color=#ffd27a>吸引：搜寻者、搜寻者幼虫和蜱虫。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_crawlerlure_2	Crawler lure II	爬虫诱饵 II
+vfp_lure_crawlerlure_2_desc	Something rustles in the mist. Many legs, one goal.\n\n<color=#ffd27a>Attracts: seekers, seeker broods and ticks.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	雾中传来沙沙声。许多条腿，一个目标。\n\n<color=#ffd27a>吸引：搜寻者、搜寻者幼虫和蜱虫。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_crawlerlure_3	Crawler lure III	爬虫诱饵 III
+vfp_lure_crawlerlure_3_desc	Something rustles in the mist. Many legs, one goal.\n\n<color=#ffd27a>Attracts: seekers, seeker broods and ticks.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	雾中传来沙沙声。许多条腿，一个目标。\n\n<color=#ffd27a>吸引：搜寻者、搜寻者幼虫和蜱虫。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_emberlure_hint	Defeat Fader.	击败法德。
+vfp_lure_emberlure	Ember lure	余烬诱饵
+vfp_lure_emberlure_desc	Still glowing. To the charred it smells like home.\n\n<color=#ffd27a>Attracts: asksvins and charred.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	仍在发光。对焦骸来说，那是家的味道。\n\n<color=#ffd27a>吸引：阿斯克斯文和焦骸。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_emberlure_2	Ember lure II	余烬诱饵 II
+vfp_lure_emberlure_2_desc	Still glowing. To the charred it smells like home.\n\n<color=#ffd27a>Attracts: asksvins and charred.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	仍在发光。对焦骸来说，那是家的味道。\n\n<color=#ffd27a>吸引：阿斯克斯文和焦骸。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_emberlure_3	Ember lure III	余烬诱饵 III
+vfp_lure_emberlure_3_desc	Still glowing. To the charred it smells like home.\n\n<color=#ffd27a>Attracts: asksvins and charred.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	仍在发光。对焦骸来说，那是家的味道。\n\n<color=#ffd27a>吸引：阿斯克斯文和焦骸。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_frostlure_hint	Defeat Kall Fimbulbringer.	击败卡尔·芬布尔布林格。
+vfp_lure_frostlure	Frost lure	寒霜诱饵
+vfp_lure_frostlure_desc	Oats and berries under frost. The North is hungry.\n\n<color=#ffd27a>Attracts: moose, frozen greydwarfs and northern fulings.\nTier I: creatures without a star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	覆着白霜的燕麦和浆果。北境饿了。\n\n<color=#ffd27a>吸引：驼鹿、冰冻灰矮人和北境哥布林。\n一级：无星生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_frostlure_2	Frost lure II	寒霜诱饵 II
+vfp_lure_frostlure_2_desc	Oats and berries under frost. The North is hungry.\n\n<color=#ffd27a>Attracts: moose, frozen greydwarfs and northern fulings.\nTier II: creatures with up to one star.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	覆着白霜的燕麦和浆果。北境饿了。\n\n<color=#ffd27a>吸引：驼鹿、冰冻灰矮人和北境哥布林。\n二级：至多一星的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。
+vfp_lure_frostlure_3	Frost lure III	寒霜诱饵 III
+vfp_lure_frostlure_3_desc	Oats and berries under frost. The North is hungry.\n\n<color=#ffd27a>Attracts: moose, frozen greydwarfs and northern fulings.\nTier III: creatures with any number of stars.</color>\nUse it to throw it. If too few are nearby, more will come, but only in the matching biome. Bosses never take the bait.	覆着白霜的燕麦和浆果。北境饿了。\n\n<color=#ffd27a>吸引：驼鹿、冰冻灰矮人和北境哥布林。\n三级：任意星数的生物。</color>\n使用即可投掷。如果附近数量太少，就会再来几只，但仅限对应的生态区。首领从不上钩。

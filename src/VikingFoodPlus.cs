@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.4.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.5.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -228,6 +228,8 @@ namespace VikingFoodPlus
             BindVictoryConfig();
             BindRationConfig();
             BindSeaConfig();
+            BindTableConfig();
+            BindLureConfig();
             if (!enabledMod.Value) return;
             if (drinksEnabled.Value) ApplyDrinkStatics();
             if (secretsEnabled.Value) ApplySecretPatches();
@@ -236,7 +238,9 @@ namespace VikingFoodPlus
             if (rationsEnabled.Value) ApplyRationPatches();
             if (foodBuffs.Value) ApplySeaPatches();
             if (foodBuffs.Value && seasonalEnabled.Value) ApplyYulePatches();
-            RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value || rationsEnabled.Value) && recipeGroups.Value;
+            if (tableEnabled.Value) ApplyTablePatches();
+            if (luresEnabled.Value) ApplyLurePatches();
+            RecipeGroups.GroupsEnabled = (drinksEnabled.Value || secretsEnabled.Value || feedEnabled.Value || victoryEnabled.Value || rationsEnabled.Value || luresEnabled.Value) && recipeGroups.Value;
             ApplyRecipeGroups();   // Gruppen und/oder Sortier-Knoepfe (beides per Config abschaltbar)
             ItemManager.OnItemsRegistered += AssignSeasonalRecipes;
             PrefabManager.OnVanillaPrefabsAvailable += Register;
@@ -295,8 +299,15 @@ namespace VikingFoodPlus
             }
             try { RegisterRations(); }
             catch (Exception ex) { Logger.LogError("Kampfrationen: " + ex); }
+            try { RegisterLures(); }
+            catch (Exception ex) { Logger.LogError("Köder: " + ex); }
+            if (tableEnabled.Value)
+            {
+                try { PrepareTableDishes(); }
+                catch (Exception ex) { Logger.LogError("Gedeckte Tafel: " + ex); }
+            }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.4.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.5.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -878,6 +889,7 @@ namespace VikingFoodPlus
         private const bool FoodModels = true;
         /// <summary>Einheitliche Breite aller Gericht-Modelle auf Objektstaender und Boden (Meter).</summary>
         private const float DishWidth = 0.48f;
+        private const float LureWidth = 0.32f;
         private const float RationWidth = 0.24f;   // Kampfrationen: kleine Riegel und Happen
 
         /// <summary>Ersetzt das Weltmodell eines Gerichts durch ein eigenes OBJ-Modell. Liegt am Kind "attach" (das zeigt der
@@ -940,7 +952,7 @@ namespace VikingFoodPlus
             }
             float size = g ? Mathf.Max(gb.size.x, gb.size.z) : 1f;
             float unit0 = Mathf.Abs(parent.lossyScale.x) > 1e-5f ? Mathf.Abs(parent.lossyScale.x) : 1f;
-            float width = model.StartsWith("VFP_Feast") || model.StartsWith("VFP_Victory") ? FeastWidth : model.StartsWith(RationPrefix) ? RationWidth : DishWidth;
+            float width = model.StartsWith("VFP_Feast") || model.StartsWith("VFP_Victory") ? FeastWidth : model.StartsWith(RationPrefix) ? RationWidth : model.StartsWith(LurePrefix) ? LureWidth : DishWidth;
             float k = size > 0.001f ? (width / unit0) / size : 1f;   // alle Gerichte gleich breit, Festmahle breiter
             float[] tw; float yOff = 0f;
             // feste Werte sind in Metern; "attach" kann skaliert sein -> in dessen lokale Einheiten umrechnen
@@ -1297,6 +1309,8 @@ namespace VikingFoodPlus
             if (feedEnabled == null || feedEnabled.Value) AddFeedTranslations(de, en);
             if (victoryEnabled == null || victoryEnabled.Value) AddVictoryTranslations(de, en);
             if (rationsEnabled == null || rationsEnabled.Value) AddRationTranslations(de, en);
+            AddTableTranslations(de, en);
+            if (luresEnabled == null || luresEnabled.Value) AddLureTranslations(de, en);
             de["vfp_sort_health"] = "Gesundheit"; en["vfp_sort_health"] = "Health";
             de["vfp_sort_stamina"] = "Ausdauer"; en["vfp_sort_stamina"] = "Stamina";
             de["vfp_sort_eitr"] = "Eitr"; en["vfp_sort_eitr"] = "Eitr";

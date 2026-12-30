@@ -1,0 +1,28 @@
+newmtl l_linen
+Kd 0.680 0.550 0.250
+Ke 0.000 0.000 0.000
+
+newmtl l_cord
+Kd 0.600 0.450 0.240
+Ke 0.000 0.000 0.000
+
+newmtl l_cake
+Kd 0.660 0.380 0.130
+Ke 0.000 0.000 0.000
+
+newmtl l_cake_l
+Kd 0.820 0.560 0.240
+Ke 0.000 0.000 0.000
+
+newmtl l_honey
+Kd 0.950 0.560 0.080
+Ke 0.140 0.070 0.000
+
+newmtl cloudberry2
+Kd 0.960 0.560 0.140
+Ke 0.060 0.020 0.000
+
+newmtl l_bone
+Kd 0.900 0.840 0.680
+Ke 0.000 0.000 0.000
+

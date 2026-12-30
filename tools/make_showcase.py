@@ -145,6 +145,17 @@ def battle_rations():
         ('Ration_EmberBerryBar', 'Ember berry bar', '25% less fire damage', BIOME['Ashlands']),
         ('Ration_MoosePowerBar', 'Moose power bar', 'Weapon damage +5%', BIOME['Deep North'])], isz=176, cw=190)
 
+def lures():
+    row_of_cards('lures_v2.png', 'Lures', [
+        ('Lure_GameLure', 'Game lure', 'Deer, boars, necks', BIOME['Meadows']),
+        ('Lure_ForestLure', 'Forest lure', 'Greydwarfs, trolls, bears', BIOME['Black Forest']),
+        ('Lure_BloodLure', 'Blood lure', 'Draugr', BIOME['Swamp']),
+        ('Lure_WolfLure', 'Wolf lure', 'Wolves, fenrings', BIOME['Mountains']),
+        ('Lure_FulingCake', 'Fuling cake', 'Fulings', BIOME['Plains']),
+        ('Lure_CrawlerLure', 'Crawler lure', 'Seekers, ticks', BIOME['Mistlands']),
+        ('Lure_EmberLure', 'Ember lure', 'Asksvins, charred', BIOME['Ashlands']),
+        ('Lure_FrostLure', 'Frost lure', 'Moose, northern fulings', BIOME['Deep North'])], isz=176, cw=190)
+
 def sea_dishes():
     sea = BIOME['Ocean']
     row_of_cards('sea_dishes_v2.png', 'Sea Cuisine', [
@@ -172,12 +183,113 @@ def seasonal():
         ('FeastHarvest', 'Golden harvest table', 'Feast platter', BIOME['Plains']),
         ('FeastNorthernLights', 'Northern lights banquet', 'Feast platter', BIOME['Deep North'])], isz=176, cw=190)
 
+# ---------------------------------------------------------------- README ab 2.5: grosse Biom-Tafeln mit Werten, Getraenke, Tafel, Uebersicht
+def dish_values():
+    """Leben/Ausdauer/Eitr je Gericht aus den Tabellen der README_GitHub.md (Schluessel: Name klein geschrieben)."""
+    vals = {}; head = []
+    for ln in open(os.path.join(ROOT, 'README_GitHub.md'), encoding='utf-8'):
+        if not ln.startswith('|'): head = []; continue
+        c = [x.strip() for x in ln.strip().strip('|').split('|')]
+        if not head: head = c; continue
+        if head[0] != 'Dish' or len(c) != len(head): continue
+        g = lambda k: next((c[i] for i, h in enumerate(head) if k in h), '\u2013')
+        if g('Health').isdigit(): vals[c[0].lower()] = (g('Health'), g('Stamina'), g('Eitr'))
+    return vals
+
+def value_line(d, cx, y, v):
+    """Kleine farbige Punkte mit Werten: rot Leben, gelb Ausdauer, violett Eitr."""
+    parts = [(t, c) for t, c in zip(v, ((235, 90, 80), (245, 205, 80), (190, 130, 250))) if t.isdigit()]
+    f = font('segoeuib.ttf', 19); w = sum(18 + d.textlength(t, font=f) for t, _ in parts) + 16 * (len(parts) - 1); x = cx - w / 2
+    for t, c in parts:
+        d.ellipse((x, y + 8, x + 12, y + 20), fill=c); d.text((x + 18, y), t, font=f, fill=(235, 235, 235)); x += 34 + d.textlength(t, font=f)
+
+def food_rows(fname, title, biomes):
+    vals = dish_values(); table = dict(DISHES); w, left, cw, isz, rh = 1200, 200, 242, 150, 232
+    im, d = canvas(w, 150 + rh * len(biomes) + 10, title)
+    f = font('segoeui.ttf', 18); items = [('Health', (235, 90, 80)), ('Stamina', (245, 205, 80)), ('Eitr', (190, 130, 250))]
+    x = w / 2 - sum(48 + d.textlength(t, font=f) for t, _ in items) / 2 + 12
+    for t, c in items:
+        d.ellipse((x, 105, x + 12, 117), fill=c); d.text((x + 18, 98), t, font=f, fill=GREY); x += 48 + d.textlength(t, font=f)
+    for r, b in enumerate(biomes):
+        y = 140 + r * rh; col = BIOME[b]
+        d.rounded_rectangle((28, y, w - 28, y + rh - 12), 14, fill=(20, 24, 33), outline=tuple(int(v * .45) for v in col), width=2)
+        lines = b.split(); lh = 32; yy = y + (rh - 12) / 2 - lh * len(lines) / 2
+        for i, ln in enumerate(lines): center_text(d, 28 + (left - 28) / 2 + 6, yy + i * lh, ln, font('georgiab.ttf', 25), col)
+        for i, (ic, name) in enumerate(table[b]):
+            cx = left + cw * i + cw / 2
+            im.paste(icon(ic, isz), (int(cx - isz / 2), y + 6), icon(ic, isz))
+            center_text(d, cx, y + isz + 6, name, SMALL, (225, 225, 228))
+            value_line(d, cx, y + isz + 28, vals[name.lower()])
+    im.save(os.path.join(OUT, fname)); print(fname, im.size)
+
+def drinks():
+    cw, isz = 216, 180
+    im, d = canvas(1600, 730, 'Drinks')
+    meads = [('Mead_Fisher', "Fisher's brew", 'Fish bite more readily'), ('Mead_Cook', "Master cook's brew", 'Food lasts 10% longer'), ('Mead_Hunter', "Hunter's brew", 'Bows draw 10% faster'),
+             ('Mead_Bog', 'Bog bitter', 'No wet effect'), ('Mead_Helmsman', "Helmsman's grog", 'Side wind sails 20% better'), ('Mead_Gardener', "Gardener's mead", '20% chance of extra harvest'), ('Mead_Galdr', 'Galdr mead', 'Spells cost 10% less eitr')]
+    kegs = [('Keg_Shieldbrothers', "Shield brothers' mead", '-5% damage taken in a group'), ('Keg_Battlecry', 'Battle cry mead', '+5% damage in a group'),
+            ('Keg_Skald', "Skald's brew", 'Skills rise 10% faster'), ('Keg_Rower', "Rower's keg", 'Sail faster with more crew')]
+    for items, y, step, head in ((meads, 100, cw, 'Single meads'), (kegs, 412, 330, 'Mead kegs for groups')):
+        center_text(d, 800, y, head, HEAD, GREY)
+        x0 = 800 - step * len(items) / 2
+        for i, (ic, n, sub) in enumerate(items):
+            cx = x0 + step * i + step / 2
+            im.paste(icon(ic, isz), (int(cx - isz / 2), y + 32), icon(ic, isz))
+            h = center_text(d, cx, y + isz + 38, n, NAME, (245, 200, 110), step - 12)
+            center_text(d, cx, y + isz + 40 + h, sub, SMALL, GREY, step - 12)
+    im.save(os.path.join(OUT, 'drinks_v2.png')); print('drinks_v2.png', im.size)
+
+def set_table():
+    im, d = canvas(1600, 480, 'The Set Table')
+    panels = [(['BoarHerbRoast', 'BerryMash', 'GoldenBarleyPorridge'], '+1 comfort', '3 different dishes under a roof', (150, 220, 90)),
+              (['BoarHerbRoast', 'BerryMash', 'GoldenBarleyPorridge', 'MooseBurger', 'YuleChicken', 'HoneyGingerbread'], '+2 comfort', '6 different dishes under a roof', (245, 200, 110)),
+              (['PufferBarleyPan', 'MagicMushroomCream', 'MidsummerCake'], '10% longer', 'when you eat from a table with 3 different dishes', (140, 200, 255))]
+    for i, (ics, big, sub, col) in enumerate(panels):
+        x = 34 + i * 516; cw = 500; y = 108
+        d.rounded_rectangle((x, y, x + cw, y + 335), 14, fill=(20, 24, 33), outline=tuple(int(v * .5) for v in col), width=2)
+        s = 158 if len(ics) == 3 else 118
+        for k, ic in enumerate(ics):
+            row, c = divmod(k, 3); gap = s + 2 if len(ics) == 3 else s + 30
+            px = x + cw / 2 + (c - 1) * gap - s / 2; py = y + 45 if len(ics) == 3 else y + 8 + row * (s - 4)
+            im.paste(icon(ic, s), (int(px), int(py)), icon(ic, s))
+        center_text(d, x + cw / 2, y + 250, big, font('georgiab.ttf', 32), col); center_text(d, x + cw / 2, y + 296, sub, font('segoeui.ttf', 18), GREY)
+    im.save(os.path.join(OUT, 'set_table_v2.png')); print('set_table_v2.png', im.size)
+
+def overview():
+    items = [('MooseBurger', '33 dishes', 'for every biome'), ('YuleChicken', '6 seasonal dishes', 'Midsummer, Halloween, Yule'), ('Secret_YmirPancakeTower', '7 secret recipes', 'found on scrolls'), ('FeastHarvest', '3 feast platters', 'for groups'),
+             ('Victory_Moder', '8 victory feasts', 'one per boss'), ('Ration_EmberBerryBar', '8 battle rations', 'no food slot needed'), ('Lure_WolfLure', '8 lures', 'call or distract creatures'), ('Mead_Galdr', '11 drinks', '7 meads, 4 kegs'),
+             ('Feed_NornBlessing', '6 animal feeds', 'tame, breed, strengthen'), ('BuildRuneCauldron', 'Runic Cauldron', '4 looks, built-in fire'), ('BuildFermentBarrel', '3 upgrades', 'own 3D models'), ('HoneyGingerbread', 'Set table', 'more comfort')]
+    w, cw, isz, rh = 1200, 285, 180, 262
+    im, d = canvas(w, 110 + rh * 3 + 12, "What's in the Mod")
+    for i, (ic, n, sub) in enumerate(items):
+        r, c = divmod(i, 4); cx = 30 + cw * c + cw / 2; y = 104 + r * rh
+        if ic.startswith('Build'):   # neue Modelle aus den Vorschauen statt der alten Bau-Icons
+            if ic == 'BuildRuneCauldron':
+                src = Image.open(os.path.join(HERE, 'preview_cauldron.png')).convert('RGB'); tw = src.width // 4; tile = src.crop((40, 120, tw - 40, 420))
+            else:
+                tile = Image.open(os.path.join(HERE, 'preview_extensions.png')).convert('RGB').crop((40, 100, 340, 330))
+            framed(im, d, tile, cx - 118, y + 6, 236, isz - 12, BORDER)
+        else:
+            im.paste(icon(ic, isz), (int(cx - isz / 2), y), icon(ic, isz))
+        center_text(d, cx, y + isz + 6, n, font('georgiab.ttf', 24), GOLD); center_text(d, cx, y + isz + 38, sub, font('segoeui.ttf', 18), GREY)
+    im.save(os.path.join(OUT, 'overview_v2.png')); print('overview_v2.png', im.size)
+
+def readme_images():
+    overview()
+    food_rows('dishes_early_v2.png', 'Meadows to Plains', ['Meadows', 'Black Forest', 'Swamp', 'Mountains', 'Plains'])
+    food_rows('dishes_late_v2.png', 'Mistlands to Deep North & Sea', ['Mistlands', 'Ashlands', 'Deep North', 'Ocean'])
+    drinks(); set_table()
+
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == 'sea':
         sea_dishes(); food_grid(); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'yule':
         yule_dishes(); seasonal(); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'lures':
+        lures(); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'readme':
+        readme_images(); sys.exit()
     stations()
     food_grid()
     row_of_cards('victory_feasts_v2.png', 'Victory Feasts', [
@@ -207,5 +319,7 @@ if __name__ == '__main__':
     seasonal()
     yule_dishes()
     battle_rations()
+    lures()
     eitr_dishes()
     sea_dishes()
+    readme_images()

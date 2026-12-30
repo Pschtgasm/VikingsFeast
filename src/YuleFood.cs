@@ -68,14 +68,19 @@ namespace VikingFoodPlus
         {
             public static void Postfix(Player __instance, ItemDrop.ItemData __1, bool __result)
             {
+                if (__result && __instance == Player.m_localPlayer) Share(__instance, __1);
+            }
+
+            /// <summary>Auch fuer das Essen von der gedeckten Tafel (SetTable.cs).</summary>
+            internal static void Share(Player player, ItemDrop.ItemData item)
+            {
                 try
                 {
-                    if (!__result || __instance != Player.m_localPlayer || __1 == null || VikingFoodPlus.YuleJoyHash == 0) return;
-                    if (__1.m_shared.m_name != VikingFoodPlus.YuleShareItem) return;
+                    if (item == null || VikingFoodPlus.YuleJoyHash == 0 || item.m_shared.m_name != VikingFoodPlus.YuleShareItem) return;
                     var list = new List<Player>();
-                    Player.GetPlayersInRange(__instance.transform.position, VikingFoodPlus.YuleShareRange, list);
+                    Player.GetPlayersInRange(player.transform.position, VikingFoodPlus.YuleShareRange, list);
                     foreach (var p in list)
-                        if (p != null && p != __instance && !p.IsDead() && p.GetSEMan() != null) p.GetSEMan().AddStatusEffect(VikingFoodPlus.YuleJoyHash, true);
+                        if (p != null && p != player && !p.IsDead() && p.GetSEMan() != null) p.GetSEMan().AddStatusEffect(VikingFoodPlus.YuleJoyHash, true);
                 }
                 catch (Exception) { }
             }

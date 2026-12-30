@@ -110,6 +110,12 @@ namespace VikingFoodPlus
             return true;
         }
 
+        /// <summary>Weiches Rauch-Material aus Valheim (Lagerfeuer), auch fuer den Dunst der Koeder.</summary>
+        internal static Material HazeMaterial()
+        {
+            return FindParticleMaterial(PrefabManagerGet("piece_cauldron"), "steam") ?? FindParticleMaterial(PrefabManagerGet("fire_pit"), "smoke");
+        }
+
         private static GameObject PrefabManagerGet(string name)
         {
             try { return Jotunn.Managers.PrefabManager.Instance.GetPrefab(name); }
