@@ -13,16 +13,20 @@ Ke 0.000 0.000 0.000
 newmtl Cork
 Kd 0.620 0.450 0.270
 Ke 0.000 0.000 0.000
+map_Kd wood
 
 newmtl Rope
 Kd 0.780 0.660 0.440
 Ke 0.000 0.000 0.000
+map_Kd rope
 
 newmtl Label
 Kd 0.930 0.860 0.680
 Ke 0.000 0.000 0.000
+map_Kd cloth
 
 newmtl LabelRing
 Kd 0.280 0.160 0.080
 Ke 0.000 0.000 0.000
+map_Kd cloth
 

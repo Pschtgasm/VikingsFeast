@@ -15,7 +15,7 @@ def _frame(d):
     v = np.cross(d, u)
     return d, u, v
 
-def log(m, part, mat, a, b, r, seed=0, r2=None, seg=7, bumps=4):
+def log(m, part, mat, a, b, r, seed=0, r2=None, seg=11, bumps=4):
     """Rundholz von a nach b mit leicht unregelmaessigem Querschnitt."""
     R = random.Random(seed); r2 = r * .82 if r2 is None else r2
     a = np.array(a, float); b = np.array(b, float); n = bumps + 2
@@ -49,7 +49,7 @@ def chain(m, part, mat, a, b, link=.075, R=.032, r=.011):
 
 def jar(m, part, pos, h=.26, r=.1, mat='clay', lid=True):
     prof = [(0, 0), (r * .7, 0), (r, h * .3), (r * 1.02, h * .55), (r * .78, h * .85), (r * .55, h * .92), (r * .6, h), (r * .45, h), (0, h * .96)]
-    m.add(part, mat, lathe(prof, 10), pos=pos)
+    m.add(part, mat, lathe(prof, 18), pos=pos)
     m.add(part, 'wood_dark', torus(r * .7, .012, 12, 4), pos=(pos[0], pos[1] + h * .55, pos[2]))
     if lid: m.add(part, 'cloth', dome(r * .62, r * .25, 9, 3), pos=(pos[0], pos[1] + h, pos[2]))
 
@@ -68,9 +68,12 @@ def ladle(m, part, base, top):
 def runestone(m, part, pos, yaw=0, h=1.05, w=.34, d=.17, seed=3):
     """Stehender Runenstein mit eingemeisseltem Knotenring; liefert den Anker fuer das Leuchtzeichen."""
     x, y, z = pos
-    m.add(part, 'stone', jitter(sphere(1, 9, 7), .07, seed), pos=(x, y + h * .5, z), scl=(w, h * .55, d), rot=(0, yaw, 0), flat=True)
-    m.add(part, 'stone_dark', jitter(sphere(1, 7, 5), .15, seed + 1), pos=(x, y + .05, z), scl=(w * 1.25, .1, d * 1.6), rot=(0, yaw, 0), flat=True)
-    R = rotm(0, yaw, 0); f = np.array([x, y + h * .52, z]) + R @ np.array([0, 0, d * .92])
+    V, F = sphere(1, 18, 14)          # Findling: flache Vorder- und Rueckseite, abgerundete Kanten, unregelmaessig
+    V = np.stack([np.sign(V[:, 0]) * np.abs(V[:, 0]) ** .8, np.sign(V[:, 1]) * np.abs(V[:, 1]) ** .85, np.sign(V[:, 2]) * np.abs(V[:, 2]) ** .55], 1)
+    V[:, 0] *= 1 - .16 * np.maximum(V[:, 1], 0) + .05 * np.sin(V[:, 1] * 5 + seed)
+    m.add(part, 'stone', jitter((V, F), .022, seed), pos=(x, y + h * .5, z), scl=(w, h * .55, d), rot=(0, yaw, 0))
+    m.add(part, 'stone_dark', jitter(sphere(1, 12, 7), .09, seed + 1), pos=(x, y + .03, z), scl=(w * 1.08, .1, d * 1.5), rot=(0, yaw, 0), flat=True)
+    R = rotm(0, yaw, 0); f = np.array([x, y + h * .52, z]) + R @ np.array([0, 0, d * 1.0 + .02])
     m.add(part, 'stone_dark', torus(w * .62, .022, 20, 4), pos=tuple(f), rot=R @ rotm(90, 0, 0))
     return (tuple(f), (0, yaw, 0))
 
@@ -93,9 +96,10 @@ def vine(m, part, a, b, r, R, turns=1.6, leaves=7):
         p = pts[R.randrange(2, 23)]
         m.add(part, 'leaf', sphere(1, 6, 4), pos=tuple(p), scl=(R.uniform(.05, .09), .025, R.uniform(.04, .07)), rot=(R.uniform(-40, 40), R.uniform(0, 180), R.uniform(-40, 40)), flat=True)
 
-def glow_mush(m, P, base, R, n=4, mat='glow_green'):
+def glow_mush(m, P, base, R, n=4, mat='glow_green', ground=None):
     for i in range(n):
         b = (base[0] + R.uniform(-.12, .12), base[1], base[2] + R.uniform(-.12, .12)); r = R.uniform(.035, .06)
+        if ground: b = (b[0], ground(b[0], b[2]), b[2])          # Hoehe der gewoelbten Unterlage
         m.add(P + 'Shrooms', 'mush_stem', cyl(r * .25, r * 1.4, 5), pos=b)
         m.add(P + 'Shrooms', mat, dome(r, r * .6, 8, 3), pos=(b[0], b[1] + r * 1.4, b[2]))
 
@@ -104,10 +108,79 @@ def lichen(m, part, pts, R, mat, Lmin=.08, Lmax=.25):
         L = R.uniform(Lmin, Lmax)
         m.add(part, mat, tube([(x, y, z), (x + R.uniform(-.02, .02), y - L * .5, z + R.uniform(-.02, .02)), (x, y - L, z)], [.02, .013, .004], seg=4, smooth=2))
 
+def _drift(seed):
+    """Schneewehe: weiche Kuppe mit unruhigem Rand statt flacher Scheibe."""
+    R = random.Random(seed); ph = [R.uniform(0, 6.28) for _ in range(4)]
+    V, F = dome(1.0, 1.0, 20, 6, lip=.35); V = V.copy()
+    a = np.arctan2(V[:, 2], V[:, 0]); r = np.hypot(V[:, 0], V[:, 2])
+    V[:, [0, 2]] *= (1 + r * (.10 * np.sin(2 * a + ph[0]) + .08 * np.sin(3 * a + ph[1]) + .05 * np.sin(7 * a + ph[2])))[:, None]
+    V[:, 1] *= 1 + .22 * np.sin(V[:, 0] * 4 + ph[3]) * np.cos(V[:, 2] * 3 + ph[1])
+    return V, F
+
+def barrel_snow(rad, L, nu=22, nz=26):
+    """Eine zusammenhaengende Schneedecke auf dem liegenden Fass (Achse +Z): unruhiger Rand, zur Kante hin duenner."""
+    V, F = [], []
+    for inner in (0, 1):
+        for i in range(nz + 1):
+            t = .03 + .94 * i / nz
+            for j in range(nu + 1):
+                u = -1 + 2 * j / nu
+                lim = .72 + (.13 * math.sin(t * 9 + 1) + .09 * math.sin(t * 21 + 2)) if u < 0 else .78 + (.12 * math.sin(t * 8 + 4) + .10 * math.sin(t * 19))
+                a = math.pi / 2 - u * lim
+                th = (1 - abs(u) ** 5) * min(1, 6 * (t - .03) + .05, 6 * (.97 - t) + .05)
+                r = rad(t) + (-.03 if inner else -.012 + th * (.052 + .012 * math.sin(t * 13 + u * 3) + .008 * math.cos(u * 9 + t * 5)))
+                V.append((r * math.cos(a), r * math.sin(a), L * t))
+    W = nu + 1; O = (nz + 1) * W
+    for i in range(nz):
+        for j in range(nu):
+            a, b, c, d = i * W + j, i * W + j + 1, (i + 1) * W + j, (i + 1) * W + j + 1
+            F += [(a, b, d), (a, d, c), (a + O, d + O, b + O), (a + O, c + O, d + O)]
+    ring = [j for j in range(W)] + [i * W + nu for i in range(1, nz + 1)] + [nz * W + j for j in range(nu - 1, -1, -1)] + [i * W for i in range(nz - 1, 0, -1)]
+    for p, q in zip(ring, ring[1:] + ring[:1]): F += [(p, p + O, q + O), (p, q + O, q)]
+    return np.array(V, float), np.array(F)
+
+def herb_bundle(m, col, x, y, z, L, R):
+    """Kraeuterbuendel kopfueber: viele duenne Stiele, die sich oeffnen, mit Blaettern und Blueten in der Farbe des Krauts."""
+    leafy = col == 'herb_green'
+    for i in range(13):
+        a = 2 * math.pi * i / 13 + R.uniform(-.2, .2); sp = R.uniform(.02, .085); l = L * R.uniform(.8, 1.08)
+        top = np.array([x + .016 * math.cos(a), y, z + .016 * math.sin(a)]); mid = np.array([x + sp * .55 * math.cos(a), y - l * .5, z + sp * .55 * math.sin(a)])
+        tip = np.array([x + sp * math.cos(a), y - l, z + sp * math.sin(a)])
+        m.add('D_Stems', 'herb_stem', tube([top, mid, tip], [.006, .005, .003], seg=4, smooth=2, caps=False))
+        for t in ((.35, .5, .65, .8, .95) if leafy else (.45, .62)):                      # Blaetter
+            q = top + (tip - top) * t; b = a + R.uniform(-1.3, 1.3); d = np.array([math.cos(b), -1.1, math.sin(b)])
+            m.add('D_herb_green', 'herb_green', sphere(1, 4, 2), pos=tuple(q + d * .02), scl=(.017, .04, .006), rot=look_rot(d) @ rotm(0, R.uniform(0, 180), 0))
+        if not leafy:                                                                     # Bluetenrispe
+            for j in range(5):
+                q = tip + (top - tip) * j * .055 + np.array([R.uniform(-.01, .01), 0, R.uniform(-.01, .01)]); r = .009 + .0022 * j
+                m.add('D_' + col, col, jitter(sphere(r * 1.3, 5, 3), .2, i * 7 + j), pos=tuple(q))
+
+def meat_strip(m, part, x, y, z, L, R):
+    """Haengender Fleischstreifen: ungleich breit, gewellt, unten spitzer."""
+    n = 7; w0 = R.uniform(.034, .043); ph = R.uniform(0, 6)
+    path = [(L * i / (n - 1), .012 * math.sin(i * 1.3 + ph), .010 * math.sin(i * .9 + ph)) for i in range(n)]
+    size = [(.011 + .004 * math.sin(i * 1.7 + ph), w0 * (.62 if i == 0 else .5 if i == n - 1 else 1) * R.uniform(.88, 1.12)) for i in range(n)]
+    m.add(part, 'meat', loft(path, size, seg=10, power=.8, smooth=3), pos=(x, y, z), rot=rotm(0, R.uniform(70, 110), 0) @ rotm(0, 0, -90))
+
+def dried_fish(m, x, y, z):
+    """Fisch am Schwanz aufgehaengt, Kopf nach unten."""
+    rot = rotm(0, 25 * math.sin(x * 40), 0) @ rotm(0, 0, -90); pos = (x, y, z)
+    m.add('D_Fish', 'fish', loft([(.05, 0, 0), (.1, 0, 0), (.18, 0, 0), (.27, 0, 0), (.34, 0, 0), (.4, 0, 0), (.425, -.003, 0)],
+                                 [(.017, .009), (.026, .013), (.052, .024), (.062, .03), (.052, .029), (.028, .02), (.008, .009)], seg=12, smooth=2), pos=pos, rot=rot)
+    for s in (-1, 1):
+        m.add('D_Fish', 'fish', loft([(-.045, s * .055, 0), (.0, s * .03, 0), (.06, 0, 0)], [(.012, .003), (.02, .004), (.012, .006)], seg=6), pos=pos, rot=rot)   # Schwanzflosse
+        m.add('D_Fish_Eyes', 'void', sphere(.008, 6, 4), pos=tuple(np.array(pos) + rot @ np.array([.385, .012, s * .021])))
+        m.add('D_Fish', 'fish', loft([(.24, -.025, s * .03), (.2, -.045, s * .04)], [(.014, .003), (.006, .002)], seg=6), pos=pos, rot=rot)                       # Brustflossen
+    m.add('D_Fish', 'fish', loft([(.17, .05, 0), (.22, .078, 0), (.29, .062, 0)], [(.008, .003), (.02, .004), (.006, .003)], seg=6, smooth=2), pos=pos, rot=rot)
+
 def snow(m, part, items):
-    for (pos, sc) in items:
+    for it in items:              # (Ort, Groesse[, (Haengen quer, Haengen laengs) in Metern am Rand])
+        pos, sc = it[0], it[1]; dx, dz = it[2] if len(it) > 2 else (0, 0)
         if pos[1] < .06: continue   # keine Schneeflecken auf dem Boden (wirkten im Spiel wie weisse Teller)
-        m.add(part, 'frost', jitter(sphere(1, 8, 5), .12, int(abs(pos[0] * 97 + pos[2] * 31))), pos=pos, scl=sc, flat=True)
+        V, F = _drift(int(abs(pos[0] * 97 + pos[2] * 31)))
+        V = V * np.array([sc[0] * 1.15, sc[1] * 1.25, sc[2] * 1.1])
+        V[:, 1] -= dx * (V[:, 0] / sc[0]) ** 2 + dz * (V[:, 2] / sc[2]) ** 2      # legt sich ueber runde Unterlagen
+        m.add(part, 'frost', (V, F), pos=(pos[0], pos[1] - sc[1] * .3, pos[2]))
 
 def stone_ring(m, part, n, radius, size, seed, y=.06, mat='stone', skip=None):
     R = random.Random(seed)
@@ -115,12 +188,12 @@ def stone_ring(m, part, n, radius, size, seed, y=.06, mat='stone', skip=None):
         a = 2 * math.pi * i / n + R.uniform(-.06, .06)
         if skip and skip[0] <= a <= skip[1]: continue
         r = radius + R.uniform(-.04, .04); s = R.uniform(.8, 1.2)
-        m.add(part, mat, jitter(sphere(1, 7, 5), .18, i + seed), pos=(r * math.cos(a), y * s, r * math.sin(a)),
+        m.add(part, mat, jitter(sphere(1, 9, 7), .13, i + seed), pos=(r * math.cos(a), y * s, r * math.sin(a)),
               scl=(size * 1.2 * s, size * .75 * s, size * s), rot=(0, -math.degrees(a), 0), flat=True)
 
 def sign_glyph(m, glyph, part, mat, anchor, s=.75, lift=.0):
     (p, rot) = anchor
-    glyph(m, part, mat, ((p[0], p[1] + lift, p[2]), rot), z=.012, s=s)
+    glyph(m, part, mat, ((p[0], p[1] + lift - .04 * s, p[2]), rot), z=.012, s=s)
 
 
 # ================================================================== RUNENKESSEL 2.0
@@ -226,9 +299,9 @@ def build_cauldron_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PA
         dragon_neck(m, P, (s * (PX - .06), BY + .05, 0), s, k=.95)
     for x in np.linspace(-PX - .15, PX + .15, 14):
         crystal(m, P + 'Icicles', 'ice', (x + R.uniform(-.03, .03), BY - .1, R.uniform(-.05, .05)), (0, -1, 0), .025, R.uniform(.08, .3), 5)
-    snow(m, P + 'Snow', [((x, BY + .1, 0), (.24, .05, .12)) for x in (-.9, -.45, .45, .9)] +
-         [((.78 * math.cos(a), .16, .78 * math.sin(a)), (.17, .05, .15)) for a in np.linspace(0, 6.28, 9, endpoint=False) if not (1.25 <= a <= 1.9)] +
-         [((PX + .55, 1.18, .62), (.3, .06, .16)), ((-PX - .52, .41, 0), (.26, .04, .3))])
+    snow(m, P + 'Snow', [((x, BY + .1, 0), (.25, .05, .085), (0, .05)) for x in (-.9, -.45, .45, .9)] +
+         [((.78 * math.cos(a), .16, .78 * math.sin(a)), (.13, .04, .11), (.04, .04)) for a in np.linspace(0, 6.28, 9, endpoint=False) if not (1.25 <= a <= 1.9)] +
+         [((PX + .38, 1.55, .88), (.2, .05, .12), (.05, .05)), ((-PX - .52, .41, 0), (.26, .04, .3))])
     glyph(m, P + 'Flake', 'rune_blue', ((0, BY, .115), (0, 0, 0)), z=.0, s=.32)
     for (x, z) in ((-1.15, .75), (PX + .3, .95)):
         for j in range(3):
@@ -242,7 +315,7 @@ def build_barrel_v2(newmodel, glyph, mushroom, crystal, dragon, PALETTE):
     L, CY = 1.34, .62                      # Fasslaenge (entlang Z), Achsenhoehe
     def rad(t): return .38 + .07 * math.sin(math.pi * t)
     prof = [(0, 0), (rad(0), 0), None] + [(rad(i / 14), L * i / 14) for i in range(15)] + [None, (rad(1), L), (0, L)]
-    m.add('B_Barrel', 'wood_warm', lathe(prof, 16), pos=(0, CY, -L / 2), rot=(90, 0, 0))
+    m.add('B_Barrel', 'wood_warm', lathe(prof, 32), pos=(0, CY, -L / 2), rot=(90, 0, 0))
     for i in range(16):   # Daubenfugen
         a = 2 * math.pi * (i + .5) / 16
         pts = [(rad(t) * 1.004 * math.cos(a), CY + rad(t) * 1.004 * math.sin(a), -L / 2 + L * t) for t in np.linspace(.02, .98, 9)]
@@ -251,7 +324,7 @@ def build_barrel_v2(newmodel, glyph, mushroom, crystal, dragon, PALETTE):
         m.add('B_Hoops', 'iron', torus(rad(t) + .008, .022, 28, 5), pos=(0, CY, -L / 2 + L * t), rot=(90, 0, 0))
     # Deckel vorne mit Knotenring (Leuchtzeichen je Stufe), hinterer Boden
     for z, mat in ((L / 2 + .005, 'wood'), (-L / 2 - .005, 'wood')):
-        m.add('B_Lid', mat, cyl(rad(0) - .02, .02, 16), pos=(0, CY, z), rot=(90, 0, 0))
+        m.add('B_Lid', mat, cyl(rad(0) - .02, .02, 32), pos=(0, CY, z), rot=(90, 0, 0))
     m.add('B_Lid', 'wood_warm', torus(.24, .018, 22, 4), pos=(0, CY + .02, L / 2 + .02), rot=(90, 0, 0))
     strands(m, 'B_Lid', 'wood', (0, CY + .02, L / 2 + .02), (0, CY + .02, L / 2 + .03), .27, turns=6, n=2, w=.012, t0=0, t1=1)
     # Holzzapfen statt Messinghahn
@@ -276,8 +349,8 @@ def build_barrel_v2(newmodel, glyph, mushroom, crystal, dragon, PALETTE):
     # Honigtoepfe und Krug
     jar(m, 'B_Props', (-.72, 0, .5), .26, .12)
     jar(m, 'B_Props', (-.62, 0, .78), .18, .085, lid=False)
-    for (x, y, z) in ((-.62, .19, .86), (-.72, .27, .58)):
-        m.add('B_Props', 'mead', sphere(.03, 6, 4), pos=(x, y, z), scl=(1, 1.6, 1))
+    for (x, y, z) in ((-.62, .115, .858), (-.72, .175, .605)):
+        m.add('B_Props', 'honey_drop', sphere(.026, 9, 6), pos=(x, y, z), scl=(1, 1.6, .5))      # liegt am Krug an
     mug(m, 'B_Props', (.68, 0, .72))
     # ---- Gaerzustaende
     top = CY + rad(.5)
@@ -316,7 +389,7 @@ def build_barrel_v2(newmodel, glyph, mushroom, crystal, dragon, PALETTE):
             lichen(m, P + 'Moss', [(rad(t) * math.cos(a) * 1.02, CY + rad(t) * math.sin(a) * 1.02, -L / 2 + L * t) for (a, t) in ((.35, .2), (.3, .5), (.4, .8), (2.8, .3), (2.75, .7), (.3, .97), (2.8, .97))], R, 'moss', .12, .3)
             vine(m, P + 'Vines', (-.4, .1, -.2), (.25, CY + .5, .1), .08, R, turns=1.2)
             cattails(m, P + 'Cattails', (-.75, 0, -.35), R, 4); cattails(m, P + 'Cattails', (.75, 0, -.2), R, 3)
-            glow_mush(m, P, (.55, 0, .25), R, 3, 'glow_gold'); glow_mush(m, P, (-.3, CY + .44, -.2), R, 3, 'glow_gold')
+            glow_mush(m, P, (.55, 0, .25), R, 3, 'glow_gold'); glow_mush(m, P, (-.16, 0, -.2), R, 3, 'glow_gold', lambda x, z: CY + math.sqrt(rad((z + L / 2) / L) ** 2 - x * x) + .015)
         elif n == 3:
             items = [((-.1, top - .02, -.2), .22, .14, (0, 0, 8)), ((.15, top - .03, .05), .14, .09, (0, 0, -10)), ((-.25, CY + .3, -.4), .12, .08, (0, 0, 40)),
                      ((-.75, 0, .2), .2, .13, (0, 0, 8)), ((.75, 0, -.3), .18, .11, (0, 0, -6)), ((.65, 0, .3), .1, .07, (0, 0, 10))]
@@ -333,7 +406,8 @@ def build_barrel_v2(newmodel, glyph, mushroom, crystal, dragon, PALETTE):
                 for a in (-.35, -.1, .15, math.pi - .15, math.pi + .1, math.pi + .35):
                     rr = rad(t) + .025
                     crystal(m, P + 'Icicles', 'ice', (rr * math.cos(a), CY + rr * math.sin(a), -L / 2 + L * t), (0, -1, 0), .016, R.uniform(.05, .16), 4)
-            snow(m, P + 'Snow', [((0, top + .02, z), (.26, .05, .18)) for z in (-.42, 0, .42)] + [((s * .47, .67, z), (.12, .04, .12)) for s in (-1, 1) for z in (-.42, .42)] +
+            m.add(P + 'Snow', 'frost', barrel_snow(rad, L), pos=(0, CY, -L / 2))
+            snow(m, P + 'Snow', [((s * .47, .67, z), (.12, .04, .12)) for s in (-1, 1) for z in (-.42, .42)] +
                  [((x, .03, z), (.2, .04, .16)) for (x, z) in ((-.6, -.55), (.6, -.6), (-.85, .2), (.85, .25))])
     return m
 
@@ -352,7 +426,7 @@ def build_rack_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PALETT
         wraps(m, 'B_Rope', 'rope', apex, (1, 0, 0), .14, n=3, r=.02)
         for y in (1.3, .75):
             wraps(m, 'B_Rope', 'rope', (s * (W + .03), y, 0), (1, 0, 0), .11, n=2, r=.016)
-        m.add('B_Frame', 'stone', jitter(sphere(1, 7, 5), .15, 3 + s), pos=(s * (W + .08), .06, 0), scl=(.28, .1, .5), flat=True)
+        m.add('B_Frame', 'stone', jitter(sphere(1, 12, 7), .06, 3 + s), pos=(s * (W + .08), .06, 0), scl=(.28, .1, .5), flat=True)
     log(m, 'B_Beam', 'wood_dark', (-W - .22, H, 0), (W + .22, H, 0), .075, seed=11, bumps=4)
     log(m, 'B_Beam', 'wood', (-W + .02, 1.3, 0), (W - .02, 1.3, 0), .05, seed=12, bumps=3)
     log(m, 'B_Beam', 'wood', (-W + .05, .75, 0), (W - .05, .75, 0), .045, seed=13, bumps=3)
@@ -362,10 +436,7 @@ def build_rack_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PALETT
         x = -.78 + i * .223; L = R.uniform(.34, .48)
         m.add('D_String', 'rope', tube([(x, H - .05, 0), (x, H - .14, 0)], .008, seg=4))
         m.add('D_String', 'rope', torus(.035, .01, 10, 4), pos=(x, H - .17, 0))
-        for k in range(5):
-            ang = 2 * math.pi * k / 5; dx, dz = .05 * math.cos(ang), .05 * math.sin(ang)
-            m.add('D_' + c, c, cone(.05, L, 6), pos=(x + dx * .4, H - .16, dz * .4), rot=(180 + dz * 300, 0, -dx * 300))
-        m.add('D_Stems', 'herb_stem', cyl(.03, .1, 6), pos=(x, H - .2, 0))
+        herb_bundle(m, c, x, H - .13, 0, L, R)
     # Mittlere Stange: Pilzketten, Fleischstreifen, Fische
     for x in (-.75, -.6):
         m.add('D_String', 'rope', tube([(x, 1.28, 0), (x, .85, 0)], .007, seg=4))
@@ -374,17 +445,16 @@ def build_rack_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PALETT
     for i, x in enumerate((-.36, -.24, -.12, 0.0, .12)):
         L = R.uniform(.32, .42)
         m.add('D_String', 'rope', tube([(x, 1.29, 0), (x, 1.22, 0)], .007, seg=4))
-        m.add('D_Meat', 'meat', box((.07, L, .025)), pos=(x, 1.22 - L / 2, 0), rot=(0, R.uniform(-10, 10), R.uniform(-4, 4)))
+        meat_strip(m, 'D_Meat', x, 1.235, 0, L, R)
     for x in (.36, .52, .68):
         m.add('D_String', 'rope', tube([(x, 1.29, 0), (x, 1.18, 0)], .007, seg=4))
-        m.add('D_Fish', 'fish', sphere(1, 8, 6), pos=(x, .98, 0), scl=(.045, .2, .1))
-        m.add('D_Fish', 'fish', cone(.09, .1, 4), pos=(x, .78, 0), rot=(180, 0, 0), scl=(.35, 1, 1))
+        dried_fish(m, x, 1.17, 0)
     # Korb, Brett mit Fleisch, Schale mit Pilzen, Runenstein, Laterne
     m.add('B_Props', 'rope', lathe([(0, 0), (.16, 0), (.2, .2), (.18, .2), (.14, .02), (0, .02)], 12), pos=(-.3, 0, .55))
     m.add('B_Props', 'rope', torus(.11, .012, 12, 4), pos=(-.3, .3, .55), rot=(90, 0, 0))
     m.add('B_Props', 'herb_purple', dome(.17, .08, 10, 3), pos=(-.3, .18, .55))
     m.add('B_Props', 'wood', box((.42, .05, .22)), pos=(.15, .03, .62), rot=(0, -8, 0))
-    for k in range(4): m.add('B_Props', 'meat', box((.07, .03, .18)), pos=(.0 + k * .09, .07, .62), rot=(0, -8, 0))
+    for k in range(4): m.add('B_Props', 'meat', loft([(-.09, 0, 0), (-.04, .004, 0), (.04, 0, 0), (.09, -.004, 0)], [(.01, .025), (.017, .036), (.016, .034), (.008, .02)], seg=9, power=.8, smooth=2), pos=(.0 + k * .09, .07, .62), rot=(0, 82, 0))
     m.add('B_Props', 'wood', lathe([(0, 0), (.12, 0), (.16, .08), (.14, .08), (0, .02)], 12), pos=(.55, 0, .55))
     for k in range(5): m.add('B_Props', 'mush_dry', dome(.04, .03, 7, 3), pos=(.55 + R.uniform(-.06, .06), .07, .55 + R.uniform(-.06, .06)))
     anchor = runestone(m, 'B_Runestone', (W + .5, 0, .25), yaw=-25, h=1.0, w=.3, d=.15, seed=8)
@@ -420,8 +490,8 @@ def build_rack_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PALETT
                 crystal(m, P + 'Icicles', 'ice', (x, H - .07, R.uniform(-.04, .04)), (0, -1, 0), .02, R.uniform(.06, .22), 4)
             for x in np.linspace(-W + .1, W - .1, 8):
                 crystal(m, P + 'Icicles', 'ice', (x, 1.26, R.uniform(-.03, .03)), (0, -1, 0), .015, R.uniform(.04, .12), 4)
-            snow(m, P + 'Snow', [((x, H + .07, 0), (.22, .045, .1)) for x in (-.7, -.25, .25, .7)] + [((s * (W + .08), .14, 0), (.3, .06, .45)) for s in (-1, 1)] +
-                 [((W + .5, 1.02, .25), (.26, .05, .14)), ((-.3, .32, .55), (.16, .03, .16))])
+            snow(m, P + 'Snow', [((x, H + .07, 0), (.24, .045, .065), (0, .035)) for x in (-.7, -.25, .25, .7)] +
+                 [((W + .5, 1.035, .25), (.13, .04, .08), (.035, .035))])
     return m
 
 
@@ -436,14 +506,14 @@ def build_distillery_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, 
             a = 2 * math.pi * i / 11 + layer * .28
             if 1.15 <= a <= 2.0 and layer == 0: continue
             s = R.uniform(.85, 1.15)
-            m.add('B_Base', 'stone', jitter(sphere(1, 7, 5), .16, i + layer * 20), pos=(fx + rr * math.cos(a), y, rr * math.sin(a)), scl=(sz * 1.2 * s, sz * .8, sz * s), rot=(0, -math.degrees(a), 0), flat=True)
+            m.add('B_Base', 'stone', jitter(sphere(1, 9, 7), .12, i + layer * 20), pos=(fx + rr * math.cos(a), y, rr * math.sin(a)), scl=(sz * 1.2 * s, sz * .8, sz * s), rot=(0, -math.degrees(a), 0), flat=True)
     m.add('B_Base', 'stone_dark', cyl(.42, .06, 14), pos=(fx, .4, 0))
     m.add('B_Base', 'stone', jitter(sphere(1, 7, 5), .1, 5), pos=(fx, .3, .42), scl=(.2, .07, .1), flat=True)
     m.add('B_Embers', 'ember', sphere(.14, 8, 5), pos=(fx, .06, .12), scl=(1.2, .45, 1))
     for k in range(3): m.add('B_Embers', 'wood_dark', cyl(.035, .3, 6), pos=(fx - .12 + k * .12, .07, .0), rot=(90, k * 20, 0))
     # ---- Kupferblase mit Haube und Hals
     prof = [(0, 0), (.3, 0), (.37, .12), (.39, .3), (.36, .46), (.26, .58), (.12, .66), (.1, .72), None, (.1, .72), (.13, .74), (.13, .8), (0, .82)]
-    m.add('B_Flask', 'copper', lathe(prof, 16), pos=(fx, .43, 0))
+    m.add('B_Flask', 'copper', lathe(prof, 28), pos=(fx, .43, 0))
     for y in (.52, .7, .87):
         m.add('B_Flask', 'iron', torus(.38 if y < .8 else .34, .016, 22, 4), pos=(fx, y, 0))
     for s in (-1, 1): m.add('B_Flask', 'iron', torus(.06, .016, 10, 4), pos=(fx + s * .39, .7, 0), rot=(0, 0, 90))
@@ -501,6 +571,6 @@ def build_distillery_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, 
                 crystal(m, P + 'Icicles', 'ice', (x, 1.52, -.05 + R.uniform(-.03, .03)), (0, -1, 0), .02, R.uniform(.06, .2), 4)
             for a in np.linspace(0, 6.28, 9, endpoint=False):
                 crystal(m, P + 'Icicles', 'ice', (fx + .4 * math.cos(a), .42, .4 * math.sin(a)), (0, -1, 0), .015, R.uniform(.05, .12), 4)
-            snow(m, P + 'Snow', [((fx, 1.27, 0), (.14, .04, .14)), ((fx, .44, 0), (.45, .04, .45)), ((cx, 1.64, -.05), (.5, .045, .1)), ((cx + .82, .97, .1), (.24, .05, .13))] +
+            snow(m, P + 'Snow', [((fx, 1.265, 0), (.11, .035, .11), (.02, .02)), ((cx - .2, 1.635, -.05), (.22, .04, .05), (0, .03)), ((cx + .12, 1.635, -.05), (.16, .035, .05), (0, .03)), ((cx + .82, .985, .1), (.12, .04, .08), (.035, .035))] +
                  [((x, .03, z), (.2, .04, .16)) for (x, z) in ((fx - .5, .4), (cx + .5, .55), (-.05, .4))])
     return m

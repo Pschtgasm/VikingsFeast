@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0 (Real surfaces, includes test versions 2.5.1 to 2.5.4)
+- **Real surfaces for every model**, with relief instead of flat colours: stations, dishes, feasts, rations, lures, feed sacks, meads and scrolls. Wood grain, stone, metal, clay and ice, crust, bread, soup, berries, scales, cloth, fur and more.
+- Reshaped at the stations: dragons with scales, herb bundles, meat strips, dried fish, runestone and snow. Round parts are smoother.
+- Lighter wood, one closed snow cover on the Fermentation Barrel. The honey on its jars no longer glows at night, and honey and mushrooms no longer float.
+- Recipes, values and config are unchanged.
+
 ## 2.5.0 (Lures and the set table, includes test versions 2.4.1 to 2.4.5)
 - New: **lures**, one for each biome, crafted at the Runic Cauldron (own group **Lures**, 3 per recipe). Use a lure to throw it about 8 m. Matching creatures within 20 m drop everything, even in combat, walk to it and eat for 8 seconds. Up to 3 creatures per lure; a hit ends the distraction. Afterwards they are full for 60 seconds.
   - Game lure (level 1): deer, boars, necks. Raspberries 4, Dandelion 3, Honey 1.

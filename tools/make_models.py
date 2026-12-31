@@ -6,6 +6,7 @@ import math, os, random, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from meshlib import *
+from meshlib import _catmull
 import stations_v2 as v2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,8 +15,8 @@ OUT = os.path.join(HERE, '..', 'Models')
 PALETTE = {  # Valheim-Stil: gedaempfte, dunklere Farben, wenig Leuchten; Zeichen (rune_*) leuchten etwas staerker
     'stone': ((0.36, 0.35, 0.33), (0.00, 0.00, 0.00)),
     'stone_dark': ((0.22, 0.21, 0.20), (0.00, 0.00, 0.00)),
-    'wood': ((0.30, 0.20, 0.12), (0.00, 0.00, 0.00)),
-    'wood_dark': ((0.17, 0.12, 0.08), (0.00, 0.00, 0.00)),
+    'wood': ((0.42, 0.29, 0.18), (0.00, 0.00, 0.00)),
+    'wood_dark': ((0.29, 0.20, 0.13), (0.00, 0.00, 0.00)),
     'wood_pale': ((0.45, 0.38, 0.28), (0.00, 0.00, 0.00)),
     'wood_warm': ((0.44, 0.29, 0.16), (0.00, 0.00, 0.00)),
     'iron': ((0.12, 0.12, 0.13), (0.00, 0.00, 0.00)),
@@ -35,6 +36,7 @@ PALETTE = {  # Valheim-Stil: gedaempfte, dunklere Farben, wenig Leuchten; Zeiche
     'mush_stem': ((0.70, 0.68, 0.62), (0.00, 0.00, 0.00)),
     'ice': ((0.34, 0.43, 0.52), (0.03, 0.06, 0.09)),
     'ice_deep': ((0.26, 0.36, 0.48), (0.03, 0.08, 0.15)),
+    'dragon': ((0.31, 0.38, 0.45), (0.01, 0.02, 0.03)),
     'frost': ((0.44, 0.48, 0.53), (0.00, 0.00, 0.00)),
     'glass': ((0.38, 0.48, 0.54), (0.02, 0.05, 0.08)),
     'glass_green': ((0.30, 0.40, 0.19), (0.03, 0.07, 0.01)),
@@ -58,6 +60,7 @@ PALETTE = {  # Valheim-Stil: gedaempfte, dunklere Farben, wenig Leuchten; Zeiche
     'mush_dry': ((0.52, 0.36, 0.22), (0.00, 0.00, 0.00)),
     'void': ((0.04, 0.04, 0.05), (0.00, 0.00, 0.00)),
     'mead': ((0.88, 0.56, 0.14), (0.40, 0.22, 0.04)),
+    'honey_drop': ((0.62, 0.36, 0.09), (0.02, 0.01, 0.00)),
     'foam': ((0.86, 0.82, 0.70), (0.00, 0.00, 0.00)),
     'rune_gold': ((0.95, 0.70, 0.25), (0.60, 0.38, 0.08)),
     'rune_green': ((0.55, 0.85, 0.25), (0.30, 0.60, 0.08)),
@@ -65,8 +68,17 @@ PALETTE = {  # Valheim-Stil: gedaempfte, dunklere Farben, wenig Leuchten; Zeiche
     'rune_blue': ((0.60, 0.85, 1.00), (0.25, 0.50, 0.70)),
 }
 
+# Oberflaeche je Material (Ordner Textures) und Kacheln je Meter; leuchtende Teile bleiben glatt
+TEX = {}
+for _names, _t in (('wood wood_dark wood_pale wood_warm', ('wood', 1.3)), ('stone stone_dark', ('stone', 1.1)), ('iron copper copper_dark', ('metal', 2.0)),
+                   ('rope', ('rope', 2.2)), ('leaf moss herb_red herb_orange herb_yellow herb_green herb_purple herb_stem', ('plant', 2.6)),
+                   ('antler bone', ('bone', 1.6)), ('ice ice_deep crystal_green crystal_blue crystal_purple', ('ice', 1.5)), ('dragon', ('scales', 1.7)),
+                   ('frost foam', ('snow', 1.2)), ('clay', ('clay', 2.0)), ('cloth', ('cloth', 2.0)), ('meat', ('meat', 3.0)), ('fish', ('scales', 4.0)),
+                   ('cap_purple mush_stem mush_dry cap_glow wax', ('mushroom', 2.2))):
+    for _k in _names.split(): TEX[_k] = _t
+
 def newmodel(name, used):
-    m = Model(name)
+    m = Model(name); m.auto = False; m.tex = {k: TEX[k] for k in used if k in TEX}
     for k in used: m.mat(k, *PALETTE[k])
     return m
 
@@ -124,8 +136,8 @@ def mushroom(m, capp, stemp, spotp, base, R, H, tilt=(0, 0, 0), seed=0, capmat='
     rm = rotm(*tilt)
     top = np.array(base) + rm @ np.array([0, stem_h, 0])
     mid = np.array(base) + rm @ np.array([0, stem_h * .5, 0]) + np.array([.02, 0, 0])
-    m.add(stemp, 'mush_stem', tube([base, mid, top], [R * .22, R * .16, R * .13], seg=7, smooth=3))
-    m.add(capp, capmat, dome(R, H, 12, 5), pos=tuple(top), rot=tilt)
+    m.add(stemp, 'mush_stem', tube([base, mid, top], [R * .22, R * .16, R * .13], seg=9, smooth=3))
+    m.add(capp, capmat, dome(R, H, 18, 6), pos=tuple(top), rot=tilt)
     for i in range(6):
         t = rnd.uniform(.35, 1.1); ph = rnd.uniform(0, 6.28)
         p = np.array([R * math.sin(t) * math.cos(ph) * 1.0, H * math.cos(t), R * math.sin(t) * math.sin(ph)]) * 1.02
@@ -144,17 +156,26 @@ def rocks(m, part, mat, n, radius, y, size, seed, arc=(0, 2 * math.pi)):
               scl=(size * 1.1 * s, size * .7 * s, size * .95 * s), rot=(0, -math.degrees(a), 0), flat=True)
 
 def dragon(m, ice, eye, pos, yaw, k=1.0):
+    """Geschnitzter Drachenkopf: Schaedel mit Stirnwulst, Schnauze, offener Kiefer, Hoerner, Kamm. +X = Blickrichtung."""
     p = (pos, (0, yaw, 0), k)
-    m.add(ice, 'ice', box((.36, .2, .24)), pos=(.18, 0, 0), parent=p)
-    m.add(ice, 'ice', box((.3, .12, .16)), pos=(.46, -.03, 0), rot=(0, 0, -6), parent=p)
-    m.add(ice, 'ice', box((.34, .05, .17)), pos=(.4, -.14, 0), rot=(0, 0, -9), parent=p)
+    m.add(ice, 'dragon', loft([(-.12, .0, 0), (0, .02, 0), (.12, .035, 0), (.24, .02, 0), (.36, -.015, 0), (.48, -.03, 0), (.58, -.035, 0), (.635, -.06, 0)],
+                              [(.10, .10), (.125, .135), (.13, .14), (.105, .115), (.068, .082), (.06, .072), (.058, .07), (.03, .04)], seg=12, power=.8, smooth=2), parent=p)
+    m.add(ice, 'dragon', loft([(.0, -.09, 0), (.14, -.13, 0), (.3, -.165, 0), (.45, -.185, 0), (.555, -.175, 0)],
+                              [(.05, .095), (.04, .09), (.028, .065), (.024, .055), (.016, .03)], seg=10, power=.8, smooth=2), parent=p)
+    m.add(ice, 'dragon', loft([(-.02, .13, 0), (.1, .165, 0), (.2, .13, 0), (.34, .06, 0)], [(.02, .015), (.03, .03), (.028, .025), (.012, .012)], seg=6, smooth=2), parent=p)   # Nasenkamm
     for s in (-1, 1):
-        m.add(ice, 'ice', tube([(.05, .1, s * .08), (-.12, .22, s * .13), (-.3, .26, s * .18)], [.04, .03, .008], seg=5, smooth=3), parent=p)
-        m.add(ice, 'frost', cone(.025, .07, 5), pos=(.58, -.1, s * .05), rot=(180, 0, 0), parent=p)
-        m.add(eye, 'glow_blue', sphere(.035, 6, 4), pos=(.24, .07, s * .125), parent=p)
-        m.add(ice, 'ice', cone(.03, .09, 5), pos=(.5, .06, s * .06), parent=p)
-    for i in range(3):
-        m.add(ice, 'ice_deep', cone(.04, .12, 5), pos=(-.02 - i * .1, .1, 0), rot=(0, 0, 70), parent=p)
+        m.add(ice, 'dragon', loft([(.1, .115, s * .105), (.2, .118, s * .118), (.3, .07, s * .095)], [(.028, .035), (.03, .034), (.012, .014)], seg=7, smooth=2), parent=p)      # Augenwulst
+        m.add(ice, 'ice_deep', tube([(.0, .1, s * .09), (-.13, .19, s * .15), (-.3, .22, s * .19), (-.44, .31, s * .2)], [.042, .036, .024, .005], seg=7, smooth=3), parent=p)  # Horn
+        m.add(ice, 'ice_deep', tube([(-.02, .0, s * .12), (-.13, .03, s * .19), (-.25, .1, s * .22)], [.03, .022, .004], seg=6, smooth=3), parent=p)
+        m.add(ice, 'ice_deep', tube([(.02, -.09, s * .1), (-.07, -.12, s * .15), (-.17, -.1, s * .17)], [.022, .016, .003], seg=5, smooth=2), parent=p)
+        m.add(ice, 'dragon', sphere(.026, 8, 5), pos=(.57, .005, s * .04), parent=p)                                                                                          # Nuestern
+        for x, h in ((.57, .075), (.49, .05), (.42, .045), (.35, .035)):
+            m.add(ice, 'frost', cone(.013, h, 5), pos=(x, -.075, s * (.05 if x < .55 else .035)), rot=(180, 0, 0), parent=p)
+        for x, h in ((.52, .05), (.45, .04), (.38, .035)):
+            m.add(ice, 'frost', cone(.011, h, 5), pos=(x, -.17, s * .042), parent=p)
+        m.add(eye, 'glow_blue', sphere(1, 8, 6), pos=(.215, .072, s * .108), scl=(.034, .02, .016), rot=(0, 0, -14), parent=p)
+    for i in range(4):
+        m.add(ice, 'ice_deep', cone(.035 - i * .003, .13 - i * .012, 5), pos=(.02 - i * .075, .12 - i * .01, 0), rot=(0, 0, 38 + i * 6), scl=(1, 1, .45), parent=p)
 
 # =================================================================== gemeinsame Deko fuer die Erweiterungen
 THEME = {2: dict(rune='glow_green', crystal='crystal_green', glass='glass_green', core='crystal_green'),
@@ -165,9 +186,9 @@ def allmats(name): return newmodel(name, list(PALETTE.keys()))
 
 def skull(m, P, pos, yaw=0, k=1.0):
     p = (pos, (0, yaw, 0), k)
-    m.add(P + 'Skull', 'bone', sphere(.21, 9, 7), scl=(1.0, .9, 1.15), parent=p)
-    m.add(P + 'Skull', 'bone', box((.2, .12, .22)), pos=(0, -.14, .2), parent=p)
-    m.add(P + 'Skull', 'bone', box((.17, .05, .18)), pos=(0, -.22, .17), parent=p)
+    m.add(P + 'Skull', 'bone', jitter(sphere(.21, 14, 10), .035, 5), scl=(1.0, .9, 1.15), parent=p)
+    m.add(P + 'Skull', 'bone', loft([(-.12, .02, 0), (0, 0, 0), (.13, -.02, 0)], [(.075, .1), (.065, .095), (.045, .07)], seg=10, power=.75, smooth=2), rot=(0, -90, 0), pos=(0, -.13, .2), parent=p)
+    m.add(P + 'Skull', 'bone', loft([(-.1, .02, 0), (0, 0, 0), (.1, 0, 0)], [(.025, .085), (.024, .08), (.018, .055)], seg=8, power=.75), rot=(0, -90, 0), pos=(0, -.22, .17), parent=p)
     for s in (-1, 1):
         m.add(P + 'SkullEyes', 'glow_green', sphere(.045, 6, 4), pos=(s * .08, .01, .22), parent=p)
         m.add(P + 'Skull', 'antler', tube([(s * .1, .1, 0), (s * .3, .23, 0), (s * .5, .5, 0), (s * .48, .73, 0)], [.055, .045, .03, .008], seg=6, smooth=4), parent=p)
@@ -212,14 +233,17 @@ def frost_caps(m, P, items):
         m.add(P + 'Frost', 'frost', sphere(1, 8, 5), pos=pos, scl=sc, flat=True)
 
 def dragon_neck(m, P, base, s, k=1.0):
-    rel = np.array([(0, 0, 0), (s * .12, .3, 0), (-s * .03, .62, 0), (-s * .33, .74, 0)]) * k
+    rel = np.array([(0, 0, 0), (s * .12, .3, 0), (-s * .03, .62, 0), (-s * .27, .73, 0)]) * k
     pts = np.array(base) + rel
-    m.add(P + 'Dragons', 'ice', tube(pts, np.array([.13, .11, .095, .085]) * k, seg=7, smooth=4))
-    for i in range(3):
-        t = (i + 1) / 4
-        p = pts[0] * (1 - t) + pts[2] * t + np.array([s * .08 * k, .02, 0])
-        m.add(P + 'Dragons', 'ice_deep', cone(.035 * k, .11 * k, 5), pos=tuple(p), rot=(0, 0, -s * 40))
-    dragon(m, P + 'Dragons', P + 'DragonEyes', tuple(pts[-1]), 0 if s < 0 else 180, k=k)
+    part = P + 'Dragons'
+    m.add(part, 'dragon', tube(pts, np.array([.14, .115, .1, .1]) * k, seg=12, smooth=5))
+    fine = _catmull(pts, 8)
+    for i in range(2, len(fine) - 2, 2):          # Rueckenkamm entlang der Aussenseite
+        t = fine[i + 1] - fine[i - 1]; t /= np.linalg.norm(t); out = np.array([t[1], -t[0], 0.]) * s
+        r = float(np.interp(i / (len(fine) - 1), [0, .33, .67, 1], [.14, .115, .1, .1])) * k
+        m.add(part, 'ice_deep', cone(.034 * k, .13 * k, 5), pos=tuple(fine[i] + out * r * .82), rot=look_rot(out - t * .75), scl=(1, 1, 1))
+    m.add(part, 'dragon', torus(.135 * k, .03 * k, 16, 6), pos=tuple(pts[0] + np.array([0, .05 * k, 0])), rot=(0, 0, -s * 12))
+    dragon(m, part, P + 'DragonEyes', tuple(pts[-1]), 0 if s < 0 else 180, k=k)
 
 def lamp(m, P, pos, glow):
     x, y, z = pos
@@ -264,6 +288,16 @@ def build_keg():
         m.add('K_Horns', 'mead', sphere(.04, 8, 4), pos=pts[-1], scl=(1, .25, 1))
     return m
 
+def preview_pot(c):
+    """Vanilla-Topf und Feuer, nur fuer Vorschaubilder."""
+    c.add('X_Pot', 'iron', lathe([(0, .35), (.32, .38), (.46, .55), (.48, .75), (.44, .92), (.47, .95), (.4, .95), (.38, .9), (0, .88)], 16))
+    c.add('X_Pot', 'mead', cyl(.39, .02, 14), pos=(0, .86, 0))
+    for k in range(3):
+        a = 2 * math.pi * k / 3
+        c.add('X_Pot', 'iron', tube([(.36 * math.cos(a), .45, .36 * math.sin(a)), (.5 * math.cos(a), 0, .5 * math.sin(a))], .025, seg=5))
+        c.add('X_Pot', 'wood_dark', cyl(.05, .55, 6), pos=(-.27 * math.cos(a), .06, -.27 * math.sin(a)), rot=(90, math.degrees(a) + 90, 0))
+    c.add('X_Pot', 'ember', sphere(.16, 8, 5), pos=(0, .05, 0), scl=(1.3, .5, 1.3))
+
 if __name__ == '__main__':
     previews = '--no-preview' not in sys.argv
     models = [v2.build_cauldron_v2(newmodel, glyph, mushroom, crystal, dragon_neck, skull, PALETTE),
@@ -275,13 +309,7 @@ if __name__ == '__main__':
     if previews:
         c, b, r, d = models
         # Nur fuer die Vorschau (nach dem Export): Platzhalter fuer Vanilla-Topf und Feuer, die im Spiel dazukommen
-        c.add('X_Pot', 'iron', lathe([(0, .35), (.32, .38), (.46, .55), (.48, .75), (.44, .92), (.47, .95), (.4, .95), (.38, .9), (0, .88)], 16))
-        c.add('X_Pot', 'mead', cyl(.39, .02, 14), pos=(0, .86, 0))
-        for k in range(3):
-            a = 2 * math.pi * k / 3
-            c.add('X_Pot', 'iron', tube([(.36 * math.cos(a), .45, .36 * math.sin(a)), (.5 * math.cos(a), 0, .5 * math.sin(a))], .025, seg=5))
-            c.add('X_Pot', 'wood_dark', cyl(.05, .55, 6), pos=(-.27 * math.cos(a), .06, -.27 * math.sin(a)), rot=(90, math.degrees(a) + 90, 0))
-        c.add('X_Pot', 'ember', sphere(.16, 8, 5), pos=(0, .05, 0), scl=(1.3, .5, 1.3))
+        preview_pot(c)
         def stage(n): return lambda p: p.startswith(('B_', 'X_', 'S%d_' % n))
         tiles = [('Stufe %d' % n, render(c, 28, 17, include=stage(n), center=(.2, 1.1, 0), dist=5.6, zoom=.66)) for n in (1, 2, 3, 4)]
         sheet(os.path.join(HERE, 'preview_cauldron.png'), tiles)

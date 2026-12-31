@@ -1,32 +1,39 @@
-newmtl l_mist
-Kd 0.240 0.290 0.370
-Ke 0.000 0.000 0.000
-
-newmtl l_silk
-Kd 0.800 0.740 0.720
-Ke 0.000 0.000 0.000
-
-newmtl l_stem
-Kd 0.880 0.740 0.480
-Ke 0.000 0.000 0.000
-
-newmtl l_mage
-Kd 0.420 0.220 0.580
-Ke 0.050 0.010 0.090
-
-newmtl l_glow
-Kd 0.980 0.720 0.300
-Ke 0.600 0.360 0.100
-
-newmtl l_pouch
-Kd 0.440 0.070 0.070
-Ke 0.000 0.000 0.000
-
 newmtl l_cord
 Kd 0.600 0.450 0.240
 Ke 0.000 0.000 0.000
+map_Kd rope
 
 newmtl l_honey
 Kd 0.950 0.560 0.080
 Ke 0.140 0.070 0.000
+map_Kd broth
+
+newmtl l_stem
+Kd 0.880 0.740 0.480
+Ke 0.000 0.000 0.000
+map_Kd veg
+
+newmtl l_pouch
+Kd 0.440 0.070 0.070
+Ke 0.000 0.000 0.000
+map_Kd cloth
+
+newmtl l_mist
+Kd 0.240 0.290 0.370
+Ke 0.000 0.000 0.000
+map_Kd cloth
+
+newmtl l_silk
+Kd 0.800 0.740 0.720
+Ke 0.000 0.000 0.000
+map_Kd cloth
+
+newmtl l_mage
+Kd 0.420 0.220 0.580
+Ke 0.050 0.010 0.090
+map_Kd mushroom
+
+newmtl l_glow
+Kd 0.980 0.720 0.300
+Ke 0.600 0.360 0.100
 

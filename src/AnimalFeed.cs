@@ -169,9 +169,9 @@ namespace VikingFoodPlus
             var icon = LoadSprite("Feed_" + f.Id);
             if (icon != null) sh.m_icons = new[] { icon };
             drop.m_itemData.m_dropPrefab = go;
-            // Eigenes Modell (tools/make_feeds.py -> Models/VFP_Feed_<Id>.obj), sonst eingefaerbter Gerstenmehl-Sack
+            // Eigenes Modell (tools/make_feeds.py -> Models/VFP_Feed_<Id>.vfm), sonst eingefaerbter Gerstenmehl-Sack
             string model = "VFP_Feed_" + f.Id;
-            bool haveModel = typeof(VikingFoodPlus).Assembly.GetManifestResourceStream("VikingFoodPlus.Models." + model + ".obj") != null;
+            bool haveModel = ModelLoader.Has(model);
             bool modelOk = false;
             if (haveModel)
             {

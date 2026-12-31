@@ -1,54 +1,67 @@
 newmtl stone
 Kd 0.360 0.350 0.330
 Ke 0.000 0.000 0.000
+map_Kd stone
 
 newmtl stone_dark
 Kd 0.220 0.210 0.200
 Ke 0.000 0.000 0.000
+map_Kd stone
 
 newmtl wood
-Kd 0.300 0.200 0.120
+Kd 0.420 0.290 0.180
 Ke 0.000 0.000 0.000
+map_Kd wood
 
 newmtl wood_dark
-Kd 0.170 0.120 0.080
+Kd 0.290 0.200 0.130
 Ke 0.000 0.000 0.000
+map_Kd wood
 
 newmtl wood_pale
 Kd 0.450 0.380 0.280
 Ke 0.000 0.000 0.000
+map_Kd wood
 
 newmtl wood_warm
 Kd 0.440 0.290 0.160
 Ke 0.000 0.000 0.000
+map_Kd wood
 
 newmtl iron
 Kd 0.120 0.120 0.130
 Ke 0.000 0.000 0.000
+map_Kd metal
 
 newmtl copper
 Kd 0.500 0.300 0.160
 Ke 0.000 0.000 0.000
+map_Kd metal
 
 newmtl rope
 Kd 0.450 0.380 0.250
 Ke 0.000 0.000 0.000
+map_Kd rope
 
 newmtl leaf
 Kd 0.200 0.300 0.120
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl moss
 Kd 0.240 0.320 0.140
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl antler
 Kd 0.620 0.560 0.420
 Ke 0.000 0.000 0.000
+map_Kd bone
 
 newmtl bone
 Kd 0.700 0.650 0.500
 Ke 0.000 0.000 0.000
+map_Kd bone
 
 newmtl glow_gold
 Kd 0.750 0.480 0.160
@@ -69,30 +82,42 @@ Ke 0.120 0.240 0.340
 newmtl crystal_green
 Kd 0.400 0.550 0.250
 Ke 0.060 0.140 0.030
+map_Kd ice
 
 newmtl crystal_blue
 Kd 0.400 0.500 0.660
 Ke 0.030 0.060 0.140
+map_Kd ice
 
 newmtl cap_purple
 Kd 0.300 0.280 0.440
 Ke 0.030 0.030 0.080
+map_Kd mushroom
 
 newmtl mush_stem
 Kd 0.700 0.680 0.620
 Ke 0.000 0.000 0.000
+map_Kd mushroom
 
 newmtl ice
 Kd 0.340 0.430 0.520
 Ke 0.030 0.060 0.090
+map_Kd ice
 
 newmtl ice_deep
 Kd 0.260 0.360 0.480
 Ke 0.030 0.080 0.150
+map_Kd ice
+
+newmtl dragon
+Kd 0.310 0.380 0.450
+Ke 0.010 0.020 0.030
+map_Kd scales
 
 newmtl frost
 Kd 0.440 0.480 0.530
 Ke 0.000 0.000 0.000
+map_Kd snow
 
 newmtl glass
 Kd 0.380 0.480 0.540
@@ -109,50 +134,62 @@ Ke 0.030 0.030 0.080
 newmtl herb_red
 Kd 0.480 0.220 0.140
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl herb_orange
 Kd 0.550 0.360 0.160
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl herb_yellow
 Kd 0.550 0.480 0.220
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl herb_green
 Kd 0.300 0.380 0.160
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl meat
 Kd 0.500 0.220 0.180
 Ke 0.000 0.000 0.000
+map_Kd meat
 
 newmtl fish
 Kd 0.550 0.550 0.500
 Ke 0.000 0.000 0.000
+map_Kd scales
 
 newmtl clay
 Kd 0.460 0.280 0.170
 Ke 0.000 0.000 0.000
+map_Kd clay
 
 newmtl cloth
 Kd 0.550 0.500 0.400
 Ke 0.000 0.000 0.000
+map_Kd cloth
 
 newmtl wax
 Kd 0.550 0.100 0.080
 Ke 0.000 0.000 0.000
+map_Kd mushroom
 
 newmtl copper_dark
 Kd 0.300 0.170 0.090
 Ke 0.000 0.000 0.000
+map_Kd metal
 
 newmtl crystal_purple
 Kd 0.550 0.350 0.800
 Ke 0.300 0.140 0.450
+map_Kd ice
 
 newmtl cap_glow
 Kd 0.500 0.300 0.700
 Ke 0.220 0.100 0.340
+map_Kd mushroom
 
 newmtl ember
 Kd 0.950 0.420 0.100
@@ -165,14 +202,17 @@ Ke 0.100 0.200 0.030
 newmtl herb_purple
 Kd 0.400 0.260 0.480
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl herb_stem
 Kd 0.420 0.360 0.200
 Ke 0.000 0.000 0.000
+map_Kd plant
 
 newmtl mush_dry
 Kd 0.520 0.360 0.220
 Ke 0.000 0.000 0.000
+map_Kd mushroom
 
 newmtl void
 Kd 0.040 0.040 0.050
@@ -182,9 +222,14 @@ newmtl mead
 Kd 0.880 0.560 0.140
 Ke 0.400 0.220 0.040
 
+newmtl honey_drop
+Kd 0.620 0.360 0.090
+Ke 0.020 0.010 0.000
+
 newmtl foam
 Kd 0.860 0.820 0.700
 Ke 0.000 0.000 0.000
+map_Kd snow
 
 newmtl rune_gold
 Kd 0.950 0.700 0.250

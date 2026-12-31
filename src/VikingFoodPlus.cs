@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace VikingFoodPlus
 {
-    [BepInPlugin(Guid, "Viking Feast", "2.5.0")]
+    [BepInPlugin(Guid, "Viking Feast", "2.6.0")]
     [BepInDependency(Jotunn.Main.ModGuid)]
     public partial class VikingFoodPlus : BaseUnityPlugin
     {
@@ -307,7 +307,7 @@ namespace VikingFoodPlus
                 catch (Exception ex) { Logger.LogError("Gedeckte Tafel: " + ex); }
             }
             try { RegisterTranslations(); } catch (Exception ex) { Logger.LogError("Localization: " + ex); }
-            Logger.LogInfo("Viking Feast 2.5.0 registration complete.");
+            Logger.LogInfo("Viking Feast 2.6.0 registration complete.");
         }
 
         private void RegisterStation()
@@ -885,7 +885,7 @@ namespace VikingFoodPlus
 
         /// <summary>Gerichte mit eigenem 3D-Modell (Boden und Objektstaender) statt des geklonten Valheim-Modells.</summary>
         private static readonly HashSet<string> DishModels = new HashSet<string> { "MidsummerCake", "TurnipGhostSoup", "YuleRoast" };
-        /// <summary>Alle normalen Gerichte haben eigene Modelle (Models/VFP_Food_*.obj).</summary>
+        /// <summary>Alle normalen Gerichte haben eigene Modelle (Models/VFP_Food_*.vfm).</summary>
         private const bool FoodModels = true;
         /// <summary>Einheitliche Breite aller Gericht-Modelle auf Objektstaender und Boden (Meter).</summary>
         private const float DishWidth = 0.48f;

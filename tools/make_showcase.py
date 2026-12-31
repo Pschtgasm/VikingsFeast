@@ -1,6 +1,6 @@
 """Bildtafeln fuer die Thunderstore-/GitHub-README (ab 2.0): dunkler Rahmen, goldener Titel, neue Icons und Stationsmodelle.
 Aufruf: python make_showcase.py  -> docs/images/*_v2.png
-Quellen: Icons/*.png, tools/preview_cauldron.png und tools/preview_extensions.png (aus make_models.py)."""
+Quellen: Icons/*.png, tools/tiles/*.png (aus render_tiles.py; make_showcase.py look = Bilder mit 3D-Modellen)."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -97,34 +97,50 @@ def framed(im, d, tile, x, y, cw, ch, col):
     im.paste(t, (int(x + (cw - t.width) / 2), int(y + (ch - t.height) / 2)))
     d.rounded_rectangle((x, y, x + cw, y + ch), 14, outline=col, width=2)
 
+TILES = os.path.join(HERE, 'tiles'); CARD = (26, 31, 42)   # Kacheln aus render_tiles.py, CARD = deren Hintergrund
+
+def tile3d(name, gain=1.45):
+    """3D-Kachel: auf das Modell zuschneiden und aufhellen (Hintergrund bleibt CARD)."""
+    a = np.asarray(Image.open(os.path.join(TILES, name + '.png')).convert('RGB')).astype(int)
+    mask = np.abs(a - np.array(CARD)).sum(2) > 6; ys, xs = np.where(mask)
+    out = np.where(mask[..., None], np.clip(a * gain, 0, 255), a).astype(np.uint8)
+    return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+
+def card3d(im, d, name, x, y, cw, ch, col):
+    d.rounded_rectangle((x, y, x + cw, y + ch), 14, fill=CARD)
+    t = fit(tile3d(name), cw - 28, ch - 28)
+    im.paste(t, (int(x + (cw - t.width) / 2), int(y + (ch - t.height) / 2)))
+    d.rounded_rectangle((x, y, x + cw, y + ch), 14, outline=col, width=2)
+
 def stations():
-    src = Image.open(os.path.join(HERE, 'preview_cauldron.png')).convert('RGB')
-    tw = src.width // 4
     cols = [((255, 190, 80), 'Standard', 'Stage 1'), ((150, 220, 90), 'Swamp', 'Stage 2'), ((215, 150, 245), 'Mistlands', 'Stage 3'), ((140, 200, 255), 'Deep North', 'Stage 4')]
     cw, ch = 370, 330
-    im, d = canvas(1600, 120 + ch + 110, 'The Runic Cauldron')
+    im, d = canvas(1600, 120 + ch + 90, 'The Runic Cauldron')
     for i, (col, name, sub) in enumerate(cols):
-        tile = src.crop((i * tw + 40, 120, i * tw + tw - 40, 420))
         x = 30 + i * 388; y = 110
-        framed(im, d, tile, x, y, cw, ch, col)
+        card3d(im, d, 'cauldron_%d' % (i + 1), x, y, cw, ch, col)
         center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
-    im.save(os.path.join(OUT, 'runic_cauldron_v2.png')); print('runic_cauldron_v2.png', im.size)
-
-    ext = Image.open(os.path.join(HERE, 'preview_extensions.png')).convert('RGB')
-    # Zeilen: Gaerfass, Trockengestell, Eisdestillerie (je 380 hoch, erste mit Titelzeile); Spalten: Stufe 2, 3, 4
-    picks = [(0, 1, 'Fermentation Barrel', 'Station level 2 · ferments mead', (150, 220, 90)),
-             (1, 2, 'Runic Drying Rack', 'Station level 3', (215, 150, 245)),
-             (2, 3, 'Ice Distillery', 'Station level 4', (140, 200, 255))]
+    im.save(os.path.join(OUT, 'runic_cauldron_v3.png')); print('runic_cauldron_v3.png', im.size)
+    picks = [('barrel_2', 'Fermentation Barrel', 'Station level 2 \u00b7 ferments mead', (150, 220, 90)),
+             ('rack_3', 'Runic Drying Rack', 'Station level 3', (215, 150, 245)),
+             ('distillery_4', 'Ice Distillery', 'Station level 4', (140, 200, 255))]
     cw, ch = 480, 360
-    im, d = canvas(1600, 120 + ch + 110, 'Cauldron Upgrades')
-    for i, (row, col_i, name, sub, col) in enumerate(picks):
-        cx0 = (col_i - 1) * 380
-        top = row * 380 + (100 if row == 0 else 60)
-        tile = ext.crop((cx0 + 40, top, cx0 + 340, row * 380 + 330))
+    im, d = canvas(1600, 120 + ch + 90, 'Cauldron Upgrades')
+    for i, (t, name, sub, col) in enumerate(picks):
         x = 40 + i * 515; y = 110
-        framed(im, d, tile, x, y, cw, ch, col)
+        card3d(im, d, t, x, y, cw, ch, col)
         center_text(d, x + cw / 2, y + ch + 14, name, HEAD, col); center_text(d, x + cw / 2, y + ch + 46, sub, SMALL, GREY)
-    im.save(os.path.join(OUT, 'cauldron_upgrades_v2.png')); print('cauldron_upgrades_v2.png', im.size)
+    im.save(os.path.join(OUT, 'cauldron_upgrades_v3.png')); print('cauldron_upgrades_v3.png', im.size)
+
+def surfaces():
+    items = [('MooseBurger', 'Moose burger'), ('YellowMushroomSoup', 'Yellow mushroom soup'), ('WolfHerbRoast', 'Wolf herb roast'), ('HeartyFlatbread', 'Hearty flatbread'),
+             ('MagicMushroomCream', 'Magic mushroom cream'), ('SerpentSkewers', 'Serpent skewers'), ('BoarHerbRoast', 'Boar herb roast'), ('HoneyGingerbread', 'Honey gingerbread')]
+    cw, ch, rh = 370, 280, 336
+    im, d = canvas(1600, 116 + rh * 2 + 10, 'The 3D Models in the Game')
+    for i, (t, name) in enumerate(items):
+        r, c = divmod(i, 4); x = 30 + c * 388; y = 108 + r * rh
+        card3d(im, d, 'dish_' + t, x, y, cw, ch, BORDER); center_text(d, x + cw / 2, y + ch + 12, name, HEAD, GOLD)
+    im.save(os.path.join(OUT, 'dish_models_v1.png')); print('dish_models_v1.png', im.size)
 
 def eitr_dishes():
     row_of_cards('eitr_dishes_v2.png', 'Eitr Dishes for the Early Biomes', [
@@ -264,15 +280,11 @@ def overview():
     for i, (ic, n, sub) in enumerate(items):
         r, c = divmod(i, 4); cx = 30 + cw * c + cw / 2; y = 104 + r * rh
         if ic.startswith('Build'):   # neue Modelle aus den Vorschauen statt der alten Bau-Icons
-            if ic == 'BuildRuneCauldron':
-                src = Image.open(os.path.join(HERE, 'preview_cauldron.png')).convert('RGB'); tw = src.width // 4; tile = src.crop((40, 120, tw - 40, 420))
-            else:
-                tile = Image.open(os.path.join(HERE, 'preview_extensions.png')).convert('RGB').crop((40, 100, 340, 330))
-            framed(im, d, tile, cx - 118, y + 6, 236, isz - 12, BORDER)
+            card3d(im, d, 'cauldron_1' if ic == 'BuildRuneCauldron' else 'barrel_2', cx - 118, y + 6, 236, isz - 12, BORDER)
         else:
             im.paste(icon(ic, isz), (int(cx - isz / 2), y), icon(ic, isz))
         center_text(d, cx, y + isz + 6, n, font('georgiab.ttf', 24), GOLD); center_text(d, cx, y + isz + 38, sub, font('segoeui.ttf', 18), GREY)
-    im.save(os.path.join(OUT, 'overview_v2.png')); print('overview_v2.png', im.size)
+    im.save(os.path.join(OUT, 'overview_v3.png')); print('overview_v3.png', im.size)
 
 def readme_images():
     overview()
@@ -282,6 +294,8 @@ def readme_images():
 
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'look':   # ab 2.6.0: Bilder mit den echten 3D-Modellen
+        stations(); surfaces(); overview(); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'sea':
         sea_dishes(); food_grid(); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'yule':

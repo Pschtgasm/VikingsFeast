@@ -230,11 +230,12 @@ if __name__ == '__main__':
 
     def new(name):
         m = Model('VFP_Lure_' + name)
+        for k, v in {**D.MATS, **MATS}.items(): m.mat(k, *v)      # vor dem Bauen, damit die Texturen zugeordnet werden
         return m
     T = 400; im = Image.new('RGB', (T * 4, T * 2), (60, 54, 46))
     for i, f in enumerate(ALL):
         mdl = f(D.M if False else new)
-        for p in mdl.parts.values(): mdl.mats[p['mat']] = MATS.get(p['mat']) or D.MATS[p['mat']]
+        used = {p['mat'] for p in mdl.parts.values()}; mdl.mats = {k: v for k, v in mdl.mats.items() if k in used}
         print('%-26s %5d Dreiecke' % (mdl.name, mdl.export(D.OUT)))
         im.paste(render(mdl, 18, -38, size=T, center=(0, .125, 0), dist=5.2, zoom=9.5, bg=((70, 62, 52), (70, 62, 52))), ((i % 4) * T, (i // 4) * T))
     im.save(os.path.join(D.HERE, 'preview_lures.png'))

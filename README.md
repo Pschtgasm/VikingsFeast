@@ -6,11 +6,11 @@
 
 From a simple boar herb roast in the Meadows to an Essence of Eternal Frost in the Deep North, Viking Feast adds a full cooking progression for every biome, all cooked at the **Runic Cauldron**. Brew meads with small, useful effects Valheim does not have, share mead kegs with your crew, and cook feed that helps you tame, breed and strengthen your animals.
 
-![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_v2.png)
+![Runic Cauldron](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/runic_cauldron_v3.png)
 
 ---
 
-![What's in the Mod](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/overview_v2.png)
+![What's in the Mod](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/overview_v3.png)
 
 ## 🛠️ Support
 
@@ -35,6 +35,14 @@ This is the support repository for **Viking Feast**.
 | Viking Feast | [Tickets ansehen / View issues](https://github.com/Pschtgasm/VikingsFeast/issues) | [Bug melden / Report a bug](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=bug_report.yml) | [Idee vorschlagen / Suggest an idea](https://github.com/Pschtgasm/VikingsFeast/issues/new?template=feature_request.yml) | [CHANGELOG.md](https://github.com/Pschtgasm/VikingsFeast/blob/main/CHANGELOG.md) |
 
 [Viking Feast auf Thunderstore / on Thunderstore](https://thunderstore.io/c/valheim/p/Pscht/VikingsFeast/)
+
+---
+
+## 🆕 New in 2.6: real surfaces
+
+![The 3D Models in the Game](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/dish_models_v1.png)
+
+Every model has real surfaces with relief instead of flat colours: wood grain, stone, metal, clay and ice on the stations, crust, bread, soup and berries on the dishes. Lures, rations, feed sacks, feasts, meads and scrolls have them too. Recipes and values stay the same.
 
 ---
 
@@ -174,7 +182,7 @@ Instant values are restored over 3 seconds. Frost and fire protection does not a
 
 Build the **Runic Cauldron** with the Hammer (Crafting tab). It has its own fire underneath that always stays full, so you never need to add wood. With `CauldronFireInfinite = false` it burns down like a campfire and you add wood with **E**. While you cook, steam rises from the cauldron in the colour of its stage. You can switch the built-in fire off in the config to use a separate campfire like in vanilla, or cook the dishes at the vanilla Cauldron instead (`CookingStation`). Place the upgrades near the cauldron (up to 10 m away, configurable) to raise its station level and unlock stronger dishes.
 
-![Cauldron Upgrades](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/cauldron_upgrades_v2.png)
+![Cauldron Upgrades](https://raw.githubusercontent.com/Pschtgasm/VikingsFeast/main/docs/images/cauldron_upgrades_v3.png)
 
 | Upgrade | Station level | Materials |
 |---|---|---|
@@ -487,6 +495,8 @@ Multiplayer: install the mod on **all clients and the server**.
 
 ## 🇩🇪 Deutsch
 
+**Neu in 2.6: echte Oberflächen.** Alle Stationen, Gerichte und Gegenstände haben jetzt Oberflächen mit Relief statt einfacher Farben: Holzmaserung, Stein, Metall, Ton und Eis an den Stationen, Bratenkruste, Brot, Suppe und Beeren bei den Gerichten. Rezepte und Werte bleiben gleich.
+
 **Neu in 2.5: Köder und gedeckte Tafel.** Acht **Köder** am Runenkessel (Gruppe **Köder**, 3 Stück pro Rezept), einer pro Biom: Wildköder, Waldköder, Blutköder, Wolfsköder, Goblinkuchen, Krabbelköder, Glutköder und Frostköder. Einmal geworfen, lassen passende Kreaturen im Umkreis von 20 m alles stehen, auch mitten im Kampf, und fressen ein paar Sekunden. Sind weniger als 2 in der Nähe, kommen weitere dazu, bis es 2 bis 3 sind, aber nur im passenden Biom. Stufe I lockt Kreaturen ohne Stern, Stufe II bis 1 Stern, Stufe III beliebig viele. Aufwerten kostet 3 Köder und eine Trophäe, Stufe III gibt es erst nach dem Bosssieg. Bosse beißen nie an. Mit der **gedeckten Tafel** stellst du 46 Gerichte einzeln mit dem Servierbrett auf und isst direkt vom Tisch: 3 verschiedene Gerichte geben unter einem Dach +1 Komfort, 6 geben +2, und ab 3 verschiedenen hält das Gericht 10 % länger.
 
 **Neu in 2.4: Weihnachtsgerichte.** Drei neue Saisongerichte neben dem Julfest-Braten, jedes mit einem kleinen Effekt für 10 Minuten: **Gebrannte Bucheckern** (nachts wird dir nicht kalt, gegen Eiseskälte in den Bergen helfen sie nicht), **Honig-Lebkuchen** (Ausdauer erholt sich 10 % schneller, auch bei allen Mitspielern im Umkreis von 10 m, wenn du ihn isst) und **Gefülltes Julhuhn** (Leben erholt sich 10 % schneller). Sie sind das ganze Jahr kochbar, mit `AlwaysAvailable = false` nur zu Valheims Julfest.
@@ -525,9 +535,10 @@ Dazu kommen sechs Saisongerichte zu Mittsommer, Halloween und Julfest sowie drei
 |---|---|
 | `src/` | C# source code |
 | `Icons/` | Food and build menu icons (embedded into the DLL) |
-| `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the dropped feast platters and victory feasts, the recipe scroll and the animal feed sacks (`.obj` / `.mtl`) |
+| `Models/` | 3D models of the Runic Cauldron, its upgrades, all dishes, the dropped feast platters and victory feasts, the recipe scroll and the animal feed sacks (`.vfm` = compact format the mod loads, `.mtl` = materials, `.obj` = the same models for viewing) |
+| `Textures/` | Surfaces of the models (colour pattern, alpha = height for the relief) |
 | `Translations/` | Translations besides English and German (one `.txt` per language: key, English source, translation) |
-| `tools/` | Python scripts that generate the 3D models, and PowerShell scripts for the animal feed and victory feast icons |
+| `tools/` | Python scripts that generate the 3D models, textures and README images, and PowerShell scripts for the animal feed and victory feast icons |
 | `docs/notizen/` | Development notes (German) |
 | `docs/images/` | Images for this description |
 

@@ -1,6 +1,12 @@
+newmtl l_root
+Kd 0.360 0.220 0.110
+Ke 0.000 0.000 0.000
+map_Kd wood
+
 newmtl l_char
 Kd 0.130 0.110 0.110
 Ke 0.000 0.000 0.000
+map_Kd leather
 
 newmtl l_ember
 Kd 0.980 0.420 0.080
@@ -13,16 +19,15 @@ Ke 0.000 0.000 0.000
 newmtl l_sear
 Kd 0.400 0.140 0.070
 Ke 0.000 0.000 0.000
+map_Kd crust
 
 newmtl l_vine
 Kd 0.600 0.040 0.080
 Ke 0.000 0.000 0.000
-
-newmtl l_root
-Kd 0.360 0.220 0.110
-Ke 0.000 0.000 0.000
+map_Kd berry
 
 newmtl l_puff
 Kd 0.740 0.660 0.560
 Ke 0.000 0.000 0.000
+map_Kd porridge
 

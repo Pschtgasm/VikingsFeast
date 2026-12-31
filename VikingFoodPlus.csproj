@@ -4,6 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AssemblyName>VikingFoodPlus</AssemblyName>
+    <DebugType>none</DebugType> <!-- keine lokalen Pfade in der DLL -->
   </PropertyGroup>
   <PropertyGroup>
     <!-- BepInEx aus demselben Profil wie Jotunn (...\BepInEx\plugins\ValheimModding-Jotunn\Jotunn.dll -> ...\BepInEx\core\BepInEx.dll) -->
@@ -29,7 +30,8 @@
     <Reference Include="assembly_valheim"><HintPath>$(ValheimDir)/valheim_Data/Managed/assembly_valheim.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="assembly_utils"><HintPath>$(ValheimDir)/valheim_Data/Managed/assembly_utils.dll</HintPath><Private>false</Private></Reference>
     <EmbeddedResource Include="Icons\*.png" LogicalName="VikingFoodPlus.Icons.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Models\*.obj;Models\*.mtl" LogicalName="VikingFoodPlus.Models.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Models\*.vfm;Models\*.mtl" LogicalName="VikingFoodPlus.Models.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Textures\*.png" LogicalName="VikingFoodPlus.Textures.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Sounds\*.wav" LogicalName="VikingFoodPlus.Sounds.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Translations\*.txt" LogicalName="VikingFoodPlus.Translations.%(Filename)%(Extension)" />
     <Compile Remove="tools\**" />
